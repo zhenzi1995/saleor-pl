@@ -1,0 +1,6 @@
+.env
+node_modules/
+extensions/*/node_modules/
+.DS_Store
+uploads/*
+!uploads/.gitkeep

@@ -1,0 +1,74 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-comment_system}
+    volumes:
+      - directus_postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d comment_system']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  directus:
+    image: directus/directus:11
+    restart: unless-stopped
+    ports:
+      - '${DIRECTUS_PORT:-8055}:8055'
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./extensions:/directus/extensions
+      - ./uploads:/directus/uploads
+    environment:
+      KEY: ${DIRECTUS_KEY:-replace-with-random-key}
+      SECRET: ${DIRECTUS_SECRET:-replace-with-random-secret}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123456}
+      DB_CLIENT: pg
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DATABASE: ${POSTGRES_DB:-comment_system}
+      DB_USER: ${POSTGRES_USER:-postgres}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      CACHE_ENABLED: 'true'
+      CACHE_STORE: redis
+      REDIS: redis://redis:6379
+      PUBLIC_URL: http://localhost:${DIRECTUS_PORT:-8055}
+      # 允许扩展注入的内联脚本执行（裁剪/重定向脚本）
+      CONTENT_SECURITY_POLICY_DIRECTIVES__SCRIPT_SRC: "'self' 'unsafe-eval' 'unsafe-inline'"
+      # 关闭 BSL 许可/项目所有者提示横幅
+      ACCEPT_TERMS: 'true'
+      PROJECT_OWNER: ${ADMIN_EMAIL:-admin@example.com}
+      # 裁剪：关闭不需要的平台能力
+      WEBSOCKETS_ENABLED: 'false'
+      GRAPHQL_INTROSPECTION: 'false'
+      OPENAPI_ENABLED: 'false'
+      EXTENSIONS_LIMIT: '0'
+      MARKETPLACE_TRUST: 'false'
+      OIDC_JWKS_URL: ${OIDC_JWKS_URL:-}
+      OIDC_USERINFO_URL: ${OIDC_USERINFO_URL:-}
+      OIDC_ISSUER: ${OIDC_ISSUER:-}
+      SALEOR_API_URL: ${SALEOR_API_URL:-https://lynkvape.com/graphql/}
+      SALEOR_CHANNELS: ${SALEOR_CHANNELS:-eu-market,jp-market}
+      SALEOR_SYNC_ON_START: ${SALEOR_SYNC_ON_START:-true}
+
+volumes:
+  directus_postgres_data:

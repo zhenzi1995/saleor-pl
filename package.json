@@ -1,0 +1,15 @@
+{
+  "name": "comment-system",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "build:ext": "cd extensions/directus-extension-comment-system && npm install && npm run build",
+    "start": "npm run build:ext && docker compose up -d && node scripts/setup-collections.mjs",
+    "stop": "docker compose down",
+    "logs": "docker compose logs -f directus",
+    "setup:collections": "node scripts/setup-collections.mjs",
+    "batch:emails": "node scripts/batch-update-ai-emails.mjs",
+    "batch:emails:dry": "node scripts/batch-update-ai-emails.mjs --dry-run",
+    "pack:1panel": "bash scripts/pack-1panel.sh"
+  }
+}

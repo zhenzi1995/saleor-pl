@@ -1,0 +1,104 @@
+# 1Panel 部署（连接宿主机数据库版）
+# - 不再自带 postgres / redis 容器
+# - PostgreSQL 用 1Panel 的 PostgreSQL 应用里新建的库
+# - 缓存用 1Panel 的 Valkey（或现有 Redis 的某个 DB 编号）
+# - 通过加入 1Panel 的 docker 网络，用容器名直连数据库
+#
+# 在 1Panel → 容器 → 编排 → 创建编排，粘贴本文件并配置 .env
+
+name: comment-system
+
+services:
+  directus:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: comment-system-directus:latest
+    pull_policy: never
+    container_name: comment-system-directus
+    restart: unless-stopped
+    ports:
+      # 只绑到本机回环，外网扫不到；由 1Panel 反向代理经域名访问
+      - '127.0.0.1:${DIRECTUS_PORT:-18055}:8055'
+    volumes:
+      - comment_system_uploads:/directus/uploads
+    environment:
+      KEY: ${DIRECTUS_KEY}
+      SECRET: ${DIRECTUS_SECRET}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+
+      # ---- PostgreSQL：填 1Panel PG 应用的容器名 / 端口 / 新建库 ----
+      DB_CLIENT: pg
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT:-5432}
+      DB_DATABASE: ${DB_DATABASE:-comment_system}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+
+      # ---- 缓存：Valkey / Redis ----
+      # REDIS 形如 redis://:密码@valkey容器名:6379/0
+      # 若复用现有 Redis，用独立 DB 编号，例如 .../3
+      CACHE_ENABLED: 'true'
+      CACHE_STORE: redis
+      CACHE_NAMESPACE: ${CACHE_NAMESPACE:-directus-comment}
+      REDIS: ${REDIS}
+
+      PUBLIC_URL: ${PUBLIC_URL}
+
+      # 允许扩展注入的内联脚本（设置跳转、退出登录等）
+      CONTENT_SECURITY_POLICY_DIRECTIVES__SCRIPT_SRC: "'self' 'unsafe-eval' 'unsafe-inline'"
+
+      # 关闭 BSL 许可/项目所有者提示横幅
+      ACCEPT_TERMS: 'true'
+      PROJECT_OWNER: ${ADMIN_EMAIL:-admin@example.com}
+
+      # 裁剪：关闭不需要的平台能力
+      WEBSOCKETS_ENABLED: 'false'
+      GRAPHQL_INTROSPECTION: 'false'
+      OPENAPI_ENABLED: 'false'
+      EXTENSIONS_LIMIT: '0'
+      MARKETPLACE_TRUST: 'false'
+      OIDC_JWKS_URL: ${OIDC_JWKS_URL:-}
+      OIDC_USERINFO_URL: ${OIDC_USERINFO_URL:-}
+      OIDC_ISSUER: ${OIDC_ISSUER:-}
+      SALEOR_API_URL: ${SALEOR_API_URL:-https://lynkvape.com/graphql/}
+      SALEOR_CHANNELS: ${SALEOR_CHANNELS:-eu-market,jp-market}
+      SALEOR_SYNC_ON_START: ${SALEOR_SYNC_ON_START:-true}
+    networks:
+      - onepanel
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -qO- http://127.0.0.1:8055/server/health || exit 1']
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 40s
+
+  # 启动后自动注册 Collection / Studio 配置（仅运行一次，可重复执行）
+  setup:
+    build:
+      context: .
+      dockerfile: Dockerfile.setup
+    image: comment-system-setup:latest
+    pull_policy: never
+    container_name: comment-system-setup
+    depends_on:
+      directus:
+        condition: service_healthy
+    environment:
+      DIRECTUS_URL: http://comment-system-directus:8055
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    networks:
+      - onepanel
+    restart: 'no'
+
+# 复用 1Panel 已有网络，让本服务能用容器名访问 PG / Valkey
+networks:
+  onepanel:
+    external: true
+    name: ${ONEPANEL_NETWORK:-1panel-network}
+
+volumes:
+  comment_system_uploads:
+    name: comment_system_uploads

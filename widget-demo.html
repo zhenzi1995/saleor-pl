@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>评论挂件演示</title>
+  <style>
+    body { max-width: 720px; margin: 40px auto; padding: 0 20px; font-family: -apple-system, system-ui, sans-serif; }
+    h1 { font-size: 22px; }
+    code { background: #f4f4f4; padding: 2px 6px; border-radius: 4px; }
+    .box { border: 1px dashed #ccc; padding: 16px; border-radius: 10px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>评论挂件演示</h1>
+  <p>下面这个虚线框就是嵌入位置。换产品只改 <code>data-sku</code>，换渠道改脚本的 <code>data-channel</code>。</p>
+
+  <div class="box">
+    <!-- 1. 评论挂载点：标出 SKU -->
+    <div data-lv-reviews data-sku="airmez-xbeats"></div>
+  </div>
+
+  <!-- 2. 引入挂件脚本（本地测试指向 localhost:8055；线上改成 https://comment-admin.lynkvape.com） -->
+  <script
+    src="http://localhost:8055/public-api/widget.js"
+    data-channel="eu-market"
+    defer></script>
+</body>
+</html>
