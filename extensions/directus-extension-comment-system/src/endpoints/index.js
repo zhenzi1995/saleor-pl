@@ -1,5 +1,8 @@
+import { Readable } from 'node:stream';
+import Busboy from 'busboy';
 import {
   ensureChannelTable,
+  createCommentTable,
 } from '../lib/comment-table.js';
 import { runDailyAiComments, rebalanceAiCommentCounts } from '../lib/ai-tasks.js';
 import { syncSaleorProducts } from '../lib/saleor-sync.js';
@@ -94,6 +97,60 @@ function paginated(items, total, page, pageSize) {
   };
 }
 
+const UPLOAD_ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+const UPLOAD_MAX_BYTES = 5 * 1024 * 1024;
+
+function httpError(status, message) {
+  const error = new Error(message);
+  error.status = status;
+  return error;
+}
+
+/** 解析 multipart，只收一张图片（类型/大小受限），返回内存 Buffer */
+function readSingleImage(req) {
+  return new Promise((resolve, reject) => {
+    const busboy = Busboy({
+      headers: req.headers,
+      limits: { files: 1, fileSize: UPLOAD_MAX_BYTES },
+    });
+    let found = null;
+    let failure = null;
+
+    busboy.on('file', (field, stream, info) => {
+      if (field !== 'file') {
+        stream.resume();
+        return;
+      }
+      if (!UPLOAD_ALLOWED_TYPES.includes(info.mimeType)) {
+        failure = httpError(400, '不支持的文件类型');
+        stream.resume();
+        return;
+      }
+      const chunks = [];
+      stream.on('data', (chunk) => chunks.push(chunk));
+      stream.on('limit', () => {
+        failure = httpError(400, '文件过大（最大 5MB）');
+      });
+      stream.on('end', () => {
+        if (!failure) {
+          found = {
+            buffer: Buffer.concat(chunks),
+            mimeType: info.mimeType,
+            filename: String(info.filename || 'review.jpg').slice(0, 120),
+          };
+        }
+      });
+    });
+    busboy.on('error', reject);
+    busboy.on('close', () => {
+      if (failure) return reject(failure);
+      if (!found) return reject(httpError(400, '缺少 file 字段'));
+      resolve(found);
+    });
+    req.pipe(busboy);
+  });
+}
+
 function requireAdmin(req, res) {
   if (!req.accountability?.admin) {
     res.status(403).json({ error: '需要 Directus 管理员权限' });
@@ -104,7 +161,7 @@ function requireAdmin(req, res) {
 
 export default {
   id: 'public-api',
-  handler: (router, { database, env, logger }) => {
+  handler: (router, { database, env, logger, services, getSchema }) => {
     // CORS：挂件会从任意第三方站点跨域请求，公开评论场景允许所有来源
     router.use((req, res, next) => {
       res.setHeader('Access-Control-Allow-Origin', '*');
@@ -152,6 +209,172 @@ export default {
         );
 
         return res.json(result.rows[0]);
+      } catch (error) {
+        logger?.error?.(error);
+        return res.status(500).json({ error: error.message || '服务器错误' });
+      }
+    });
+
+    /**
+     * 评论晒图上传（Logto Bearer Token）。
+     * 静态前台直接在浏览器里上传，不再需要前台持有 Directus 管理员账号：
+     * 身份由 Logto Token 校验，文件由扩展用服务端权限写入。
+     * 返回 { id }，图片地址为 <directus>/assets/<id>
+     */
+    router.post('/comments/upload', async (req, res) => {
+      try {
+        const token = extractBearerToken(req);
+        if (!token) return res.status(401).json({ error: '缺少 Bearer Token' });
+        await resolveUserFromToken(database, env, token);
+
+        const contentType = String(req.headers['content-type'] || '');
+        if (!contentType.toLowerCase().startsWith('multipart/form-data')) {
+          return res.status(400).json({ error: '需要 multipart/form-data' });
+        }
+
+        const file = await readSingleImage(req);
+        const filesService = new services.FilesService({
+          schema: await getSchema(),
+          accountability: null,
+        });
+        const storage =
+          String(env.STORAGE_LOCATIONS || 'local').split(',')[0].trim() || 'local';
+        const id = await filesService.uploadOne(Readable.from(file.buffer), {
+          filename_download: file.filename,
+          type: file.mimeType,
+          storage,
+        });
+        return res.json({ id });
+      } catch (error) {
+        if (error?.status) {
+          return res.status(error.status).json({ error: error.message });
+        }
+        logger?.error?.(error);
+        return res.status(500).json({ error: error.message || '服务器错误' });
+      }
+    });
+
+    // 我的评论（Logto Bearer Token）：替代原先需要管理员账号的 admin 列表
+    router.get('/comments/mine', async (req, res) => {
+      try {
+        const token = extractBearerToken(req);
+        if (!token) return res.status(401).json({ error: '缺少 Bearer Token' });
+        const user = await resolveUserFromToken(database, env, token);
+
+        const channelSlug = String(req.query.channelSlug || '').trim();
+        if (!channelSlug) {
+          return res.status(400).json({ error: 'channelSlug 必填' });
+        }
+        const page = Math.max(Number(req.query.page) || 1, 1);
+        const pageSize = Math.min(Math.max(Number(req.query.pageSize) || 20, 1), 100);
+        const offset = (page - 1) * pageSize;
+
+        const channel = await database('channels').where({ slug: channelSlug }).first();
+        if (!channel) return res.status(404).json({ error: '渠道不存在' });
+
+        const table = await ensureChannelTable(database, channelSlug);
+        const countResult = await database.raw(
+          `SELECT COUNT(*)::int AS count FROM "${table}" c WHERE c.user_id = ?`,
+          [user.id],
+        );
+        const total = countResult.rows?.[0]?.count ?? 0;
+        const listResult = await database.raw(
+          `SELECT c.id, c.product_id, c.user_id, c.rating, c.content, c.media_links, c.likes, c.lang, c.date_created,
+                  p.sku AS product_sku, u.email AS user_email
+           FROM "${table}" c
+           LEFT JOIN products p ON c.product_id = p.id
+           LEFT JOIN comment_users u ON c.user_id = u.id
+           WHERE c.user_id = ?
+           ORDER BY c.date_created DESC
+           LIMIT ? OFFSET ?`,
+          [user.id, pageSize, offset],
+        );
+        return res.json(paginated(listResult.rows ?? [], total, page, pageSize));
+      } catch (error) {
+        logger?.error?.(error);
+        return res.status(500).json({ error: error.message || '服务器错误' });
+      }
+    });
+
+    /**
+     * 商城代发评论（Woo / 自建站）
+     * Header: X-Store-Key: <COMMENT_STORE_KEY>
+     * 自动 upsert 产品与评论用户，rating 支持 1–5（转 10 分制）或 1–10
+     */
+    router.post('/comments/store', async (req, res) => {
+      try {
+        const expected = String(env.COMMENT_STORE_KEY || '').trim();
+        if (!expected) {
+          return res.status(503).json({ error: '未配置 COMMENT_STORE_KEY' });
+        }
+        const got = String(
+          req.headers['x-store-key'] || req.headers['x-comment-store-key'] || '',
+        ).trim();
+        if (!got || got !== expected) {
+          return res.status(401).json({ error: '无效的 Store Key' });
+        }
+
+        const {
+          channelSlug,
+          productSku,
+          rating,
+          content,
+          mediaLinks,
+          email,
+          lang,
+        } = req.body ?? {};
+
+        if (!channelSlug || !productSku || !rating || !content || !email) {
+          return res.status(400).json({ error: '参数不完整' });
+        }
+
+        const safeEmail = String(email).trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(safeEmail)) {
+          return res.status(400).json({ error: '邮箱无效' });
+        }
+
+        let score = Number(rating);
+        if (!Number.isFinite(score)) {
+          return res.status(400).json({ error: '评分无效' });
+        }
+        // 5 星制 → 10 分制
+        if (score >= 1 && score <= 5 && Number.isInteger(score)) {
+          score = score * 2;
+        }
+        score = Math.min(10, Math.max(1, Math.round(score)));
+
+        const channel = await database('channels').where({ slug: channelSlug }).first();
+        if (!channel) return res.status(404).json({ error: '渠道不存在' });
+
+        let product = await database('products').where({ sku: String(productSku) }).first();
+        if (!product) {
+          const inserted = await database('products')
+            .insert({ sku: String(productSku) })
+            .returning('*');
+          product = inserted[0];
+        }
+
+        let user = await database('comment_users').where({ email: safeEmail }).first();
+        if (!user) {
+          const inserted = await database('comment_users')
+            .insert({ email: safeEmail, is_ai_user: false })
+            .returning('*');
+          user = inserted[0];
+        }
+
+        await createCommentTable(database, channelSlug);
+        const table = await ensureChannelTable(database, channelSlug);
+        const links = JSON.stringify(parseMediaLinks(mediaLinks));
+        const langVal = lang ? String(lang).trim().slice(0, 8) : null;
+
+        const result = await database.raw(
+          `INSERT INTO "${table}" (product_id, user_id, rating, content, media_links, lang)
+           VALUES (?, ?, ?, ?, ?::jsonb, ?)
+           RETURNING id, product_id, user_id, rating, content, media_links, lang, date_created`,
+          [product.id, user.id, score, String(content).trim(), links, langVal],
+        );
+
+        return res.status(201).json(result.rows[0]);
       } catch (error) {
         logger?.error?.(error);
         return res.status(500).json({ error: error.message || '服务器错误' });

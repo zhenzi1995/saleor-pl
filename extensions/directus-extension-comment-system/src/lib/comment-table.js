@@ -82,7 +82,11 @@ export async function deleteCommentsByProductId(database, productId) {
 }
 
 export async function ensureChannelTable(database, slug) {
-  const exists = await tableExists(database, slug);
-  if (!exists) throw new Error(`渠道 ${slug} 不存在或未初始化评论表`);
+  const channel = await database('channels').where({ slug }).first();
+  if (!channel) {
+    throw new Error(`渠道 ${slug} 不存在`);
+  }
+  // 渠道行已在、表未建（手工建渠道 / 删欧后新建）时自动补表
+  await createCommentTable(database, slug);
   return commentTableName(slug);
 }

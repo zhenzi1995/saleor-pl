@@ -166,11 +166,44 @@ export default (
     }
   });
 
+  const pendingChannelSlugById = new Map();
+
+  filter('items.delete', async (payload, meta) => {
+    if (meta?.collection !== 'channels') return payload;
+    const keys = Array.isArray(payload) ? payload : meta?.keys;
+    const ids = Array.isArray(keys) ? keys : [];
+    if (!ids.length) return payload;
+    try {
+      const rows = await database('channels').whereIn('id', ids).select('id', 'slug');
+      for (const row of rows) {
+        if (row?.id && row?.slug) pendingChannelSlugById.set(String(row.id), row.slug);
+      }
+    } catch (error) {
+      logger?.warn?.(error, '删除渠道前记录 slug 失败');
+    }
+    return payload;
+  });
+
   action('items.delete', async ({ collection, keys }) => {
     if (collection === 'channels') {
-      const rows = await database('channels').whereIn('id', keys).select('slug');
-      for (const row of rows) {
-        await dropCommentTable(database, row.slug);
+      const slugs = new Set();
+      for (const id of keys || []) {
+        const key = String(id);
+        const cached = pendingChannelSlugById.get(key);
+        if (cached) {
+          slugs.add(cached);
+          pendingChannelSlugById.delete(key);
+        }
+      }
+      // 兜底：若 filter 未命中，再查一次（未删干净时）
+      if (!slugs.size && keys?.length) {
+        const rows = await database('channels').whereIn('id', keys).select('slug');
+        for (const row of rows) {
+          if (row?.slug) slugs.add(row.slug);
+        }
+      }
+      for (const slug of slugs) {
+        await dropCommentTable(database, slug);
       }
       return;
     }

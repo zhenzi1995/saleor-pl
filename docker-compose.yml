@@ -66,6 +66,7 @@ services:
       OIDC_JWKS_URL: ${OIDC_JWKS_URL:-}
       OIDC_USERINFO_URL: ${OIDC_USERINFO_URL:-}
       OIDC_ISSUER: ${OIDC_ISSUER:-}
+      COMMENT_STORE_KEY: ${COMMENT_STORE_KEY:-}
       SALEOR_API_URL: ${SALEOR_API_URL:-https://lynkvape.com/graphql/}
       SALEOR_CHANNELS: ${SALEOR_CHANNELS:-eu-market,jp-market}
       SALEOR_SYNC_ON_START: ${SALEOR_SYNC_ON_START:-true}
