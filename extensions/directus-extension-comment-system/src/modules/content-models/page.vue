@@ -344,6 +344,13 @@ export default {
 				value: type.id,
 			}));
 		},
+		aiJobFieldRows() {
+			const typeId = this.aiJobForm.typeId;
+			if (!typeId) return [];
+			return this.allFields.filter(
+				(field) => field.type_id === typeId && field.ai_enabled && !field.is_system,
+			);
+		},
 		textFolderItems() {
 			return (this.textFolders || ['/']).map((folder) => ({ text: folder, value: folder }));
 		},
@@ -493,6 +500,11 @@ export default {
 				}
 			}
 			return merged;
+		},
+		onAiJobTypeChange(typeId) {
+			const id = typeId || this.aiJobForm.typeId;
+			this.aiJobForm.fieldConfig = this.normalizeAiFieldConfig(id, {});
+			this.aiJobForm.fieldConfigText = JSON.stringify(this.aiJobForm.fieldConfig, null, 2);
 		},
 		syncFieldConfigFromText() {
 			try {
