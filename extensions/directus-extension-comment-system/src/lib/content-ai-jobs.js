@@ -688,8 +688,8 @@ export async function runAiJob(database, env, jobId, { force = false } = {}) {
     }
     products = await fetchProductsFromDataApi({
       url: secrets.dataApiUrl,
-      // 任务上旧的密码优先；新任务直接用服务端全局密钥
-      password: secrets.dataApiPassword || env.CONTENT_PRODUCTS_INTERNAL_KEY || '',
+      // 界面已不再维护单任务密码：优先使用服务端全局密钥，兼容旧任务密码
+      password: env.CONTENT_PRODUCTS_INTERNAL_KEY || secrets.dataApiPassword || '',
       count: n,
     });
   } catch (error) {

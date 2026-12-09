@@ -66,6 +66,7 @@ const COLLECTION_GROUP = {
   content_models: 'content_workflow',
   content_ai_jobs: 'content_workflow',
   content_ai_logs: 'content_sys',
+  content_ai_runs: 'content_sys',
   content_entries: 'content_extend',
   content_types: 'content_extend',
   content_fields: 'content_extend',
@@ -90,6 +91,7 @@ const GROUP_SORT = {
   channels: 2,
   app_settings: 1,
   content_ai_logs: 2,
+  content_ai_runs: 2,
   comment_users: 3,
   site_channels: 90,
   content_slots: 91,
@@ -105,6 +107,7 @@ const HIDDEN_COLLECTIONS = new Set([
   'content_tags',
   'content_api_keys',
   'content_ai_jobs',
+  'content_ai_logs',
   'products',
   'comment_manager',
   'ai_summaries',
@@ -199,13 +202,22 @@ const COLLECTIONS = [
     layout: 'content-models',
   },
   {
-    collection: 'content_ai_logs',
+    collection: 'content_ai_runs',
     icon: 'history',
     note: 'AI 任务运行日志（成败与失败原因）',
-    display_template: 'AI运行记录',
+    display_template: '{{job_id.name}}',
     translation: 'AI运行记录',
     sort: 2,
-    layout: 'ai-logs',
+    layout: 'tabular',
+  },
+  {
+    collection: 'content_ai_logs',
+    icon: 'history',
+    note: '旧占位表，不显示',
+    display_template: 'AI运行记录',
+    translation: 'AI运行记录',
+    sort: 99,
+    hidden: true,
   },
   {
     collection: 'sites',
@@ -661,6 +673,44 @@ const COLLECTION_FIELD_META = {
     last_used_at: { interface: 'datetime', readonly: true, width: 'half', translations: zhTranslation('最后使用') },
     created_by: { interface: 'input', width: 'half', translations: zhTranslation('创建人') },
   },
+  content_ai_runs: {
+    job_id: {
+      interface: 'select-dropdown-m2o',
+      required: true,
+      width: 'half',
+      options: { template: '{{name}}' },
+      display: 'related-values',
+      display_options: { template: '{{name}}' },
+      translations: zhTranslation('任务'),
+    },
+    status: {
+      interface: 'select-dropdown',
+      width: 'half',
+      display: 'labels',
+      options: { choices: [
+        { text: '运行中', value: 'running' },
+        { text: '成功', value: 'done' },
+        { text: '部分失败', value: 'partial' },
+        { text: '失败', value: 'failed' },
+      ] },
+      display_options: {
+        showAsDot: true,
+        choices: [
+          { text: '运行中', value: 'running', foreground: '#f59e0b', background: 'rgba(245,158,11,.15)' },
+          { text: '成功', value: 'done', foreground: '#22c55e', background: 'rgba(34,197,94,.15)' },
+          { text: '部分失败', value: 'partial', foreground: '#f97316', background: 'rgba(249,115,22,.15)' },
+          { text: '失败', value: 'failed', foreground: '#ef4444', background: 'rgba(239,68,68,.15)' },
+        ],
+      },
+      translations: zhTranslation('结果'),
+    },
+    created: { interface: 'input', width: 'half', translations: zhTranslation('成功'), options: { min: 0 } },
+    failed: { interface: 'input', width: 'half', translations: zhTranslation('失败'), options: { min: 0 } },
+    skipped: { interface: 'input', width: 'half', translations: zhTranslation('跳过'), options: { min: 0 } },
+    error: { interface: 'input-multiline', width: 'full', translations: zhTranslation('失败原因') },
+    started_at: { interface: 'datetime', width: 'half', translations: zhTranslation('开始时间') },
+    finished_at: { interface: 'datetime', width: 'half', translations: zhTranslation('结束时间') },
+  },
   content_slots: {
     site_key: { interface: 'input', required: true, width: 'half', translations: zhTranslation('站点 Key') },
     scope: {
@@ -710,6 +760,7 @@ const COLLECTION_SYSTEM_FIELDS = {
   content_tags: ['id', 'date_created'],
   content_api_keys: ['id', 'date_created'],
   content_slots: ['id'],
+  content_ai_runs: ['id'],
 };
 
 async function waitForDirectus(maxAttempts = 60) {
@@ -909,6 +960,7 @@ async function ensureContentTypeRelations(token) {
     { collection: 'content_fields', field: 'type_id', related: 'content_types' },
     { collection: 'content_entries', field: 'type_id', related: 'content_types' },
     { collection: 'content_slots', field: 'type_id', related: 'content_types' },
+    { collection: 'content_ai_runs', field: 'job_id', related: 'content_ai_jobs' },
   ];
   for (const pair of pairs) {
     const check = await fetch(
@@ -1061,6 +1113,11 @@ async function ensureContentFieldColumns(token) {
   console.log('✓ 内容字段：原生表格布局（自带删除/修改/分页）');
 }
 
+async function ensureContentRunsColumns(token) {
+  await deleteCollectionPresets(token, 'content_ai_runs');
+  console.log('✓ AI运行记录：原生表格布局（自带筛选/分页）');
+}
+
 async function ensureMediaFilesLayoutPreset(token) {
   // 线上媒体库可能残留旧 comment-manager 预设；清掉后回到普通表格
   await deleteCollectionPresets(token, 'media_files');
@@ -1134,6 +1191,7 @@ async function main() {
   await configureFields(token);
   await ensureContentEntriesColumns(token);
   await ensureContentFieldColumns(token);
+  await ensureContentRunsColumns(token);
   await ensureMediaFilesLayoutPreset(token);
 
   // 列表标题用人话，不露 UUID
