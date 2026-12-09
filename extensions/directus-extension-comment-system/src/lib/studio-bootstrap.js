@@ -4,7 +4,8 @@ import { MODULE_BAR } from './studio-trim.js';
 export async function bootstrapStudioFields(database, logger) {
   await database.raw(`
     ALTER TABLE app_settings
-      ADD COLUMN IF NOT EXISTS saleor_sync_enabled BOOLEAN NOT NULL DEFAULT FALSE
+      ADD COLUMN IF NOT EXISTS saleor_sync_enabled BOOLEAN NOT NULL DEFAULT FALSE,
+      ADD COLUMN IF NOT EXISTS saleor_skus_by_channel JSONB NOT NULL DEFAULT '{}'::jsonb
   `);
 
   // OIDC / API URL 等字段统一为 TEXT，避免 VALUE_TOO_LONG（Directus 从库表自省类型，无需改 directus_fields）
@@ -31,10 +32,34 @@ export async function bootstrapStudioFields(database, logger) {
       AND field IN (
         'oidc_jwks_url', 'oidc_userinfo_url', 'oidc_issuer',
         'ai_api_url', 'ai_api_key', 'ai_model',
+        'saleor_sync_enabled'
+      )
+  `);
+
+  await database.raw(`
+    UPDATE directus_fields
+    SET hidden = true,
+        required = false
+    WHERE collection = 'app_settings'
+      AND field IN (
         'comment_prompt', 'summary_prompt', 'ai_comment_channel_slug',
         'ai_comment_enabled', 'ai_comment_daily_count', 'ai_comment_skus',
-        'ai_summary_enabled', 'ai_summary_times', 'saleor_sync_enabled'
+        'ai_summary_enabled', 'ai_summary_times', 'saleor_skus_by_channel'
       )
+  `);
+
+  await database.raw(`
+    INSERT INTO directus_fields (collection, field, interface, hidden, readonly, sort, width)
+    SELECT 'app_settings', 'saleor_skus_by_channel', 'input-code', true, true, 15, 'full'
+    WHERE NOT EXISTS (
+      SELECT 1 FROM directus_fields
+      WHERE collection = 'app_settings' AND field = 'saleor_skus_by_channel'
+    )
+  `);
+  await database.raw(`
+    UPDATE directus_fields
+    SET hidden = true, readonly = true
+    WHERE collection = 'app_settings' AND field = 'saleor_skus_by_channel'
   `);
 
   await database.raw(`

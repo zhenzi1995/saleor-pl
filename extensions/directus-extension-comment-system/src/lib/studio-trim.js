@@ -35,6 +35,11 @@ export const STUDIO_TRIM_CSS = `
 #app a[href*="/content/comment_manager/+"] {
   display: none !important;
 }
+/* 内容模型 / AI日志是自定义 layout 的承载集合，没有业务字段；隐藏「新建」入口 */
+#app a[href*="/content/content_models/+"],
+#app a[href*="/content/content_ai_logs/+"] {
+  display: none !important;
+}
 /* 设置导航只剩「设置」一项后，隐藏多余的分隔线（仅设置路由下生效） */
 body.pl-on-settings .module-nav .v-divider,
 body.pl-on-settings .module-nav .nav-divider,

@@ -6,9 +6,11 @@ function sanitizeSlug(slug) {
   return sanitized;
 }
 
-function commentTableName(slug) {
+export function commentTableName(slug) {
   return `comments_${sanitizeSlug(slug)}`;
 }
+
+export { tableExists as commentTableExists };
 
 async function tableExists(database, slug) {
   const table = commentTableName(slug);
@@ -31,6 +33,7 @@ export async function createCommentTable(database, slug) {
       media_links JSONB NOT NULL DEFAULT '[]',
       likes INTEGER NOT NULL DEFAULT 0,
       lang VARCHAR(8),
+      status VARCHAR(16) NOT NULL DEFAULT 'published',
       date_created TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )
   `);
@@ -42,10 +45,16 @@ export async function createCommentTable(database, slug) {
     `ALTER TABLE "${table}" ADD COLUMN IF NOT EXISTS lang VARCHAR(8)`,
   );
   await database.raw(
+    `ALTER TABLE "${table}" ADD COLUMN IF NOT EXISTS status VARCHAR(16) NOT NULL DEFAULT 'published'`,
+  );
+  await database.raw(
     `CREATE INDEX IF NOT EXISTS "${table}_product_lang_idx" ON "${table}" (product_id, lang)`,
   );
   await database.raw(
     `CREATE INDEX IF NOT EXISTS "${table}_date_created_idx" ON "${table}" (date_created DESC)`,
+  );
+  await database.raw(
+    `CREATE INDEX IF NOT EXISTS "${table}_status_date_idx" ON "${table}" (status, date_created DESC)`,
   );
 }
 

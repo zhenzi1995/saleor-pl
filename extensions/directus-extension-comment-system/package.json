@@ -35,6 +35,21 @@
         "type": "layout",
         "name": "comment-manager",
         "source": "src/layouts/comment-manager/index.js"
+      },
+      {
+        "type": "layout",
+        "name": "content-models",
+        "source": "src/layouts/content-models/index.js"
+      },
+      {
+        "type": "layout",
+        "name": "ai-logs",
+        "source": "src/layouts/ai-logs/index.js"
+      },
+      {
+        "type": "layout",
+        "name": "filter-table",
+        "source": "src/layouts/filter-table/index.js"
       }
     ],
     "host": "^11.0.0"

@@ -4,7 +4,7 @@
  *
  * 用法（在项目根目录）：
  *   node scripts/rebalance-ai-comments.mjs
- *   DIRECTUS_URL=https://comment-admin.lynkvape.com node scripts/rebalance-ai-comments.mjs
+ *   DIRECTUS_URL=https://comment-admin.24kvape.com node scripts/rebalance-ai-comments.mjs
  *
  * 环境变量：
  *   DIRECTUS_URL   默认 http://localhost:8055

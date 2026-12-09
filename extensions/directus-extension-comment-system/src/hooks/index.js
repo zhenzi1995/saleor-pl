@@ -13,6 +13,10 @@ import {
 import { ensureAiUserPool } from '../lib/ai-users.js';
 import { syncSaleorProducts } from '../lib/saleor-sync.js';
 import { bootstrapStudioFields } from '../lib/studio-bootstrap.js';
+import { bootstrapContentEngine } from '../lib/content-bootstrap.js';
+import { bootstrapContentNav } from '../lib/nav-bootstrap.js';
+import { defaultSiteKey } from '../lib/content-schema.js';
+import { runDueAiJobs } from '../lib/content-ai-jobs.js';
 import {
   LOGOUT_HTML,
   STUDIO_TRIM_CSS,
@@ -138,6 +142,18 @@ export default (
     await bootstrapStudioFields(database, logger);
 
     try {
+      await bootstrapContentEngine(database, env, logger);
+    } catch (error) {
+      logger?.error?.(error, '内容引擎建表/默认数据失败');
+    }
+
+    try {
+      await bootstrapContentNav(database, logger);
+    } catch (error) {
+      logger?.error?.(error, '内容导航菜单重组失败');
+    }
+
+    try {
       await ensureAiUserPool(database, 250);
       logger?.info?.('AI 用户池已检查（目标 250）');
     } catch (error) {
@@ -154,6 +170,18 @@ export default (
   action('items.create', async ({ collection, payload }) => {
     if (collection !== 'channels') return;
     await createCommentTable(database, payload.slug);
+    try {
+      const siteKey = defaultSiteKey(env);
+      const site = await database('sites').where({ key: siteKey }).first();
+      if (site) {
+        await database('site_channels')
+          .insert({ site_key: siteKey, channel_slug: payload.slug })
+          .onConflict(['site_key', 'channel_slug'])
+          .ignore();
+      }
+    } catch (error) {
+      logger?.warn?.(error, '渠道 → 站点映射写入失败');
+    }
   });
 
   action('items.update', async ({ collection, payload }) => {
@@ -163,6 +191,81 @@ export default (
       await syncSaleorProducts(database, env, logger, { force: true });
     } catch (error) {
       logger?.error?.(error, '保存系统配置后 Saleor 同步失败');
+    }
+  });
+
+  async function applyContentEntryDefaults(keys, accountability) {
+    const ids = (Array.isArray(keys) ? keys : [keys]).filter(Boolean);
+    if (!ids.length) return;
+    let author = null;
+    const userId = accountability?.user;
+    if (userId) {
+      const user = await database('directus_users')
+        .where({ id: userId })
+        .select('id', 'first_name', 'last_name', 'email')
+        .first();
+      if (user) {
+        const name =
+          [user.first_name, user.last_name].filter(Boolean).join(' ').trim() ||
+          user.email ||
+          '管理员';
+        author = { id: user.id, name };
+      }
+    }
+    for (const id of ids) {
+      const row = await database('content_entries').where({ id }).first();
+      if (!row) continue;
+      const patch = {};
+      if (!row.author_name && author) {
+        patch.author_name = author.name;
+        patch.author_admin_id = author.id;
+        patch.author_kind = 'admin';
+      }
+      if (row.status === 'published' && !row.published_at) {
+        patch.published_at = database.fn.now();
+      }
+      if (Object.keys(patch).length) {
+        await database('content_entries').where({ id }).update(patch);
+      }
+    }
+  }
+
+  action('content_entries.items.create', async ({ key }, context) => {
+    try {
+      await applyContentEntryDefaults([key], context?.accountability);
+    } catch (error) {
+      logger?.warn?.(error, '内容条目作者/发布时间自动填充失败');
+    }
+  });
+
+  action('content_entries.items.update', async ({ keys }, context) => {
+    try {
+      await applyContentEntryDefaults(keys, context?.accountability);
+    } catch (error) {
+      logger?.warn?.(error, '内容条目作者/发布时间自动填充失败');
+    }
+  });
+
+  schedule('* * * * *', async () => {
+    try {
+      const count = await database('content_entries')
+        .where({ status: 'scheduled' })
+        .whereNotNull('publish_at')
+        .where('publish_at', '<=', database.fn.now())
+        .update({
+          status: 'published',
+          published_at: database.raw('COALESCE(published_at, NOW())'),
+          date_updated: database.fn.now(),
+        });
+      if (count) logger?.info?.(`已定时发布 ${count} 条内容`);
+    } catch (error) {
+      logger?.error?.(error, '内容定时发布任务失败');
+    }
+
+    try {
+      await runDueAiJobs(database, env, logger);
+    } catch (error) {
+      logger?.error?.(error, '内容 AI 工作流定时任务失败');
     }
   });
 

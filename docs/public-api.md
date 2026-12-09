@@ -236,6 +236,232 @@ Content-Type: application/json
 
 ---
 
+## 5. 内容引擎 API（/content）
+
+内容类型与字段**全局共享**（`content_types.site_key = NULL`）；条目 / 内容位 / 素材按 `site` 隔离。
+
+**渠道口径（与前台约定）**：Next.js 从 URL 解析站 / 市场 → 渠道，调用本 API 时只把解析结果当查询条件带上；服务端按 `site` / `channel` / `productSku` 过滤数据，**不再**做「渠道是否属于该站点」二次判断，也**不维护**站点↔渠道白名单。`site_channels` 仅作可选映射/聚合提示，缺省时回退全部渠道。
+
+**类型口径**：内容类型 / 字段全局一份（不绑站渠）。评论 Key 可用 `product_review` 或别名 `pinglun`。简写写入：`POST /neirong` 或 `POST /content/neirong`，body 带 `key` + 字段 JSON。默认**不再**双写旧 `comments_{slug}`（`settings.writeComments=true` 或 `CONTENT_REVIEW_DUAL_WRITE=1` 才开）。
+
+`product_review` 与 `faq` / `tutorial` 等走同一套 API，数据在 `content_entries.data`（过渡期可双写旧 `comments_{slug}`）。
+
+### 通用参数
+
+| 参数 | 说明 |
+|------|------|
+| `site` | 站点 key，默认 `24kvape` |
+| `channel` | Saleor 渠道 slug（如 `jp-market`） |
+| `productSku` | 产品 SKU；`product_review` 可不传（站点/渠道聚合） |
+| `locale` | 内容语言（通用内容用） |
+| `lang` | 评论语言过滤（可选；不传包含所有语言） |
+| `page` / `pageSize` | 默认 1 / 20，最大 100 |
+| `siteWide` | `1` 只取站点级内容（`product_sku IS NULL`），首页/分类页用 |
+| `target` | category scope 的目标分类 slug |
+
+### 5.1 产品页内容位
+
+```http
+GET /content/slots?site=24kvape&scope=product&productSku=BANG-001
+```
+
+```json
+[
+  { "type": "product_review", "label": "评论", "renderer": "review_list", "position": 1 },
+  { "type": "spec", "label": "规格", "renderer": "spec_table", "position": 2 }
+]
+```
+
+### 5.2 读评论（统一结构）
+
+```http
+GET /content/product_review?site=24kvape&channel=jp-market&productSku=BANG-001&page=1&pageSize=10
+```
+
+```json
+{
+  "type": { "key": "product_review", "name": "产品评论", "renderer": "review_list", "settings": { "source": "entries", "writeComments": true, "ratingScale": 10, "moderation": true } },
+  "fields": [
+    { "key": "user_name", "label": "用户名", "type": "text", "read": true, "readLoginRequired": false },
+    { "key": "rating", "label": "评分", "type": "rating", "read": true, "loginRequired": true },
+    { "key": "content", "label": "评论内容", "type": "rich_text", "read": true, "loginRequired": true },
+    { "key": "media", "label": "媒体文件", "type": "media_list", "read": true, "loginRequired": true }
+  ],
+  "entries": [
+    {
+      "id": "uuid",
+      "type": "product_review",
+      "status": "published",
+      "created_at": "2026-12-01T10:00:00.000Z",
+      "channel": "jp-market",
+      "productSku": "BANG-001",
+      "author": { "id": "uuid", "name": "a***@gmail.com", "avatar": null },
+      "data": {
+        "user_name": "a***@gmail.com",
+        "avatar": null,
+        "created_at": "2026-12-01T10:00:00.000Z",
+        "rating": 9,
+        "content": "Flavour is great…",
+        "media": ["https://media.24kvape.com/media/xxx.webp"]
+      },
+      "likes": 3
+    }
+  ],
+  "stats": { "count": 128, "avg_rating": 9.2, "rating_scale": 10 },
+  "total": 128,
+  "page": 1,
+  "pageSize": 10,
+  "totalPages": 13
+}
+```
+
+不带 `productSku` 时返回站点/渠道级聚合，可用于首页评论墙：
+
+```http
+GET /content/product_review?site=24kvape&channel=
+```
+
+### 5.3 评论统计
+
+```http
+GET /content/product_review/stats?site=24kvape&channel=jp-market&productSku=BANG-001
+```
+
+```json
+{ "type": { "key": "product_review" }, "stats": { "count": 128, "avg_rating": 9.2, "rating_scale": 10 } }
+```
+
+### 5.4 读通用内容
+
+```http
+GET /content/faq?site=24kvape&productSku=BANG-001&locale=en
+```
+
+返回结构同上，`entries[].data` 只包含当前访客可见字段：
+`read_enabled` 且（未开 `read_login_required`，或请求带有效 Logto Token）。
+**API Key 不能解锁** `read_login_required` 字段。
+
+### 5.5 提交内容 / 评论
+
+```http
+POST /content/product_review/entries
+Authorization: Bearer <Logto Access Token>
+Content-Type: application/json
+```
+
+```json
+{
+  "site": "24kvape",
+  "channel": "jp-market",
+  "productSku": "BANG-001",
+  "locale": "en",
+  "data": {
+    "rating": 9,
+    "content": "Flavour is great…",
+    "media": ["https://media.24kvape.com/media/xxx.webp"]
+  }
+}
+```
+
+校验规则：
+
+- 只接受 `submit_enabled` 字段；未知字段直接拒绝
+- `required` 必填
+- 任一提交字段 `login_required` → 必须带有效 Logto Token
+- 类型级 `submitPolicy` / `onePerUser` / `moderation` / `verifiedPurchaseRequired`（兼容旧 `verifiedPurchaseOnly`）
+- 评论评分 1～10；媒体最多 6 个；默认写 `content_entries`，`writeComments` 开启时双写旧评论表
+
+成功 `201`：
+
+```json
+{ "entry": { "id": "uuid", "status": "published", "data": { "rating": 9, "content": "…" } } }
+```
+
+### 5.6 字段能力
+
+| 能力 | 含义 |
+|------|------|
+| `submit` | 允许通过接口提交 |
+| `read` | 允许读取 |
+| `loginRequired` | 提交必须登录 |
+| `readLoginRequired` | 读取必须登录（匿名响应剥离该字段） |
+| `aiEnabled` | 允许 AI 生成 |
+
+后台在「内容 → 内容模型」里开关。
+
+### 5.7 媒体地址
+
+- 上传接口 `POST /comments/upload` 返回 `{ id, url, key }`
+- 配了 COS + CDN 时 `url` 是 CDN 地址；旧 `/assets/{id}` 继续兼容
+- 评论图 public-read；`media` 里只存公开可访问地址
+
+### 5.8 AI 生成草稿（管理员）
+
+```http
+POST /content/admin/ai-draft
+Authorization: <Directus 管理员 Token>
+Content-Type: application/json
+
+{
+  "site": "24kvape",
+  "typeKey": "faq",
+  "productSku": "BANG-001",
+  "channel": "jp-market",
+  "locale": "en",
+  "prompt": "语气简洁，不要医疗功效"
+}
+```
+
+返回：
+
+```json
+{
+  "entry": { "id": "uuid", "status": "draft", "data": { "question": "…", "answer": "…" } },
+  "type": { "key": "faq", "name": "常见问题" },
+  "fields": [],
+  "ai": { "model": "gpt-4o-mini" }
+}
+```
+
+- 只写 `status = draft`，公开列表不会返回
+- 字段由 `validateSubmission` 校验；失败返回 `422` + `details`
+- 需要系统设置里的 AI 配置；未配置返回 `503`
+- `product_review` 也可走此接口（只写 draft）
+
+### 5.9 管理员：评论回填
+
+```http
+POST /content/admin/migrate-reviews
+Authorization: <Directus 管理员 Token>
+Content-Type: application/json
+
+{ "site": "24kvape", "dryRun": false, "switchSource": true }
+```
+
+把 `comments_{slug}` 幂等写入 `content_entries`（`data.legacy_comment_id` 去重），并可将 `settings.source` 切到 `entries`。
+CLI：`npm run migrate:reviews`（`DRY_RUN=1` / `SITE_KEY=` / `SWITCH_SOURCE=0`）。
+
+回滚读路径：`settings.source = "comments"` 或环境变量 `CONTENT_REVIEW_READ_FROM_ENTRIES=0`。
+停双写：`settings.writeComments = false` 或 `CONTENT_REVIEW_DUAL_WRITE=0`。
+
+### 5.10 错误码
+
+| HTTP | 场景 |
+|------|------|
+| 400 | 参数/字段校验失败 |
+| 401 | 需要登录 / Token 无效 |
+| 403 | 未购买该产品（开启已购买校验时）；内容 API **不做**站点↔渠道白名单校验 |
+| 404 | 站点/类型/产品不存在 |
+| 422 | AI 草稿字段校验失败（`details`） |
+| 409 | 重复提交 |
+| 429 | 提交/上传太频繁（`Retry-After` 头） |
+| 503 | 已购买校验时 Saleor 暂不可用 |
+| 500 | 服务器错误 |
+
+> 评论类型 `settings.moderation = true` 时，提交成功但 `entry.status = "pending"`，公开列表/统计只返回 `published`；后台「评论管理」可按状态筛选并改为 `published` / `rejected`。
+
+---
+
 ## 前台对接示例
 
 ### JavaScript / Fetch
@@ -314,6 +540,11 @@ curl -X POST "http://188.165.254.15:8055/public-api/comments" \
 | GET | `/comments` | 无 | 分页查评论 |
 | POST | `/comments/stats` | 无 | 批量平均分/条数 |
 | POST | `/comments/ai-summaries` | 无 | 批量 AI 摘要 |
+| GET | `/content/slots` | 无 | 产品页内容位 |
+| GET | `/content/:typeKey` | 无 | 读内容 / 评论 |
+| GET | `/content/:typeKey/stats` | 无 | 内容统计 |
+| POST | `/content/:typeKey/entries` | 按字段 | 提交内容 / 评论 |
+| POST | `/content/admin/ai-draft` | Directus 管理员 | AI 生成草稿 |
 
 ---
 
@@ -337,3 +568,192 @@ A：推荐前台与 API 同域（Nginx 反代 `/public-api`）。若跨域需服
 
 **Q：评论接口 401？**  
 A：检查 Logto Access Token 是否过期、后台 OIDC 是否配置正确。
+
+---
+
+## 6. 分类 / 标签 / 内容位 / 预览 / API Key
+
+### 6.1 分类与标签
+
+```http
+GET /content/taxonomy?site=24kvape&kind=category
+GET /content/taxonomy?site=24kvape&kind=tag
+```
+
+分类按 `site_key` 隔离，`parent_id` 为树形；标签扁平。字段类型：
+
+```text
+category  存分类 slug
+tags      存标签 slug 数组
+```
+
+提交时服务端会校验分类/标签必须存在且启用。
+
+### 6.2 首页 / 分类页内容位
+
+```http
+GET /content/slots?site=24kvape&scope=global
+GET /content/slots?site=24kvape&scope=category&target=guides
+GET /content/slots?site=24kvape&scope=product&productSku=qqbang-2
+```
+
+| scope | target |
+| --- | --- |
+| `global` | 空，首页 |
+| `category` | 分类 slug |
+| `product` | 产品 SKU；空=所有产品 |
+
+读通用内容时，首页/分类页传：
+
+```http
+GET /content/faq?site=24kvape&siteWide=1&locale=pl
+```
+
+`siteWide=1` 只返回 `product_sku IS NULL` 的站点级内容，避免把某个产品的内容带到首页。
+
+### 6.3 预览
+
+后台管理员生成短期 token：
+
+```http
+POST /content/admin/preview-link
+Authorization: Bearer <Directus Admin Token>
+Content-Type: application/json
+
+{ "entryId": "uuid" }
+```
+
+返回：
+
+```json
+{ "url": "https://lynkvape.com/preview/content?token=...", "token": "..." }
+```
+
+读取：
+
+```http
+GET /content/preview?token=...
+```
+
+规则：
+
+- HMAC-SHA256，1 小时过期
+- 只返回该条 entry
+- 不写库
+- 预览页 `noindex,nofollow`
+
+`CONTENT_PREVIEW_BASE_URL` 配置前台地址；`CONTENT_PREVIEW_SECRET` 可选，不配则用 Directus `SECRET`。
+
+### 6.4 第三方 API Key
+
+后台「内容模型 → 第三方 API Keys」创建。Key 只显示一次：
+
+```text
+ck_live_<base64url>
+```
+
+请求：
+
+```http
+POST /content/faq/entries
+X-API-Key: ck_live_...
+Content-Type: application/json
+```
+
+```json
+{
+  "site": "24kvape",
+  "data": {
+    "title": "Shipping guide",
+    "body": "..."
+  }
+}
+```
+
+限制：
+
+- Key 必须启用，且属于对应 site
+- `type_keys` 必须包含目标类型；空数组不允许写
+- scope 必须包含 `content:write`
+- 含 `login_required` 字段的类型不能用 API Key 提交
+- API Key 不能管理模型/分类/Key
+- 按请求限频
+
+创建响应只显示一次完整 Key；数据库只存 SHA-256。
+
+### 6.5 媒体库（支持文件夹）
+
+```http
+GET /content/admin/media?site=24kvape&folder=/covers&search=&limit=80
+POST /content/admin/media?site=24kvape&folder=/covers
+Content-Type: multipart/form-data
+```
+
+均为 Directus 管理员接口。上传成功后写入 `media_files`（含 `folder`），返回 `url`，可直接放进 `media` / `media_list` 字段。AI 工作流可按文件夹随机抽图。
+
+### 6.6 文本库（仅管理员，不公开）
+
+```http
+GET  /content/admin/texts?site=24kvape&folder=/accounts/en
+POST /content/admin/texts?site=24kvape
+PATCH /content/admin/texts/:id
+DELETE /content/admin/texts/:id
+```
+
+正文存 PostgreSQL，不进对象存储。多行文本按行抽样，供 AI「账号」字段使用。
+
+### 6.7 AI 工作流
+
+```http
+GET  /content/admin/ai-jobs?site=24kvape
+POST /content/admin/ai-jobs?site=24kvape
+PATCH /content/admin/ai-jobs/:id
+DELETE /content/admin/ai-jobs/:id
+POST /content/admin/ai-jobs/:id/run   # 立即运行（force 可跑未启用任务）
+```
+
+`fieldConfig` 示例：
+
+```json
+{
+  "title": { "prompt": "写标题，语言 {{language}}，产品 {{title}}" },
+  "author": { "textFolder": "/accounts/en" },
+  "cover": { "mediaFolder": "/covers" },
+  "published_at": { "jitter": { "minSec": 3600, "maxSec": 86400 } }
+}
+```
+
+执行结果一律写入 `content_entries.status = draft`，`author_kind = workflow`，**不会自动 published**。
+后台「AI 工作流」按字段类型渲染提示词 / 文本库 / 媒体夹 / 抖动，无需手写 JSON（仍可展开高级 JSON）。
+
+**任务不绑站/渠**：每个任务配置 `dataApiUrl` + `dataApiPassword`，运行时向数据接口 `POST { "count": N }`（头 `X-Internal-Key`），用返回的产品 JSON 替换提示词标签后再调 AI。  
+前台站示例：`POST /api/public/random-products`（返回 `id/domain/channel/product/language/Specifications/...`）。
+
+### 6.8 产品抽样（遗留：本地 Saleor 缓存）
+
+```http
+GET /content/products/sample?site=24kvape&n=5&channels=jp-market,pl-market
+X-API-Key: ck_live_...   # scope 需含 products:sample；管理员可免 Key
+```
+
+```json
+{
+  "items": [
+    {
+      "id": "24kvape.com-jp-market-bang-001",
+      "entryKey": {
+        "site": "24kvape",
+        "channel": "jp-market",
+        "productSku": "bang-001",
+        "locale": "ja"
+      },
+      "domain": "24kvape.com",
+      "Specifications": {},
+      "language": "Japanese"
+    }
+  ],
+  "count": 1
+}
+```
+
+`id` 只是对接别名；入库与查询仍用 `entryKey`。数据来自 Saleor 同步缓存。

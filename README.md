@@ -110,4 +110,188 @@ npm stop               # 停止
 npm run logs           # 看 Directus 日志
 npm run setup:collections  # 重新注册 Collection
 ```
-# saleor-pl
+---
+
+## 内容引擎（Phase 1）
+
+在评论系统上扩展的通用内容模型，评论是第一个内容类型 `product_review`。
+
+### 新增 Collection
+
+| Collection | 用途 |
+|------------|------|
+| `sites` | 站点：`24kvape` / 各品牌站 |
+| `site_channels` | 站点 ↔ Saleor 渠道 |
+| `content_types` | 内容类型：产品评论 / 问答 / 教程 / 法规 / 规格 / 文档 |
+| `content_fields` | 字段 + 能力：允许提交 / 允许读取 / 需登录 / 允许 AI |
+| `content_entries` | 通用内容条目（`data JSONB`） |
+| `content_slots` | 产品页内容位：挂哪些类型、顺序、标题 |
+
+默认还会 seed 一个 `merchant_profile`（scope=global）类型，给 24K Trust 弹窗/`/trust` 页提供法定信息；不填则用前台兜底值。
+
+### 评论怎么接
+
+`product_review` 先用**适配器**读现有 `comments_{slug}`，不迁移评论表：
+
+- 现有评论、AI 评论、点赞、评论管理后台都不动
+- `/public-api/comments` 继续可用
+- 新接口 `/public-api/content/product_review` 返回统一结构
+- 支持不带 `productSku` 的站点/渠道聚合（首页评论墙）
+
+### 开放 API
+
+```http
+GET  /public-api/content/slots?site=24kvape&scope=product&productSku=BANG-001
+GET  /public-api/content/product_review?site=24kvape&channel=jp-market&productSku=BANG-001
+GET  /public-api/content/product_review?site=24kvape&channel=          # 聚合
+GET  /public-api/content/product_review/stats?site=24kvape
+GET  /public-api/content/{typeKey}?site=24kvape&productSku=...
+POST /public-api/content/{typeKey}/entries                             # Logto Bearer
+```
+
+完整参数/响应见 [docs/public-api.md](docs/public-api.md) 第 5 节。
+
+### 后台「内容模型」
+
+Directus 左侧「内容」现在按分组折叠：**评论运营 / 内容管理 / 系统**，不再全部堆在一个分组里。
+
+左侧「内容」→「内容管理」→「内容模型」，运营可以在页面里：
+
+- 在左侧「内容管理」分组点「内容模型」；页面内保留左侧集合菜单，不会再进入全屏模块
+- 按站点切换（站点本身在「内容 → 站点」里加）
+- 新建 / 编辑 / 删除内容类型（`product_review` 内置类型禁止删除）
+- 给类型加字段，开关 `允许提交 / 允许读取 / 需登录 / 允许 AI / 必填`
+- 配置产品页内容位：类型、scope、目标 SKU、标题、position、展示方式
+- 内容条目：按类型列出、新建/编辑（按字段自动生成表单）、改状态、删除
+
+字段的 `options` / `validation` 是 JSON 文本框；条目表单已经按字段类型动态生成，富文本/媒体/标签/下拉都可用。
+
+> 看不到「内容模型」时：确认是管理员、已经 `npm run build:ext`，然后执行
+> `docker compose restart directus && npm run setup:collections`，再硬刷新后台。
+> 左侧「内容」分组里的 `sites` / `site_channels` / `content_*` 是 Directus 原生兜底，日常用「内容模型」页面即可。`content_models` 是承载自定义布局的集合，不是业务表。
+
+> 新建类型后，API 和 Slot 已能返回数据，但前台还需要对应的 renderer 才能展示；FAQ / 教程等 renderer 在 Phase 4。
+
+### 提交风控 / 审核（Phase 2）
+
+**限流**
+
+进程内固定窗口，默认每个用户/IP 10 分钟 12 次：
+
+```env
+CONTENT_RATE_LIMIT=12
+CONTENT_RATE_WINDOW_MS=600000
+```
+
+覆盖：
+
+- `POST /public-api/content/:typeKey/entries`
+- 旧 `POST /public-api/comments`
+- `POST /public-api/comments/upload`
+
+> 单实例内存计数；多实例部署时每个实例独立，严格全局限流再换 Redis。
+
+**评论审核**
+
+在内容类型的 `settings` 里加：
+
+```json
+{ "moderation": true }
+```
+
+- 新评论写入 `status = 'pending'`
+- 公开接口 / 统计只返回 `published`
+- 后台「评论管理」页可按状态筛选，编辑时改成 `published` / `rejected`
+- 旧评论表启动时自动补 `status` 列，历史数据默认 `published`
+
+**已购买校验**
+
+在内容类型 `settings` 里加：
+
+```json
+{ "verifiedPurchaseOnly": true }
+```
+
+- 服务端用用户 Logto token 换 Saleor token，再查 `me.orders`
+- 按产品 slug 匹配已支付且未取消的订单
+- 失败返回 `403` / `503`，不会静默放行
+- 需要 `SALEOR_API_URL` + `SALEOR_OIDC_PLUGIN_ID`（默认已配）
+- 前台提交时额外带 `X-Logto-Id-Token` 请求头
+- 查询结果缓存 5 分钟（未购买缓存 1 分钟）
+- 只对 `/public-api/content/product_review/entries` 生效；前台要开 `NEXT_PUBLIC_CONTENT_ENGINE=1`
+
+### 新内容类型与前台 renderer（Phase 4）
+
+前台 PDP 会读 `GET /content/slots`，按 `position` 渲染非 `product_review` 的内容位。内置 renderer：
+
+| renderer | 字段约定 | 展示 |
+|----------|----------|------|
+| `faq_list` | `question` / `answer` | 折叠 FAQ |
+| `spec_table` | `key` / `value`，或字段本身 | 规格表 |
+| `doc_list` | `title` / `url` / `content` | 文档列表 |
+| `tutorial_list` | `title` / `content` | 有序教程 |
+| `regulation_list` | `title` / `content` | 法规列表 |
+| `rich_text` | `content` / `body` / `text` | 普通段落 |
+
+- 字段名不符合约定也没关系，会落到通用 key/value 渲染
+- `display_mode = accordion` 折叠块；`tab` 多个内容位合并成 Tab；`sidebar` 卡片样式
+- `product_review` 仍由现有评论组件处理，新组件会跳过
+- 前台要开 `NEXT_PUBLIC_CONTENT_ENGINE=1`
+
+所以运营在「内容模型」里新建 `faq` → 加 `question`/`answer` → 配一个 `product` 内容位，不需要改前台代码。
+
+### AI 草稿（Phase 4）
+
+后台「内容模型 → 字段 → AI 草稿」或直接调：
+
+```http
+POST /public-api/content/admin/ai-draft
+Authorization: <Directus 管理员 Token>
+Content-Type: application/json
+
+{
+  "site": "24kvape",
+  "typeKey": "faq",
+  "productSku": "BANG-001",
+  "locale": "en",
+  "prompt": "语气简洁，不要医疗功效"
+}
+```
+
+- 只对同时标记 `submit_enabled` + `ai_enabled` 的字段生成；必填字段也要开 AI，否则校验会失败
+- 输出经 `validateSubmission` 校验
+- 写 `content_entries.status = 'draft'`，**不会发布**
+- 需要系统设置里已有 `ai_api_url` / `ai_api_key` / `ai_model`
+- `product_review` 拒绝走这里，评论 AI 继续用原任务
+
+### 初始化
+
+扩展启动时会自动建表 + 写入默认数据（幂等）。也可手工触发：
+
+```bash
+node scripts/seed-content-engine.mjs
+```
+
+默认站点可用 `DEFAULT_SITE_KEY` / `DEFAULT_SITE_NAME` 覆盖。
+
+---
+
+## 媒体存储：腾讯云 COS / S3 + CDN
+
+评论图默认还在本地 `uploads/`。要上对象存储：
+
+1. 在 `.env` 配 `STORAGE_LOCATIONS=local,s3` + `STORAGE_S3_*`（腾讯 COS 用 S3 兼容端点）
+2. 上传默认走 `MEDIA_STORAGE=s3`；`MEDIA_CDN_BASE=https://media.24kvape.com`
+3. 存量文件迁移：
+
+```bash
+cd scripts && npm install
+node scripts/migrate-media-to-s3.mjs --dry-run
+node scripts/migrate-media-to-s3.mjs
+```
+
+- 评论图用 **public-read**（公开桶 + CDN + 防盗链）
+- 旧的 `/assets/{id}` 继续兼容
+- 本地 `uploads/` 保留 7 天回滚，`MEDIA_STORAGE=local` 可切回
+
+配置示例见 `.env.1panel.example` 末尾。

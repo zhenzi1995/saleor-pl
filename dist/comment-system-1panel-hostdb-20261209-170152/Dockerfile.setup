@@ -1,0 +1,5 @@
+FROM node:20-alpine
+WORKDIR /app
+COPY scripts/setup-collections.mjs ./scripts/
+COPY extensions/directus-extension-comment-system/src/lib/studio-trim.js ./extensions/directus-extension-comment-system/src/lib/
+CMD ["node", "scripts/setup-collections.mjs"]

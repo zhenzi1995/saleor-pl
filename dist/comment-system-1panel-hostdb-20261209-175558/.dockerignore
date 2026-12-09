@@ -1,0 +1,11 @@
+node_modules
+extensions/**/node_modules
+uploads
+.env
+.env.*
+!.env.1panel.example
+.git
+.gitignore
+*.md
+.cursor
+terminals

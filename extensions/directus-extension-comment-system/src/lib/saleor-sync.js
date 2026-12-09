@@ -7,6 +7,23 @@ const SLUGS_QUERY = `
       edges {
         node {
           slug
+          name
+          description
+          thumbnail {
+            url
+          }
+          attributes {
+            attribute {
+              slug
+              name
+            }
+            values {
+              name
+              plainText
+              boolean
+              dateTime
+            }
+          }
         }
       }
       pageInfo {
@@ -16,6 +33,52 @@ const SLUGS_QUERY = `
     }
   }
 `;
+
+/** Saleor attributes → 扁平 specs JSON */
+function specsFromAttributes(attributes) {
+  const specs = {};
+  for (const item of attributes || []) {
+    const key = String(item?.attribute?.slug || item?.attribute?.name || '').trim();
+    if (!key) continue;
+    const values = (item?.values || [])
+      .map((value) => {
+        if (value?.plainText) return String(value.plainText).trim();
+        if (value?.name) return String(value.name).trim();
+        if (typeof value?.boolean === 'boolean') return value.boolean;
+        if (value?.dateTime) return String(value.dateTime);
+        return null;
+      })
+      .filter((value) => value !== null && value !== '');
+    if (!values.length) continue;
+    specs[key] = values.length === 1 ? values[0] : values;
+  }
+  return specs;
+}
+
+/** EditorJS / 纯文本 description → 短纯文本 */
+function plainDescription(raw) {
+  if (!raw) return null;
+  const text = String(raw);
+  // Saleor description 有时是 EditorJS JSON 字符串
+  if (text.startsWith('{') || text.startsWith('[')) {
+    try {
+      const parsed = JSON.parse(text);
+      const blocks = parsed?.blocks;
+      if (Array.isArray(blocks)) {
+        return blocks
+          .map((block) => block?.data?.text || '')
+          .join(' ')
+          .replace(/<[^>]+>/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .slice(0, 2000) || null;
+      }
+    } catch {
+      // fall through
+    }
+  }
+  return text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 2000) || null;
+}
 
 const PAGE_SIZE = 100;
 
@@ -54,9 +117,9 @@ async function saleorGraphql(apiUrl, query, variables) {
   return json.data;
 }
 
-/** 拉取某 Saleor 渠道下全部商品 slug（分页） */
-export async function fetchSaleorProductSlugs(apiUrl, channel) {
-  const slugs = [];
+/** 拉取某 Saleor 渠道下全部商品（slug / name / thumbnail） */
+export async function fetchSaleorProducts(apiUrl, channel) {
+  const products = [];
   let after = null;
 
   while (true) {
@@ -69,8 +132,16 @@ export async function fetchSaleorProductSlugs(apiUrl, channel) {
     if (!connection) break;
 
     for (const edge of connection.edges ?? []) {
-      const slug = edge?.node?.slug;
-      if (slug) slugs.push(String(slug).trim());
+      const node = edge?.node;
+      const slug = String(node?.slug || '').trim();
+      if (!slug) continue;
+      products.push({
+        slug,
+        name: node?.name ? String(node.name).trim() : null,
+        thumbnail: node?.thumbnail?.url ? String(node.thumbnail.url).trim() : null,
+        description: plainDescription(node?.description),
+        specs: specsFromAttributes(node?.attributes),
+      });
     }
 
     if (!connection.pageInfo?.hasNextPage) break;
@@ -78,25 +149,61 @@ export async function fetchSaleorProductSlugs(apiUrl, channel) {
     if (!after) break;
   }
 
-  return slugs;
+  return products;
 }
 
-async function bulkInsertProducts(database, skus) {
-  if (!skus.length) return [];
+/** 拉取某 Saleor 渠道下全部商品 slug（分页） */
+export async function fetchSaleorProductSlugs(apiUrl, channel) {
+  const products = await fetchSaleorProducts(apiUrl, channel);
+  return products.map((product) => product.slug);
+}
 
-  const created = [];
-  const chunkSize = 100;
-  for (let i = 0; i < skus.length; i += chunkSize) {
-    const chunk = skus.slice(i, i + chunkSize);
-    const placeholders = chunk.map(() => '(?)').join(',');
-    const result = await database.raw(
-      `INSERT INTO products (sku) VALUES ${placeholders}
-       ON CONFLICT (sku) DO NOTHING RETURNING sku`,
-      chunk,
+const PRODUCT_CHUNK_SIZE = 100;
+
+/** 批量写入/更新 products（sku / name / thumbnail / description / specs） */
+async function upsertProducts(database, products) {
+  if (!products.length) return;
+
+  for (let i = 0; i < products.length; i += PRODUCT_CHUNK_SIZE) {
+    const chunk = products.slice(i, i + PRODUCT_CHUNK_SIZE);
+    const values = [];
+    const placeholders = [];
+    for (const product of chunk) {
+      placeholders.push('(?, ?, ?, ?, ?::jsonb)');
+      values.push(
+        product.slug,
+        product.name,
+        product.thumbnail,
+        product.description ?? null,
+        JSON.stringify(product.specs && typeof product.specs === 'object' ? product.specs : {}),
+      );
+    }
+    await database.raw(
+      `INSERT INTO products (sku, name, thumbnail, description, specs) VALUES ${placeholders.join(',')}
+       ON CONFLICT (sku) DO UPDATE
+         SET name = COALESCE(EXCLUDED.name, products.name),
+             thumbnail = COALESCE(EXCLUDED.thumbnail, products.thumbnail),
+             description = COALESCE(EXCLUDED.description, products.description),
+             specs = CASE
+               WHEN EXCLUDED.specs = '{}'::jsonb THEN products.specs
+               ELSE EXCLUDED.specs
+             END,
+             date_updated = NOW()`,
+      values,
     );
-    created.push(...(result.rows ?? []).map((r) => r.sku));
   }
-  return created;
+}
+
+/** 返回已存在的 sku 集合（分块查询） */
+async function existingProductSkus(database, skus) {
+  const existing = new Set();
+  for (let i = 0; i < skus.length; i += PRODUCT_CHUNK_SIZE) {
+    const chunk = skus.slice(i, i + PRODUCT_CHUNK_SIZE);
+    if (!chunk.length) continue;
+    const rows = await database('products').whereIn('sku', chunk).select('sku');
+    for (const row of rows) existing.add(row.sku);
+  }
+  return existing;
 }
 
 /**
@@ -120,15 +227,21 @@ export async function syncSaleorProducts(database, env, logger, options = {}) {
   }
 
   const slugSet = new Set();
+  const productBySlug = new Map();
   const perChannel = {};
   const perChannelSlugs = {};
 
   for (const channel of channels) {
     try {
-      const list = await fetchSaleorProductSlugs(apiUrl, channel);
+      const list = await fetchSaleorProducts(apiUrl, channel);
       perChannel[channel] = list.length;
-      perChannelSlugs[channel] = list;
-      for (const slug of list) slugSet.add(slug);
+      perChannelSlugs[channel] = list.map((product) => product.slug);
+      for (const product of list) {
+        slugSet.add(product.slug);
+        if (!productBySlug.has(product.slug) || product.name) {
+          productBySlug.set(product.slug, product);
+        }
+      }
     } catch (error) {
       logger?.error?.(error, `Saleor 渠道 ${channel} 拉取失败`);
       perChannel[channel] = -1;
@@ -146,8 +259,20 @@ export async function syncSaleorProducts(database, env, logger, options = {}) {
     };
   }
 
-  const createdSkus = await bulkInsertProducts(database, slugs);
+  const products = slugs.map(
+    (slug) =>
+      productBySlug.get(slug) ?? {
+        slug,
+        name: null,
+        thumbnail: null,
+        description: null,
+        specs: {},
+      },
+  );
+  const existing = await existingProductSkus(database, slugs);
+  const createdSkus = slugs.filter((slug) => !existing.has(slug));
   const skipped = slugs.length - createdSkus.length;
+  await upsertProducts(database, products);
 
   const existingAiSkus = parseJsonArray(settings.ai_comment_skus, []);
   const aiSkuSet = new Set(existingAiSkus);

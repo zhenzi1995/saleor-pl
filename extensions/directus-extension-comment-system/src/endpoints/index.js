@@ -1,5 +1,5 @@
 import { Readable } from 'node:stream';
-import Busboy from 'busboy';
+
 import {
   ensureChannelTable,
   createCommentTable,
@@ -13,6 +13,18 @@ import {
 } from '../lib/oidc.js';
 import { maskEmailForPublic } from '../lib/mask-email.js';
 import { WIDGET_JS } from '../lib/widget.js';
+import {
+  getUploadStorage,
+  mediaUrlForFile,
+  normalizeMediaRows,
+} from '../lib/media.js';
+import { readSingleImage } from '../lib/image-upload.js';
+import {
+  checkRateLimit,
+  rateLimitConfig,
+  rateLimitKey,
+} from '../lib/rate-limit.js';
+import { registerContentRoutes } from './content.js';
 
 function maskCommentRowForPublic(row) {
   if (!row) return row;
@@ -46,11 +58,11 @@ async function fetchProductCommentsForChannel(database, channelSlug, productId, 
   const langCond = lang ? ' AND c.lang = ?' : '';
   const params = lang ? [productId, lang] : [productId];
   const result = await database.raw(
-    `SELECT c.id, c.product_id, c.user_id, c.rating, c.content, c.media_links, c.likes, c.lang, c.date_created,
+    `SELECT c.id, c.product_id, c.user_id, c.rating, c.content, c.media_links, c.likes, c.lang, c.status, c.date_created,
             u.email AS user_email
      FROM "${table}" c
      LEFT JOIN comment_users u ON c.user_id = u.id
-     WHERE c.product_id = ?${langCond}`,
+     WHERE c.product_id = ? AND c.status = 'published'${langCond}`,
     params,
   );
   return sortCommentRows(result.rows ?? []);
@@ -97,60 +109,6 @@ function paginated(items, total, page, pageSize) {
   };
 }
 
-const UPLOAD_ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
-const UPLOAD_MAX_BYTES = 5 * 1024 * 1024;
-
-function httpError(status, message) {
-  const error = new Error(message);
-  error.status = status;
-  return error;
-}
-
-/** 解析 multipart，只收一张图片（类型/大小受限），返回内存 Buffer */
-function readSingleImage(req) {
-  return new Promise((resolve, reject) => {
-    const busboy = Busboy({
-      headers: req.headers,
-      limits: { files: 1, fileSize: UPLOAD_MAX_BYTES },
-    });
-    let found = null;
-    let failure = null;
-
-    busboy.on('file', (field, stream, info) => {
-      if (field !== 'file') {
-        stream.resume();
-        return;
-      }
-      if (!UPLOAD_ALLOWED_TYPES.includes(info.mimeType)) {
-        failure = httpError(400, '不支持的文件类型');
-        stream.resume();
-        return;
-      }
-      const chunks = [];
-      stream.on('data', (chunk) => chunks.push(chunk));
-      stream.on('limit', () => {
-        failure = httpError(400, '文件过大（最大 5MB）');
-      });
-      stream.on('end', () => {
-        if (!failure) {
-          found = {
-            buffer: Buffer.concat(chunks),
-            mimeType: info.mimeType,
-            filename: String(info.filename || 'review.jpg').slice(0, 120),
-          };
-        }
-      });
-    });
-    busboy.on('error', reject);
-    busboy.on('close', () => {
-      if (failure) return reject(failure);
-      if (!found) return reject(httpError(400, '缺少 file 字段'));
-      resolve(found);
-    });
-    req.pipe(busboy);
-  });
-}
-
 function requireAdmin(req, res) {
   if (!req.accountability?.admin) {
     res.status(403).json({ error: '需要 Directus 管理员权限' });
@@ -166,11 +124,14 @@ export default {
     router.use((req, res, next) => {
       res.setHeader('Access-Control-Allow-Origin', '*');
       res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PATCH,DELETE,OPTIONS');
-      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Logto-Id-Token, X-Store-Key, X-API-Key');
       res.setHeader('Access-Control-Max-Age', '86400');
       if (req.method === 'OPTIONS') return res.sendStatus(204);
       next();
     });
+
+    // 内容引擎：/public-api/content/*
+    registerContentRoutes(router, { database, env, logger, services, getSchema });
 
     // 可嵌入挂件脚本：任意站点 <script src=".../public-api/widget.js"> 引入
     router.get('/widget.js', (req, res) => {
@@ -186,6 +147,16 @@ export default {
         if (!token) return res.status(401).json({ error: '缺少 Bearer Token' });
 
         const user = await resolveUserFromToken(database, env, token);
+
+        const rate = checkRateLimit(
+          rateLimitKey(req, 'comments:create', user),
+          rateLimitConfig(env),
+        );
+        if (!rate.allowed) {
+          res.set('Retry-After', String(rate.retryAfter));
+          return res.status(429).json({ error: '请求太频繁，请稍后再试', retryAfter: rate.retryAfter });
+        }
+
         const { channelSlug, productSku, rating, content, mediaLinks } = req.body ?? {};
 
         if (!channelSlug || !productSku || !rating || !content) {
@@ -204,11 +175,12 @@ export default {
         const result = await database.raw(
           `INSERT INTO "${table}" (product_id, user_id, rating, content, media_links)
            VALUES (?, ?, ?, ?, ?::jsonb)
-           RETURNING id, product_id, user_id, rating, content, media_links, date_created`,
+           RETURNING id, product_id, user_id, rating, content, media_links, status, date_created`,
           [product.id, user.id, rating, content, links],
         );
 
-        return res.json(result.rows[0]);
+        const [row] = await normalizeMediaRows(database, env, result.rows ?? []);
+        return res.json(row);
       } catch (error) {
         logger?.error?.(error);
         return res.status(500).json({ error: error.message || '服务器错误' });
@@ -225,7 +197,16 @@ export default {
       try {
         const token = extractBearerToken(req);
         if (!token) return res.status(401).json({ error: '缺少 Bearer Token' });
-        await resolveUserFromToken(database, env, token);
+        const user = await resolveUserFromToken(database, env, token);
+
+        const rate = checkRateLimit(
+          rateLimitKey(req, 'comments:upload', user),
+          rateLimitConfig(env),
+        );
+        if (!rate.allowed) {
+          res.set('Retry-After', String(rate.retryAfter));
+          return res.status(429).json({ error: '上传太频繁，请稍后再试', retryAfter: rate.retryAfter });
+        }
 
         const contentType = String(req.headers['content-type'] || '');
         if (!contentType.toLowerCase().startsWith('multipart/form-data')) {
@@ -237,14 +218,19 @@ export default {
           schema: await getSchema(),
           accountability: null,
         });
-        const storage =
-          String(env.STORAGE_LOCATIONS || 'local').split(',')[0].trim() || 'local';
+        const storage = getUploadStorage(env);
         const id = await filesService.uploadOne(Readable.from(file.buffer), {
           filename_download: file.filename,
           type: file.mimeType,
           storage,
         });
-        return res.json({ id });
+        const fileRow = await database('directus_files').where({ id }).first();
+        return res.json({
+          id,
+          url: mediaUrlForFile(env, fileRow),
+          key: fileRow?.filename_disk ?? null,
+          storage,
+        });
       } catch (error) {
         if (error?.status) {
           return res.status(error.status).json({ error: error.message });
@@ -279,7 +265,7 @@ export default {
         );
         const total = countResult.rows?.[0]?.count ?? 0;
         const listResult = await database.raw(
-          `SELECT c.id, c.product_id, c.user_id, c.rating, c.content, c.media_links, c.likes, c.lang, c.date_created,
+          `SELECT c.id, c.product_id, c.user_id, c.rating, c.content, c.media_links, c.likes, c.lang, c.status, c.date_created,
                   p.sku AS product_sku, u.email AS user_email
            FROM "${table}" c
            LEFT JOIN products p ON c.product_id = p.id
@@ -289,7 +275,8 @@ export default {
            LIMIT ? OFFSET ?`,
           [user.id, pageSize, offset],
         );
-        return res.json(paginated(listResult.rows ?? [], total, page, pageSize));
+        const items = await normalizeMediaRows(database, env, listResult.rows ?? []);
+        return res.json(paginated(items, total, page, pageSize));
       } catch (error) {
         logger?.error?.(error);
         return res.status(500).json({ error: error.message || '服务器错误' });
@@ -374,7 +361,8 @@ export default {
           [product.id, user.id, score, String(content).trim(), links, langVal],
         );
 
-        return res.status(201).json(result.rows[0]);
+        const [row] = await normalizeMediaRows(database, env, result.rows ?? []);
+        return res.status(201).json(row);
       } catch (error) {
         logger?.error?.(error);
         return res.status(500).json({ error: error.message || '服务器错误' });
@@ -407,7 +395,11 @@ export default {
 
         const allRows = await fetchProductCommentsForChannel(database, channelSlug, product.id, lang);
         const pageResult = paginateComments(channelSlug, allRows, page, pageSize);
-        pageResult.items = pageResult.items.map(maskCommentRowForPublic);
+        pageResult.items = await normalizeMediaRows(
+          database,
+          env,
+          pageResult.items.map(maskCommentRowForPublic),
+        );
         return res.json(pageResult);
       } catch (error) {
         logger?.error?.(error);
@@ -509,7 +501,7 @@ export default {
         const delta = action === 'unlike' ? -1 : 1;
         const result = await database.raw(
           `UPDATE "${table}" SET likes = GREATEST(0, likes + ?)
-           WHERE id = ? RETURNING id, likes`,
+           WHERE id = ? AND status = 'published' RETURNING id, likes`,
           [delta, commentId],
         );
         if (!result.rows?.length) return res.status(404).json({ error: '评论不存在' });
@@ -531,10 +523,15 @@ export default {
         const offset = (page - 1) * pageSize;
         const productSku = String(req.query.productSku || '').trim();
         const userEmail = String(req.query.userEmail || '').trim();
+        const statusFilter = String(req.query.status || '').trim();
         const table = await ensureChannelTable(database, slug);
 
         const conditions = [];
         const params = [];
+        if (['published', 'pending', 'rejected'].includes(statusFilter)) {
+          conditions.push('c.status = ?');
+          params.push(statusFilter);
+        }
         if (productSku) {
           conditions.push('p.sku ILIKE ?');
           params.push(`%${productSku}%`);
@@ -556,7 +553,7 @@ export default {
         const total = countResult.rows?.[0]?.count ?? 0;
 
         const listResult = await database.raw(
-          `SELECT c.id, c.product_id, c.user_id, c.rating, c.content, c.media_links, c.likes, c.lang, c.date_created,
+          `SELECT c.id, c.product_id, c.user_id, c.rating, c.content, c.media_links, c.likes, c.lang, c.status, c.date_created,
                   p.sku AS product_sku, u.email AS user_email
            FROM "${table}" c
            LEFT JOIN products p ON c.product_id = p.id
@@ -567,7 +564,8 @@ export default {
           [...params, pageSize, offset],
         );
 
-        return res.json(paginated(listResult.rows ?? [], total, page, pageSize));
+        const items = await normalizeMediaRows(database, env, listResult.rows ?? []);
+        return res.json(paginated(items, total, page, pageSize));
       } catch (error) {
         logger?.error?.(error);
         return res.status(500).json({ error: error.message || '服务器错误' });
@@ -588,10 +586,11 @@ export default {
         const result = await database.raw(
           `INSERT INTO "${table}" (product_id, user_id, rating, content, media_links)
            VALUES (?, ?, ?, ?, ?::jsonb)
-           RETURNING id, product_id, user_id, rating, content, media_links, date_created`,
+           RETURNING id, product_id, user_id, rating, content, media_links, status, date_created`,
           [productId, userId, rating, content, links],
         );
-        return res.status(201).json(result.rows[0]);
+        const [row] = await normalizeMediaRows(database, env, result.rows ?? []);
+        return res.status(201).json(row);
       } catch (error) {
         logger?.error?.(error);
         return res.status(500).json({ error: error.message || '服务器错误' });
@@ -615,13 +614,18 @@ export default {
         const links = JSON.stringify(
           parseMediaLinks(req.body?.mediaLinks ?? row.media_links),
         );
+        const requestedStatus = String(req.body?.status || '').trim();
+        const status = ['published', 'pending', 'rejected'].includes(requestedStatus)
+          ? requestedStatus
+          : row.status || 'published';
 
         const result = await database.raw(
-          `UPDATE "${table}" SET rating = ?, content = ?, media_links = ?::jsonb
-           WHERE id = ? RETURNING id, product_id, user_id, rating, content, media_links, date_created`,
-          [rating, content, links, id],
+          `UPDATE "${table}" SET rating = ?, content = ?, media_links = ?::jsonb, status = ?
+           WHERE id = ? RETURNING id, product_id, user_id, rating, content, media_links, status, date_created`,
+          [rating, content, links, status, id],
         );
-        return res.json(result.rows[0]);
+        const [savedRow] = await normalizeMediaRows(database, env, result.rows ?? []);
+        return res.json(savedRow);
       } catch (error) {
         logger?.error?.(error);
         return res.status(500).json({ error: error.message || '服务器错误' });

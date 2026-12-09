@@ -28,6 +28,14 @@
 					@keyup.enter="applyFilter"
 				/>
 			</div>
+			<span class="pl-cmt-label">状态</span>
+			<div class="pl-cmt-ctrl-wrap pl-cmt-ctrl-wrap--status">
+				<v-select
+					v-model="filterStatus"
+					class="pl-cmt-ctrl"
+					:items="statusItems"
+				/>
+			</div>
 			<v-button class="pl-cmt-btn" @click="applyFilter">
 				<v-icon name="search" small left />筛选
 			</v-button>
@@ -61,16 +69,17 @@
 						<th>用户邮箱</th>
 						<th>评论内容</th>
 						<th class="col-media">图片</th>
+						<th>状态</th>
 						<th>创建时间</th>
 						<th class="col-actions">操作</th>
 					</tr>
 				</thead>
 				<tbody>
 					<tr v-if="loading">
-						<td colspan="8" class="empty">加载中…</td>
+						<td colspan="9" class="empty">加载中…</td>
 					</tr>
 					<tr v-else-if="!comments.length">
-						<td colspan="8" class="empty">暂无评论</td>
+						<td colspan="9" class="empty">暂无评论</td>
 					</tr>
 					<tr v-for="row in comments" :key="row.id">
 						<td>
@@ -97,6 +106,11 @@
 								</a>
 							</div>
 							<span v-else class="media-none">—</span>
+						</td>
+						<td>
+							<span :class="['cm-status', `cm-status--${row.status || 'published'}`]">
+								{{ statusLabel(row.status) }}
+							</span>
 						</td>
 						<td>{{ formatDate(row.date_created) }}</td>
 						<td class="col-actions">
@@ -140,6 +154,10 @@
 						<v-textarea v-model="form.content" />
 					</div>
 					<div class="form-field">
+						<div class="label">状态</div>
+						<v-select v-model="form.status" :items="statusItems.filter((item) => item.value)" />
+					</div>
+					<div class="form-field">
 						<div class="label">媒体链接（每行一个 URL，可选）</div>
 						<v-textarea v-model="form.mediaLinksText" placeholder="https://example.com/a.jpg" />
 					</div>
@@ -178,8 +196,10 @@ export default {
 			channelSlug: null,
 			filterSku: '',
 			filterEmail: '',
+			filterStatus: '',
 			activeSku: '',
 			activeEmail: '',
+			activeStatus: '',
 			comments: [],
 			selection: [],
 			page: 1,
@@ -196,6 +216,7 @@ export default {
 				rating: 8,
 				content: '',
 				mediaLinksText: '',
+				status: 'published',
 			},
 		};
 	},
@@ -205,6 +226,14 @@ export default {
 				text: c.slug,
 				value: c.slug,
 			}));
+		},
+		statusItems() {
+			return [
+				{ text: '全部状态', value: '' },
+				{ text: '已发布', value: 'published' },
+				{ text: '待审核', value: 'pending' },
+				{ text: '已拒绝', value: 'rejected' },
+			];
 		},
 		totalPages() {
 			return Math.ceil(this.total / this.pageSize) || 0;
@@ -242,6 +271,7 @@ export default {
 						pageSize: this.pageSize,
 						productSku: this.activeSku || undefined,
 						userEmail: this.activeEmail || undefined,
+						status: this.activeStatus || undefined,
 					},
 				});
 				this.comments = data.items ?? [];
@@ -261,14 +291,17 @@ export default {
 		applyFilter() {
 			this.activeSku = this.filterSku.trim();
 			this.activeEmail = this.filterEmail.trim();
+			this.activeStatus = this.filterStatus || '';
 			this.page = 1;
 			this.loadComments();
 		},
 		resetFilter() {
 			this.filterSku = '';
 			this.filterEmail = '';
+			this.filterStatus = '';
 			this.activeSku = '';
 			this.activeEmail = '';
+			this.activeStatus = '';
 			this.page = 1;
 			this.loadComments();
 		},
@@ -294,6 +327,7 @@ export default {
 				rating: row.rating,
 				content: row.content,
 				mediaLinksText: mediaLinksToLines(row.media_links),
+				status: row.status || 'published',
 			};
 			this.dialogOpen = true;
 		},
@@ -311,6 +345,7 @@ export default {
 						rating: Number(this.form.rating),
 						content: this.form.content.trim(),
 						mediaLinks,
+						status: this.form.status,
 					},
 				);
 				this.dialogOpen = false;
@@ -340,6 +375,11 @@ export default {
 			} catch (e) {
 				this.error = e?.response?.data?.error || e.message || '批量删除失败';
 			}
+		},
+		statusLabel(status) {
+			if (status === 'pending') return '待审核';
+			if (status === 'rejected') return '已拒绝';
+			return '已发布';
 		},
 		mediaOf(row) {
 			const links = row?.media_links;
@@ -395,6 +435,11 @@ export default {
 	max-width: 140px !important;
 	flex-basis: 140px !important;
 }
+.pl-cmt-page > .pl-cmt-toolbar .pl-cmt-ctrl-wrap--status {
+	width: 120px !important;
+	max-width: 120px !important;
+	flex-basis: 120px !important;
+}
 
 .pl-cmt-page > .pl-cmt-toolbar .pl-cmt-ctrl-wrap .v-input,
 .pl-cmt-page > .pl-cmt-toolbar .pl-cmt-ctrl-wrap .v-select {
@@ -433,6 +478,27 @@ export default {
 	line-height: 40px !important;
 	padding-top: 0 !important;
 	padding-bottom: 0 !important;
+}
+.cm-status {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 8px;
+	border-radius: 999px;
+	font-size: 12px;
+	line-height: 1.5;
+	white-space: nowrap;
+}
+.cm-status--published {
+	color: #1f7a4d;
+	background: rgba(31, 122, 77, 0.12);
+}
+.cm-status--pending {
+	color: #9a6700;
+	background: rgba(154, 103, 0, 0.12);
+}
+.cm-status--rejected {
+	color: #b42318;
+	background: rgba(180, 35, 24, 0.12);
 }
 </style>
 

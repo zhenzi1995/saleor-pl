@@ -29,7 +29,15 @@ cp "${ROOT}/.dockerignore" "${STAGE}/.dockerignore"
 cp "${ROOT}/database/init.sql" "${STAGE}/database/init.sql"
 cp "${ROOT}/database/grant-public-files.sql" "${STAGE}/database/grant-public-files.sql"
 cp "${ROOT}/database/migrate-prod.sql" "${STAGE}/database/migrate-prod.sql"
+cp "${ROOT}/database/migrate-content-engine.sql" "${STAGE}/database/migrate-content-engine.sql"
+cp "${ROOT}/database/migrate-content-phase6.sql" "${STAGE}/database/migrate-content-phase6.sql"
 cp "${ROOT}/scripts/setup-collections.mjs" "${STAGE}/scripts/setup-collections.mjs"
+cp "${ROOT}/scripts/seed-content-engine.mjs" "${STAGE}/scripts/seed-content-engine.mjs"
+cp "${ROOT}/scripts/migrate-media-to-s3.mjs" "${STAGE}/scripts/migrate-media-to-s3.mjs"
+cp "${ROOT}/scripts/migrate-reviews-to-entries.mjs" "${STAGE}/scripts/migrate-reviews-to-entries.mjs"
+cp "${ROOT}/scripts/verify-content-phase6.mjs" "${STAGE}/scripts/verify-content-phase6.mjs"
+cp "${ROOT}/scripts/package.json" "${STAGE}/scripts/package.json"
+cp "${ROOT}/scripts/package-lock.json" "${STAGE}/scripts/package-lock.json" 2>/dev/null || true
 cp "${ROOT}/.env.1panel-hostdb.example" "${STAGE}/.env.example"
 
 rsync -a \
@@ -51,8 +59,13 @@ cat > "${STAGE}/README-1PANEL.txt" <<'EOF'
   2. cd /opt/comment-system
   3. docker compose up -d --build
      或 1Panel → 容器 → 编排 → 重新构建 → 启动
-  4. 首次升级或字段未同步时，执行 database/migrate-prod.sql
+  4. 已有库升级依次执行（幂等）：
+       database/migrate-prod.sql
+       database/migrate-content-engine.sql
+       database/migrate-content-phase6.sql
   5. 评论图片需公开读时执行 database/grant-public-files.sql
+  6. 可选：node scripts/migrate-reviews-to-entries.mjs --dry-run
+            node scripts/verify-content-phase6.mjs
 
 首次部署：
   1. 解压到 /opt/comment-system
