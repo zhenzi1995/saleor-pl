@@ -205,7 +205,6 @@ const COLLECTIONS = [
     display_template: 'AI日志',
     translation: 'AI日志',
     sort: 2,
-    layout: 'ai-logs',
   },
   {
     collection: 'sites',
@@ -238,7 +237,6 @@ const COLLECTIONS = [
     display_template: '{{label}} ({{key}})',
     translation: '内容字段',
     sort: 11,
-    layout: 'filter-table',
   },
   {
     collection: 'content_entries',
@@ -247,7 +245,6 @@ const COLLECTIONS = [
     display_template: '{{id}}',
     translation: '内容列表',
     sort: 1,
-    layout: 'filter-table',
   },
   {
     collection: 'content_slots',
@@ -1032,134 +1029,38 @@ async function ensureCommentLayoutPreset(token) {
   await ensureLayoutPreset(token, 'comment_manager', 'comment-manager');
 }
 
-async function ensureContentEntriesColumns(token) {
+/** 删除集合的全部视图预设 → 回落到 Directus 原生表格布局（自带删除/修改/分页） */
+async function resetPresetsToTabular(token, collection, label) {
   const headers = {
     Authorization: `Bearer ${token}`,
     'Content-Type': 'application/json',
   };
-  const widths = {
-    type_id: 220,
-    status: 100,
-    product_sku: 180,
-    channel_slug: 130,
-    site_key: 100,
-    locale: 80,
-    date_created: 170,
-    date_updated: 170,
-  };
-  const fields = [
-    'type_id',
-    'status',
-    'product_sku',
-    'channel_slug',
-    'site_key',
-    'locale',
-    'date_created',
-    'date_updated',
-  ];
-
   const listRes = await fetch(
-    `${BASE}/presets?filter[collection][_eq]=content_entries&limit=-1`,
+    `${BASE}/presets?filter[collection][_eq]=${encodeURIComponent(collection)}&limit=-1`,
     { headers },
   );
   const list = listRes.ok ? (await listRes.json()).data ?? [] : [];
-  if (!list.length) {
-    const res = await fetch(`${BASE}/presets`, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify({
-        collection: 'content_entries',
-        layout: 'filter-table',
-        layout_options: {},
-      }),
-    });
-    if (res.ok) console.log('+ 内容列表默认列已创建');
-    else console.warn('  内容列表默认列创建跳过');
-    return;
-  }
-
   for (const preset of list) {
-    const options = preset.layout_options || {};
-    const tabular = { ...(options.tabular || {}) };
-    tabular.widths = { ...(tabular.widths || {}), ...widths };
-    tabular.fields = fields;
     const res = await fetch(`${BASE}/presets/${preset.id}`, {
-      method: 'PATCH',
+      method: 'DELETE',
       headers,
-      body: JSON.stringify({ layout: 'filter-table', layout_options: {} }),
     });
-    if (!res.ok) {
-      console.warn(`  内容列表列设置跳过: ${preset.id}`);
-    }
+    if (!res.ok) console.warn(`  预设删除跳过: ${preset.id}`);
   }
-  console.log('✓ 内容列表默认列：状态 / 语言 / 创建时间 / 更新时间');
+  console.log(`✓ ${label}：已切回原生表格布局（自带删除/修改/分页）`);
+}
+
+async function ensureContentEntriesColumns(token) {
+  await resetPresetsToTabular(token, 'content_entries', '内容列表');
 }
 
 async function ensureContentFieldColumns(token) {
-  const headers = {
-    Authorization: `Bearer ${token}`,
-    'Content-Type': 'application/json',
-  };
-  const widths = {
-    type_id: 190,
-    key: 140,
-    label: 160,
-    field_type: 120,
-    position: 80,
-    required: 70,
-    submit_enabled: 80,
-    read_enabled: 80,
-    ai_enabled: 80,
-    enabled: 70,
-  };
-  const fields = [
-    'type_id',
-    'key',
-    'label',
-    'field_type',
-    'position',
-    'required',
-    'submit_enabled',
-    'read_enabled',
-    'ai_enabled',
-    'enabled',
-  ];
-  const listRes = await fetch(
-    `${BASE}/presets?filter[collection][_eq]=content_fields&limit=-1`,
-    { headers },
-  );
-  const list = listRes.ok ? (await listRes.json()).data ?? [] : [];
-  if (!list.length) {
-    const res = await fetch(`${BASE}/presets`, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify({
-        collection: 'content_fields',
-        layout: 'filter-table',
-        layout_options: {},
-      }),
-    });
-    if (!res.ok) console.warn('  内容字段默认列创建跳过');
-    return;
-  }
-  for (const preset of list) {
-    const options = preset.layout_options || {};
-    const tabular = { ...(options.tabular || {}) };
-    tabular.widths = { ...(tabular.widths || {}), ...widths };
-    tabular.fields = fields;
-    const res = await fetch(`${BASE}/presets/${preset.id}`, {
-      method: 'PATCH',
-      headers,
-      body: JSON.stringify({ layout: 'filter-table', layout_options: {} }),
-    });
-    if (!res.ok) console.warn(`  内容字段列设置跳过: ${preset.id}`);
-  }
-  console.log('✓ 内容字段默认列：内容类型 / Key / 字段名 / 类型');
+  await resetPresetsToTabular(token, 'content_fields', '内容字段');
 }
 
 async function ensureContentModelsLayoutPreset(token) {
   await ensureLayoutPreset(token, 'content_models', 'content-models');
-  await ensureLayoutPreset(token, 'content_ai_logs', 'ai-logs');
+  await resetPresetsToTabular(token, 'content_ai_logs', 'AI日志');
 }
 
 async function configureStudio(token) {

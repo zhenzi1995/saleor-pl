@@ -313,6 +313,10 @@ export default {
 			loading: false,
 			saving: false,
 			error: null,
+			aiRunningId: null,
+			textFolders: ['/'],
+			mediaFolders: ['/Media', '/'],
+
 			aiJobs: [],
 			aiJobDialogOpen: false,
 			aiJobForm: {
@@ -352,6 +356,45 @@ export default {
 		await this.loadAll();
 	},
 	methods: {
+		typeName(typeId) {
+			return this.types.find((type) => type.id === typeId)?.name || typeId;
+		},
+		shortUrl(url) {
+			if (!url) return '未配置';
+			try {
+				const parsed = new URL(url);
+				return parsed.host + (parsed.pathname === '/' ? '' : parsed.pathname);
+			} catch {
+				return String(url).slice(0, 40);
+			}
+		},
+		aiRunStatusLabel(status) {
+			const map = {
+				running: '运行中',
+				done: '成功',
+				partial: '部分失败',
+				failed: '失败',
+			};
+			return map[status] || status || '—';
+		},
+		aiRunStatusClass(status) {
+			if (status === 'done') return 'cm-on';
+			if (status === 'partial') return 'cm-ai-partial';
+			if (status === 'failed') return 'cm-off';
+			return 'cm-muted';
+		},
+		formatDate(value) {
+			if (!value) return '—';
+			return new Date(value).toLocaleString('zh-CN');
+		},
+		apiError(error) {
+			return (
+				error?.response?.data?.errors?.[0]?.message ||
+				error?.response?.data?.error ||
+				error?.message ||
+				'请求失败'
+			);
+		},
 		async getItems(collection, options = {}) {
 			const params = new URLSearchParams();
 			params.set('limit', String(options.limit ?? -1));
@@ -559,7 +602,6 @@ export default {
 						: '';
 				alert(`完成：成功 ${data.created} 条，失败 ${data.failed || 0}${errHint}\n详情见「系统配置 → AI日志」`);
 				await this.loadAiJobs();
-				await this.loadEntries();
 			} catch (error) {
 				this.error = this.apiError(error);
 				await this.loadAiJobs();
