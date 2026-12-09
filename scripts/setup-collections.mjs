@@ -1030,8 +1030,8 @@ async function ensureCommentLayoutPreset(token) {
   await ensureLayoutPreset(token, 'comment_manager', 'comment-manager');
 }
 
-/** 删除集合的全部视图预设 → 回落到 Directus 原生表格布局（自带删除/修改/分页） */
-async function resetPresetsToTabular(token, collection, label) {
+/** 删除集合的全部视图预设（含用户级——用户级会遮蔽全局预设） */
+async function deleteCollectionPresets(token, collection) {
   const headers = {
     Authorization: `Bearer ${token}`,
     'Content-Type': 'application/json',
@@ -1048,20 +1048,24 @@ async function resetPresetsToTabular(token, collection, label) {
     });
     if (!res.ok) console.warn(`  预设删除跳过: ${preset.id}`);
   }
-  console.log(`✓ ${label}：已切回原生表格布局（自带删除/修改/分页）`);
+  console.log(`✓ ${collection} 视图预设已清理（${list.length} 条）`);
 }
 
 async function ensureContentEntriesColumns(token) {
-  await resetPresetsToTabular(token, 'content_entries', '内容列表');
+  await deleteCollectionPresets(token, 'content_entries');
+  console.log('✓ 内容列表：原生表格布局（自带删除/修改/分页）');
 }
 
 async function ensureContentFieldColumns(token) {
-  await resetPresetsToTabular(token, 'content_fields', '内容字段');
+  await deleteCollectionPresets(token, 'content_fields');
+  console.log('✓ 内容字段：原生表格布局（自带删除/修改/分页）');
 }
 
 async function ensureContentModelsLayoutPreset(token) {
-  await ensureLayoutPreset(token, 'content_models', 'content-models');
+  // 先清掉用户级预设，否则会遮蔽全局 ai-logs 布局（表现为原生空表视图）
+  await deleteCollectionPresets(token, 'content_ai_logs');
   await ensureLayoutPreset(token, 'content_ai_logs', 'ai-logs');
+  await ensureLayoutPreset(token, 'content_models', 'content-models');
 }
 
 async function configureStudio(token) {

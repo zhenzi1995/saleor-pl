@@ -598,6 +598,7 @@ export default {
 				this.saving = false;
 			}
 		},
+		// shortcut: 运行是同步等待的（20 条约 80 秒，只有按钮转圈），体验差时改后台异步+轮询
 		async runAiJobNow(row) {
 			if (!confirm(`立即运行「${row.name}」？结果只会写入草稿，请到「内容列表」发布。`)) return;
 			if (this.aiRunningId) return;
