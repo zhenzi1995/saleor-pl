@@ -1,7 +1,8 @@
 import crypto from 'node:crypto';
 
+// 只用显式配置的预览密钥；不再回退主密钥（签名密钥不应等于主密钥）
 function secret(env) {
-  return String(env.CONTENT_PREVIEW_SECRET || env.SECRET || '').trim();
+  return String(env.CONTENT_PREVIEW_SECRET || '').trim();
 }
 
 function b64url(value) {

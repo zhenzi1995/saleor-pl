@@ -5,13 +5,53 @@ import {
 } from './comment-table.js';
 import { parseMediaLinks } from './json.js';
 import { maskEmailForPublic } from './mask-email.js';
-import { asObject } from './content-schema.js';
-import { listSiteChannels } from './content-store.js';
+import { asObject, usesEntriesStore } from './content-schema.js';
+import { createContentEntry, listSiteChannels } from './content-store.js';
 
 export class ContentError extends Error {
   constructor(status, message) {
     super(message);
     this.status = status;
+  }
+}
+
+/** 旧表新评论镜像到 content_entries（读源为 entries 时）；失败不影响旧表写入 */
+export async function mirrorLegacyCommentToEntries(database, env, logger, { channelSlug, productSku, user, row }) {
+  try {
+    const type = await database('content_types')
+      .where({ key: 'product_review', site_key: null })
+      .first();
+    if (!type || !usesEntriesStore(type, env)) return null;
+    const mapping = await database('site_channels')
+      .where({ channel_slug: channelSlug })
+      .first();
+    if (!mapping?.site_key) return null;
+    const legacyId = row.id;
+    const publicName = maskEmailForPublic(user.email) || 'u***';
+    return createContentEntry(database, {
+      type,
+      siteKey: mapping.site_key,
+      channel: channelSlug,
+      productSku,
+      locale: row.lang || null,
+      status: row.status || 'published',
+      data: {
+        rating: Number(row.rating),
+        content: row.content,
+        media: parseMediaLinks(row.media_links),
+        user_name: publicName,
+        avatar: null,
+        created_at: row.date_created,
+        account: user.email,
+        legacy_comment_id: legacyId,
+      },
+      author: { kind: 'user', id: user.id, name: publicName, avatar: null },
+      publishedAt: (row.status || 'published') === 'published' ? row.date_created : null,
+      sourceRef: String(legacyId),
+    });
+  } catch (error) {
+    logger?.warn?.(error, '评论镜像到内容引擎失败（不影响旧表写入）');
+    return null;
   }
 }
 

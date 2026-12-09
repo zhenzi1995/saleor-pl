@@ -1,3 +1,5 @@
+import { deleteMirroredEntries } from './content-store.js';
+
 function sanitizeSlug(slug) {
   const sanitized = String(slug || '')
     .toLowerCase()
@@ -74,20 +76,32 @@ export async function bootstrapExistingChannels(database) {
 
 export async function deleteCommentsByUserId(database, userId) {
   const channels = await database('channels').select('slug');
+  const deletedIds = [];
   for (const { slug } of channels) {
     if (!(await tableExists(database, slug))) continue;
     const table = commentTableName(slug);
-    await database.raw(`DELETE FROM "${table}" WHERE user_id = ?`, [userId]);
+    const result = await database.raw(
+      `DELETE FROM "${table}" WHERE user_id = ? RETURNING id`,
+      [userId],
+    );
+    deletedIds.push(...(result.rows ?? []).map((row) => row.id));
   }
+  await deleteMirroredEntries(database, deletedIds);
 }
 
 export async function deleteCommentsByProductId(database, productId) {
   const channels = await database('channels').select('slug');
+  const deletedIds = [];
   for (const { slug } of channels) {
     if (!(await tableExists(database, slug))) continue;
     const table = commentTableName(slug);
-    await database.raw(`DELETE FROM "${table}" WHERE product_id = ?`, [productId]);
+    const result = await database.raw(
+      `DELETE FROM "${table}" WHERE product_id = ? RETURNING id`,
+      [productId],
+    );
+    deletedIds.push(...(result.rows ?? []).map((row) => row.id));
   }
+  await deleteMirroredEntries(database, deletedIds);
 }
 
 export async function ensureChannelTable(database, slug) {

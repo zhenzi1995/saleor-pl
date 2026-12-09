@@ -101,20 +101,27 @@ export async function isSaleorSyncEnabled(database, env) {
   return env.SALEOR_SYNC_ON_START !== 'false';
 }
 
-async function saleorGraphql(apiUrl, query, variables) {
-  const res = await fetch(apiUrl, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ query, variables }),
-  });
-  if (!res.ok) {
-    throw new Error(`Saleor 请求失败: HTTP ${res.status}`);
+async function saleorGraphql(apiUrl, query, variables, timeoutMs = 20000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(apiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query, variables }),
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      throw new Error(`Saleor 请求失败: HTTP ${res.status}`);
+    }
+    const json = await res.json();
+    if (json.errors?.length) {
+      throw new Error(json.errors[0]?.message || 'Saleor GraphQL 错误');
+    }
+    return json.data;
+  } finally {
+    clearTimeout(timer);
   }
-  const json = await res.json();
-  if (json.errors?.length) {
-    throw new Error(json.errors[0]?.message || 'Saleor GraphQL 错误');
-  }
-  return json.data;
 }
 
 /** 拉取某 Saleor 渠道下全部商品（slug / name / thumbnail） */
@@ -360,6 +367,7 @@ export async function resolveSkusForCommentChannel(database, env, channelSlug) {
     const saleorSet = new Set(saleorSlugs);
     return aiSkus.filter((sku) => saleorSet.has(sku));
   } catch {
-    return aiSkus;
+    // Saleor 不可用时宁可跳过生成，也不跨渠道生成错误市场的评论
+    return [];
   }
 }

@@ -34,7 +34,6 @@ export function apiKeyCan(row, { siteKey, scope, typeKey }) {
 export const API_KEY_SCOPES = [
   'content:read',
   'content:write',
-  'content:review',
   'products:sample',
   'content:admin',
 ];

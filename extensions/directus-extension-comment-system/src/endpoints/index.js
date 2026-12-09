@@ -25,8 +25,7 @@ import {
   rateLimitKey,
 } from '../lib/rate-limit.js';
 import { registerContentRoutes } from './content.js';
-import { usesEntriesStore } from '../lib/content-schema.js';
-import { createContentEntry } from '../lib/content-store.js';
+import { mirrorLegacyCommentToEntries } from '../lib/content-review.js';
 
 function maskCommentRowForPublic(row) {
   if (!row) return row;
@@ -34,45 +33,6 @@ function maskCommentRowForPublic(row) {
     ...row,
     user_email: row.user_email ? maskEmailForPublic(row.user_email) : row.user_email,
   };
-}
-
-/** 旧表新评论镜像到 content_entries（读源为 entries 时）；失败不影响旧表写入 */
-async function mirrorLegacyCommentToEntries(database, env, logger, { channelSlug, productSku, user, row }) {
-  try {
-    const type = await database('content_types')
-      .where({ key: 'product_review', site_key: null })
-      .first();
-    if (!type || !usesEntriesStore(type, env)) return;
-    const mapping = await database('site_channels')
-      .where({ channel_slug: channelSlug })
-      .first();
-    if (!mapping?.site_key) return;
-    const legacyId = row.id;
-    const publicName = maskEmailForPublic(user.email) || 'u***';
-    await createContentEntry(database, {
-      type,
-      siteKey: mapping.site_key,
-      channel: channelSlug,
-      productSku,
-      locale: row.lang || null,
-      status: row.status || 'published',
-      data: {
-        rating: Number(row.rating),
-        content: row.content,
-        media: parseMediaLinks(row.media_links),
-        user_name: publicName,
-        avatar: null,
-        created_at: row.date_created,
-        account: user.email,
-        legacy_comment_id: legacyId,
-      },
-      author: { kind: 'user', id: user.id, name: publicName, avatar: null },
-      publishedAt: (row.status || 'published') === 'published' ? row.date_created : null,
-      sourceRef: String(legacyId),
-    });
-  } catch (error) {
-    logger?.warn?.(error, '评论镜像到内容引擎失败（不影响旧表写入）');
-  }
 }
 
 /** 评论排序：有图优先，再按时间倒序 */
@@ -573,7 +533,7 @@ export default {
               .where({ type_id: type.id, source_ref: commentId })
               .update({
                 data: database.raw(
-                  `jsonb_set(COALESCE(data, '{}'), '{likes}', to_jsonb(GREATEST(0, COALESCE((data->>'likes')::int, 0) + ?)))`,
+                  `jsonb_set(COALESCE(data, '{}'), '{likes}', to_jsonb(GREATEST(0, COALESCE((CASE WHEN data->>'likes' ~ '^[0-9]+$' THEN data->>'likes' END)::int, 0) + ?)))`,
                   [delta],
                 ),
               });

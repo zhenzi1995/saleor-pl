@@ -5,6 +5,8 @@ import { ensureChannelTable } from './comment-table.js';
 import { parseJsonArray } from './json.js';
 import { getAppSettings } from './settings.js';
 import { resolveSkusForCommentChannel } from './saleor-sync.js';
+import { mirrorLegacyCommentToEntries } from './content-review.js';
+import { deleteMirroredEntries } from './content-store.js';
 
 function pickRandom(arr) {
   return arr[Math.floor(Math.random() * arr.length)];
@@ -61,6 +63,7 @@ async function countProductComments(database, table, productId) {
 
 async function insertOneAiComment(
   database,
+  env,
   table,
   productId,
   sku,
@@ -69,6 +72,7 @@ async function insertOneAiComment(
   pinnedLang,
   aiUsers,
   recentUserIds,
+  logger,
 ) {
   const lang = langPinned ? pinnedLang : pickLangForChannel(channelSlug);
   const content = await generateComment(database, sku, lang);
@@ -79,11 +83,21 @@ async function insertOneAiComment(
   recentUserIds.push(aiUser.id);
   if (recentUserIds.length > 5) recentUserIds.shift();
 
-  await database.raw(
+  const result = await database.raw(
     `INSERT INTO "${table}" (product_id, user_id, rating, content, media_links, lang)
-     VALUES (?, ?, ?, ?, '[]'::jsonb, ?)`,
+     VALUES (?, ?, ?, ?, '[]'::jsonb, ?)
+     RETURNING id, rating, content, media_links, lang, status, date_created`,
     [productId, aiUser.id, rating, content, lang],
   );
+  const row = result.rows?.[0];
+  if (row) {
+    await mirrorLegacyCommentToEntries(database, env, logger, {
+      channelSlug,
+      productSku: sku,
+      user: aiUser,
+      row,
+    });
+  }
   return true;
 }
 
@@ -100,7 +114,9 @@ async function trimProductComments(database, table, productId, removeCount) {
      RETURNING id`,
     [productId, removeCount],
   );
-  return result.rows?.length ?? 0;
+  const removed = result.rows?.length ?? 0;
+  await deleteMirroredEntries(database, (result.rows ?? []).map((r) => r.id));
+  return removed;
 }
 
 export async function runDailyAiComments(database, logger, env = process.env) {
@@ -161,6 +177,7 @@ export async function runDailyAiComments(database, logger, env = process.env) {
       const sku = pickRandom(validSkus);
       const inserted = await insertOneAiComment(
         database,
+        env,
         table,
         productMap.get(sku),
         sku,
@@ -169,6 +186,7 @@ export async function runDailyAiComments(database, logger, env = process.env) {
         pinnedLang,
         aiUsers,
         recentUserIds,
+        logger,
       );
       if (!inserted) continue;
       generated += 1;

@@ -988,7 +988,7 @@ export function registerContentRoutes(router, { database, env, logger, services,
          SET data = jsonb_set(
            data,
            '{likes}',
-           to_jsonb(GREATEST(0, COALESCE((data->>'likes')::int, 0) + ?))
+           to_jsonb(GREATEST(0, COALESCE((CASE WHEN data->>'likes' ~ '^[0-9]+$' THEN data->>'likes' END)::int, 0) + ?))
          )
          WHERE id = ? AND type_id = ? AND site_key = ? AND status = 'published'
          RETURNING id, (data->>'likes')::int AS likes`,

@@ -248,7 +248,9 @@ export async function listContentEntries(
     const statRow = await statQuery
       .select(
         database.raw("COUNT(*)::int AS count"),
-        database.raw("AVG((data->>'rating')::numeric)::float AS avg_rating"),
+        database.raw(
+          "AVG(CASE WHEN data->>'rating' ~ '^[0-9]+([.][0-9]+)?$' THEN (data->>'rating')::numeric END)::float AS avg_rating",
+        ),
       )
       .first();
     stats = {
@@ -346,6 +348,13 @@ export function normalizePagination(query) {
 
 export function trimParam(value, max = 255) {
   return cleanString(value, max);
+}
+
+/** 旧表评论被删除时同步删镜像 entries（按 source_ref） */
+export async function deleteMirroredEntries(database, legacyIds) {
+  const ids = (Array.isArray(legacyIds) ? legacyIds : [legacyIds]).filter(Boolean);
+  if (!ids.length) return 0;
+  return database('content_entries').whereIn('source_ref', ids).del();
 }
 
 export { asJsonArray };
