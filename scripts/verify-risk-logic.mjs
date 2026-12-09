@@ -15,6 +15,10 @@ import {
   PurchaseError,
   verifyPurchased,
 } from '../extensions/directus-extension-comment-system/src/lib/saleor-purchase.js';
+import {
+  decryptSecret,
+  encryptSecret,
+} from '../extensions/directus-extension-comment-system/src/lib/secret.js';
 
 let passed = 0;
 
@@ -52,6 +56,23 @@ await ok('限流：过期窗口重置计数', () => {
   assert.equal(checkRateLimit(key, cfg).allowed, true);
   assert.equal(checkRateLimit(key, cfg).allowed, true);
   assert.equal(checkRateLimit(key, cfg).allowed, true); // 不会被累计拒绝
+});
+
+// --- 敏感字段加密 ---
+
+await ok('加密：加解密往返一致', () => {
+  const env = { KEY: 'test-key-123' };
+  const cipher = encryptSecret(env, 'secret-password-中文');
+  assert.ok(cipher.startsWith('v1:'));
+  assert.ok(!cipher.includes('secret-password'));
+  assert.equal(decryptSecret(env, cipher), 'secret-password-中文');
+});
+
+await ok('加密：旧明文透传 + 密钥不匹配返回空', () => {
+  const env = { KEY: 'test-key-123' };
+  assert.equal(decryptSecret(env, 'legacy-plaintext'), 'legacy-plaintext');
+  const cipher = encryptSecret(env, 'x');
+  assert.equal(decryptSecret({ KEY: 'other-key' }, cipher), null);
 });
 
 // --- 已购校验（fetch 打桩）---

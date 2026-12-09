@@ -16,6 +16,7 @@ import {
 } from './content-store.js';
 import { getAppSettings } from './settings.js';
 import { langName } from './ai.js';
+import { decryptSecret, encryptSecret } from './secret.js';
 
 export class AiJobError extends Error {
   constructor(message, status = 400, details = []) {
@@ -163,19 +164,22 @@ export async function getAiJob(database, id) {
   return mapJobRow(await database('content_ai_jobs').where({ id }).first());
 }
 
-async function getAiJobSecrets(database, id) {
+async function getAiJobSecrets(database, env, id) {
   const row = await database('content_ai_jobs').where({ id }).first();
   if (!row) return null;
   const source = asObject(row.product_source);
   return {
     dataApiUrl: row.data_api_url || source.url || null,
-    dataApiPassword: row.data_api_password || source.password || null,
+    // 新值已加密（v1:）；旧明文/旧 product_source.password 透传
+    dataApiPassword:
+      decryptSecret(env, row.data_api_password) || decryptSecret(env, source.password) || null,
     sampleCount: Number(row.sample_count) || Number(source.count) || 5,
   };
 }
 
 export async function upsertAiJob(
   database,
+  env,
   {
     id,
     name,
@@ -197,6 +201,8 @@ export async function upsertAiJob(
     count,
     ...(url ? { url } : {}),
   };
+  // 密码只存加密列；不再写入 product_source JSON
+  delete source.password;
   const payload = {
     site_key: null,
     name: cleanString(name, 255),
@@ -210,9 +216,9 @@ export async function upsertAiJob(
     daily_limit: Math.min(Math.max(Number(dailyLimit) || 50, 1), 1000),
     date_updated: database.fn.now(),
   };
-  // 密码：未传则保留原值；传空串可清空
+  // 密码：未传则保留原值；传空串可清空；写入前加密
   if (typeof dataApiPassword === 'string') {
-    payload.data_api_password = cleanString(dataApiPassword, 512) || null;
+    payload.data_api_password = encryptSecret(env, cleanString(dataApiPassword, 512));
   }
   if (!payload.name) throw new AiJobError('任务名称必填');
   if (!payload.type_id) throw new AiJobError('内容类型必填');
@@ -233,6 +239,34 @@ export async function upsertAiJob(
 
 export async function deleteAiJob(database, id) {
   await database('content_ai_jobs').where({ id }).del();
+}
+
+/** 一次性迁移：旧明文密码 → v1 加密；旧 product_source.password 移入加密列 */
+export async function migrateAiJobPasswords(database, env, logger) {
+  const rows = await database('content_ai_jobs').select('id', 'data_api_password', 'product_source');
+  let migrated = 0;
+  for (const row of rows) {
+    const source = asObject(row.product_source);
+    const patch = {};
+    let changed = false;
+
+    if (source.password) {
+      patch.data_api_password = encryptSecret(env, String(source.password));
+      patch.product_source = JSON.stringify({ ...source, password: undefined });
+      changed = true;
+    } else if (row.data_api_password && !String(row.data_api_password).startsWith('v1:')) {
+      patch.data_api_password = encryptSecret(env, row.data_api_password);
+      changed = true;
+    }
+    if (!changed) continue;
+
+    await database('content_ai_jobs')
+      .where({ id: row.id })
+      .update({ ...patch, date_updated: database.fn.now() });
+    migrated += 1;
+  }
+  if (migrated) logger?.info?.(`AI 任务数据接口密码已加密迁移 ${migrated} 条`);
+  return migrated;
 }
 
 /** {{title}} / {{language}} 等标签替换 */
@@ -625,7 +659,7 @@ export async function runAiJob(database, env, jobId, { force = false } = {}) {
   if (!aiEnabledFields(fields).length) {
     throw new AiJobError('该内容类型没有标记「允许 AI 生成」的字段', 400);
   }
-  const secrets = await getAiJobSecrets(database, job.id);
+  const secrets = await getAiJobSecrets(database, env, job.id);
   const dailyLimit = Math.min(Math.max(Number(job.dailyLimit) || 50, 1), 1000);
   const usedRow = await database('content_ai_runs')
     .where({ job_id: job.id })

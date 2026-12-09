@@ -613,7 +613,7 @@ export function registerContentRoutes(router, { database, env, logger, services,
   router.post('/content/admin/ai-jobs', async (req, res) => {
     if (!req.accountability?.admin) return res.status(403).json({ error: '需要 Directus 管理员权限' });
     try {
-      const item = await upsertAiJob(database, {
+      const item = await upsertAiJob(database, env, {
         name: req.body?.name,
         typeId: req.body?.typeId || req.body?.type_id,
         enabled: Boolean(req.body?.enabled),
@@ -645,7 +645,7 @@ export function registerContentRoutes(router, { database, env, logger, services,
       if (!existing) return res.status(404).json({ error: '任务不存在' });
       const passwordRaw =
         req.body?.dataApiPassword ?? req.body?.data_api_password;
-      const item = await upsertAiJob(database, {
+      const item = await upsertAiJob(database, env, {
         id: existing.id,
         name: req.body?.name ?? existing.name,
         typeId: req.body?.typeId || req.body?.type_id || existing.typeId,

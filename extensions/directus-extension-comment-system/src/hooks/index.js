@@ -16,7 +16,7 @@ import { bootstrapStudioFields } from '../lib/studio-bootstrap.js';
 import { bootstrapContentEngine } from '../lib/content-bootstrap.js';
 import { bootstrapContentNav } from '../lib/nav-bootstrap.js';
 import { defaultSiteKey } from '../lib/content-schema.js';
-import { runDueAiJobs } from '../lib/content-ai-jobs.js';
+import { migrateAiJobPasswords, runDueAiJobs } from '../lib/content-ai-jobs.js';
 import {
   LOGOUT_HTML,
   STUDIO_TRIM_CSS,
@@ -167,6 +167,12 @@ export default (
       await bootstrapContentEngine(database, env, logger);
     } catch (error) {
       logger?.error?.(error, '内容引擎建表/默认数据失败');
+    }
+
+    try {
+      await migrateAiJobPasswords(database, env, logger);
+    } catch (error) {
+      logger?.error?.(error, 'AI 任务密码加密迁移失败');
     }
 
     try {
