@@ -137,7 +137,9 @@ export default {
     // CORS：挂件会从任意第三方站点跨域请求，公开评论场景允许所有来源；
     // /content/admin 走 Directus Bearer（Studio 同源调用），不放宽 CORS。
     router.use((req, res, next) => {
-      const isAdminPath = String(req.path || '').includes('/content/admin');
+      // /content/admin（内容引擎）与 /admin/（评论管理）都是 Directus Bearer 管理路由，不放宽
+      const isAdminPath =
+        String(req.path || '').includes('/content/admin') || String(req.path || '').includes('/admin/');
       if (!isAdminPath) {
         res.setHeader('Access-Control-Allow-Origin', '*');
         res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PATCH,DELETE,OPTIONS');
