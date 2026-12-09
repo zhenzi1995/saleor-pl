@@ -140,6 +140,21 @@ export default (
   });
 
   init('app.after', async () => {
+    // 部署安全兜底：公开已知的默认密钥/密码必须替换
+    const DEFAULT_CREDENTIALS = [
+      ['DIRECTUS_KEY', 'replace-with-random-key', env.KEY],
+      ['DIRECTUS_SECRET', 'replace-with-random-secret', env.SECRET],
+      ['ADMIN_PASSWORD', 'admin123456', env.ADMIN_PASSWORD],
+      ['ADMIN_EMAIL', 'admin@example.com', env.ADMIN_EMAIL],
+    ];
+    for (const [name, placeholder, value] of DEFAULT_CREDENTIALS) {
+      if (!value || String(value) === placeholder) {
+        logger?.error?.(
+          `[安全] ${name} 仍是公开默认值（${placeholder}）！生产环境请立即在 .env 里改成随机值，否则任何人都能伪造登录/读取加密数据。`,
+        );
+      }
+    }
+
     await database.raw(`
       CREATE TABLE IF NOT EXISTS comment_manager (
         id UUID PRIMARY KEY DEFAULT gen_random_uuid()

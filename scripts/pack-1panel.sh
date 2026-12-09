@@ -48,6 +48,8 @@ cat > "${STAGE}/README-1PANEL.txt" <<'EOF'
 
 1. 解压到服务器目录（例如 /opt/comment-system）
 2. 复制 .env.example 为 .env，填写域名、密码、Logto 等
+   ⚠️ 必须改 DIRECTUS_KEY / DIRECTUS_SECRET（openssl rand -hex 24 生成两个随机值）
+   ⚠️ 必须改 ADMIN_PASSWORD 为强密码；否则任何人可用公开默认值登录/伪造签名
 3. 1Panel → 容器 → Compose → 创建/导入
    - Compose 文件选 docker-compose.yml
    - 环境变量可上传 .env 或逐项填写
