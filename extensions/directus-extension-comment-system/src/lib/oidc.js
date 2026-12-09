@@ -26,13 +26,24 @@ export async function resolveUserFromToken(database, env, token) {
   let sub = payload.sub;
 
   if (userInfoUrl) {
-    const res = await fetch(userInfoUrl, {
-      headers: { Authorization: `Bearer ${token}` },
-    });
-    if (res.ok) {
-      const info = await res.json();
-      email = info.email ?? email;
-      sub = info.sub ?? sub;
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 10000);
+      try {
+        const res = await fetch(userInfoUrl, {
+          headers: { Authorization: `Bearer ${token}` },
+          signal: controller.signal,
+        });
+        if (res.ok) {
+          const info = await res.json();
+          email = info.email ?? email;
+          sub = info.sub ?? sub;
+        }
+      } finally {
+        clearTimeout(timer);
+      }
+    } catch {
+      // userinfo 失败/超时：沿用 token 声明
     }
   }
 

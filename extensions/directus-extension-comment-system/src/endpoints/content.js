@@ -16,6 +16,7 @@ import {
   normalizeTypeKey,
 } from '../lib/content-schema.js';
 import { REVIEW_FIELDS, bootstrapContentEngine } from '../lib/content-bootstrap.js';
+import { commentTableExists, commentTableName } from '../lib/comment-table.js';
 import { Readable } from 'node:stream';
 import {
   createContentEntry,
@@ -341,11 +342,12 @@ async function maybeRequireVerifiedPurchase(env, req, settings, { accessToken, u
   await requireVerifiedPurchase(env, req, { accessToken, user, productSku });
 }
 
-async function assertOnePerUser(database, { type, siteKey, userId, message }) {
+async function assertOnePerUser(database, { type, siteKey, userId, productSku, message }) {
   const count = await countUserEntries(database, {
     typeId: type.id,
     siteKey,
     authorId: userId,
+    productSku,
   });
   if (count > 0) throw httpError(409, message);
 }
@@ -993,6 +995,22 @@ export function registerContentRoutes(router, { database, env, logger, services,
         [delta, id, type.id, siteKey],
       );
       if (!result.rows?.length) return res.status(404).json({ error: '内容不存在' });
+      // 镜像自旧表的评论：同步旧表计数，保证两条读路径数字一致
+      try {
+        const entryRow = await database('content_entries').where({ id }).first();
+        if (entryRow?.source_ref && entryRow.channel_slug) {
+          if (await commentTableExists(database, entryRow.channel_slug)) {
+            const table = commentTableName(entryRow.channel_slug);
+            await database.raw(
+              `UPDATE "${table}" SET likes = GREATEST(0, likes + ?)
+               WHERE id = ? AND status = 'published'`,
+              [delta, entryRow.source_ref],
+            );
+          }
+        }
+      } catch (error) {
+        logger?.warn?.(error, '点赞同步旧表失败（不影响内容点赞）');
+      }
       return res.json({ id: result.rows[0].id, likes: result.rows[0].likes });
     } catch (error) {
       return sendError(res, error, logger);
@@ -1071,6 +1089,7 @@ export function registerContentRoutes(router, { database, env, logger, services,
             type,
             siteKey,
             userId: user.id,
+            productSku,
             message: '你已经评论过这个产品',
           });
           if (

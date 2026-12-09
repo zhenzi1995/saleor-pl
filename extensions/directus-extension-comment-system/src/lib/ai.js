@@ -52,29 +52,38 @@ export async function generateComment(database, sku, lang = 'en') {
     return commentFallback(sku, lang);
   }
 
-  const response = await fetch(settings.ai_api_url, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      ...(settings.ai_api_key
-        ? { Authorization: `Bearer ${settings.ai_api_key}` }
-        : {}),
-    },
-    body: JSON.stringify({
-      model: settings.ai_model || 'gpt-4o-mini',
-      messages: [{ role: 'user', content: prompt }],
-    }),
-  });
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 30000);
+  try {
+    const response = await fetch(settings.ai_api_url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(settings.ai_api_key
+          ? { Authorization: `Bearer ${settings.ai_api_key}` }
+          : {}),
+      },
+      body: JSON.stringify({
+        model: settings.ai_model || 'gpt-4o-mini',
+        messages: [{ role: 'user', content: prompt }],
+      }),
+      signal: controller.signal,
+    });
 
-  if (!response.ok) {
+    if (!response.ok) {
+      return commentFallback(sku, lang);
+    }
+
+    const data = await response.json();
+    return (
+      data.choices?.[0]?.message?.content?.trim() ??
+      commentFallback(sku, lang)
+    );
+  } catch {
     return commentFallback(sku, lang);
+  } finally {
+    clearTimeout(timer);
   }
-
-  const data = await response.json();
-  return (
-    data.choices?.[0]?.message?.content?.trim() ??
-    commentFallback(sku, lang)
-  );
 }
 
 /** 单条摘要最大字数（含可选百分比如「口感顺滑 92%」） */
@@ -123,15 +132,19 @@ export async function generateSummaries(database, avgScore, sampleComments, lang
   const basePrompt =
     settings.summary_prompt ||
     '根据评论提炼购买标签，每条仅几个字';
-  const response = await fetch(settings.ai_api_url, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      ...(settings.ai_api_key
-        ? { Authorization: `Bearer ${settings.ai_api_key}` }
-        : {}),
-    },
-    body: JSON.stringify({
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 30000);
+  try {
+    const response = await fetch(settings.ai_api_url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(settings.ai_api_key
+          ? { Authorization: `Bearer ${settings.ai_api_key}` }
+          : {}),
+      },
+      signal: controller.signal,
+      body: JSON.stringify({
       model: settings.ai_model || 'gpt-4o-mini',
       messages: [
         {
@@ -163,6 +176,11 @@ ${sampleComments.join('\n')}
   const content = data.choices?.[0]?.message?.content ?? '';
   const normalized = normalizeSummaries(content).slice(0, 3);
   return normalized.length ? normalized : fallback;
+  } catch {
+    return fallback;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 /**

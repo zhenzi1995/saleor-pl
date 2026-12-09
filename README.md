@@ -281,6 +281,18 @@ node scripts/verify-content-phase6.mjs        # 验收烟测
 - `content_entries.source_ref`：回填评论的来源 ID，唯一索引防重复
 - `product_review` 默认开 `writeComments` 双写：新评论同时进旧表 + entries，回填完成后再切读源
 
+### 评论双轨与旧 API 状态
+
+两条提交路径现在互相镜像（读源为 entries 时）：
+
+- 旧 `POST /public-api/comments` 写旧表的同时镜像一条到 `content_entries`（`source_ref` 唯一索引防重）
+- 新 `POST /content/product_review/entries` 写 entries，`writeComments` 开启时双写旧表
+- 点赞双向同步：`/comments/like` 与 `/content/:typeKey/:id/like` 各自主表更新后同步镜像侧
+
+旧 API（`/comments*`）仍被 widget.js 的 stats/like/ai-summaries 使用，退役条件：前台全量切到 `/content/*` 后移除。
+
+安全契约：`rich_text` 字段 `allowHtml` 只留白名单标签；`text` 字段配 `options.raw=true` 时保留原文，**前台渲染必须转义**。
+
 ### 初始化
 
 扩展启动时会自动建表 + 写入默认数据（幂等）。也可手工触发：

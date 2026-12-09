@@ -325,12 +325,12 @@ export async function createContentEntry(
   }
 }
 
-export async function countUserEntries(database, { typeId, siteKey, authorId }) {
-  const row = await database('content_entries')
+export async function countUserEntries(database, { typeId, siteKey, authorId, productSku = null }) {
+  const query = database('content_entries')
     .where({ type_id: typeId, site_key: siteKey, author_id: authorId })
-    .whereIn('status', ['pending', 'published'])
-    .count({ count: '*' })
-    .first();
+    .whereIn('status', ['pending', 'published']);
+  if (productSku) query.where({ product_sku: productSku });
+  const row = await query.count({ count: '*' }).first();
   return Number(row?.count ?? 0);
 }
 

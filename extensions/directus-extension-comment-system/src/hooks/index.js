@@ -47,10 +47,17 @@ export default (
 
     const path = String(meta?.req?.path || meta?.req?.url || '').split('?')[0];
     const method = String(meta?.req?.method || '').toUpperCase();
-    const isPostComment =
-      method === 'POST' && (path === '/public-api/comments' || path.endsWith('/public-api/comments'));
+    // Logto Bearer 会触发 Directus 自身 JWT 校验，这些公开路径需要跳过
+    const LOGTO_BYPASS = [
+      { method: 'POST', path: '/public-api/comments' },
+      { method: 'POST', path: '/public-api/comments/upload' },
+      { method: 'GET', path: '/public-api/comments/mine' },
+    ];
+    const needsBypass = LOGTO_BYPASS.some(
+      (rule) => method === rule.method && path === rule.path,
+    );
 
-    if (!isPostComment) return;
+    if (!needsBypass) return;
 
     try {
       const payload = decodeJwt(token);

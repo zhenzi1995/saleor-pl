@@ -25,6 +25,8 @@ import {
   rateLimitKey,
 } from '../lib/rate-limit.js';
 import { registerContentRoutes } from './content.js';
+import { usesEntriesStore } from '../lib/content-schema.js';
+import { createContentEntry } from '../lib/content-store.js';
 
 function maskCommentRowForPublic(row) {
   if (!row) return row;
@@ -32,6 +34,45 @@ function maskCommentRowForPublic(row) {
     ...row,
     user_email: row.user_email ? maskEmailForPublic(row.user_email) : row.user_email,
   };
+}
+
+/** 旧表新评论镜像到 content_entries（读源为 entries 时）；失败不影响旧表写入 */
+async function mirrorLegacyCommentToEntries(database, env, logger, { channelSlug, productSku, user, row }) {
+  try {
+    const type = await database('content_types')
+      .where({ key: 'product_review', site_key: null })
+      .first();
+    if (!type || !usesEntriesStore(type, env)) return;
+    const mapping = await database('site_channels')
+      .where({ channel_slug: channelSlug })
+      .first();
+    if (!mapping?.site_key) return;
+    const legacyId = row.id;
+    const publicName = maskEmailForPublic(user.email) || 'u***';
+    await createContentEntry(database, {
+      type,
+      siteKey: mapping.site_key,
+      channel: channelSlug,
+      productSku,
+      locale: row.lang || null,
+      status: row.status || 'published',
+      data: {
+        rating: Number(row.rating),
+        content: row.content,
+        media: parseMediaLinks(row.media_links),
+        user_name: publicName,
+        avatar: null,
+        created_at: row.date_created,
+        account: user.email,
+        legacy_comment_id: legacyId,
+      },
+      author: { kind: 'user', id: user.id, name: publicName, avatar: null },
+      publishedAt: (row.status || 'published') === 'published' ? row.date_created : null,
+      sourceRef: String(legacyId),
+    });
+  } catch (error) {
+    logger?.warn?.(error, '评论镜像到内容引擎失败（不影响旧表写入）');
+  }
 }
 
 /** 评论排序：有图优先，再按时间倒序 */
@@ -120,13 +161,17 @@ function requireAdmin(req, res) {
 export default {
   id: 'public-api',
   handler: (router, { database, env, logger, services, getSchema }) => {
-    // CORS：挂件会从任意第三方站点跨域请求，公开评论场景允许所有来源
+    // CORS：挂件会从任意第三方站点跨域请求，公开评论场景允许所有来源；
+    // /content/admin 走 Directus Bearer（Studio 同源调用），不放宽 CORS。
     router.use((req, res, next) => {
-      res.setHeader('Access-Control-Allow-Origin', '*');
-      res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PATCH,DELETE,OPTIONS');
-      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Logto-Id-Token, X-Store-Key, X-API-Key');
-      res.setHeader('Access-Control-Max-Age', '86400');
-      if (req.method === 'OPTIONS') return res.sendStatus(204);
+      const isAdminPath = String(req.path || '').includes('/content/admin');
+      if (!isAdminPath) {
+        res.setHeader('Access-Control-Allow-Origin', '*');
+        res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PATCH,DELETE,OPTIONS');
+        res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Logto-Id-Token, X-Store-Key, X-API-Key');
+        res.setHeader('Access-Control-Max-Age', '86400');
+        if (req.method === 'OPTIONS') return res.sendStatus(204);
+      }
       next();
     });
 
@@ -180,6 +225,12 @@ export default {
         );
 
         const [row] = await normalizeMediaRows(database, env, result.rows ?? []);
+        await mirrorLegacyCommentToEntries(database, env, logger, {
+          channelSlug,
+          productSku,
+          user,
+          row,
+        });
         return res.json(row);
       } catch (error) {
         logger?.error?.(error);
@@ -362,6 +413,12 @@ export default {
         );
 
         const [row] = await normalizeMediaRows(database, env, result.rows ?? []);
+        await mirrorLegacyCommentToEntries(database, env, logger, {
+          channelSlug,
+          productSku: String(productSku),
+          user,
+          row,
+        });
         return res.status(201).json(row);
       } catch (error) {
         logger?.error?.(error);
@@ -505,6 +562,25 @@ export default {
           [delta, commentId],
         );
         if (!result.rows?.length) return res.status(404).json({ error: '评论不存在' });
+
+        // 镜像到内容引擎的评论：同步 entries 计数，保证两条读路径数字一致
+        try {
+          const type = await database('content_types')
+            .where({ key: 'product_review', site_key: null })
+            .first();
+          if (type) {
+            await database('content_entries')
+              .where({ type_id: type.id, source_ref: commentId })
+              .update({
+                data: database.raw(
+                  `jsonb_set(COALESCE(data, '{}'), '{likes}', to_jsonb(GREATEST(0, COALESCE((data->>'likes')::int, 0) + ?)))`,
+                  [delta],
+                ),
+              });
+          }
+        } catch (error) {
+          logger?.warn?.(error, '点赞同步到内容引擎失败（不影响旧表点赞）');
+        }
 
         return res.json({ id: result.rows[0].id, likes: result.rows[0].likes });
       } catch (error) {

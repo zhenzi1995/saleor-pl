@@ -1061,6 +1061,12 @@ async function ensureContentFieldColumns(token) {
   console.log('✓ 内容字段：原生表格布局（自带删除/修改/分页）');
 }
 
+async function ensureMediaFilesLayoutPreset(token) {
+  // 线上媒体库可能残留旧 comment-manager 预设；清掉后回到普通表格
+  await deleteCollectionPresets(token, 'media_files');
+  await ensureLayoutPreset(token, 'media_files', 'tabular');
+}
+
 async function ensureContentModelsLayoutPreset(token) {
   // 先清掉用户级预设，否则会遮蔽全局 ai-logs 布局（表现为原生空表视图）
   await deleteCollectionPresets(token, 'content_ai_logs');
@@ -1128,6 +1134,7 @@ async function main() {
   await configureFields(token);
   await ensureContentEntriesColumns(token);
   await ensureContentFieldColumns(token);
+  await ensureMediaFilesLayoutPreset(token);
 
   // 列表标题用人话，不露 UUID
   const headers = {
