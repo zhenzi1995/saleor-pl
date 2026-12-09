@@ -572,6 +572,10 @@ async function ensureFields(database, typeId, fields, defaults = {}) {
  * 保留字段最多的那份；把 entries/slots/ai_jobs 的 type_id 指过去。
  */
 export async function mergeGlobalContentTypes(database, logger) {
+  // 无站点残留类型时无需合并：启动零写（全局 key 唯一索引已保证全局行唯一）
+  const legacyType = await database('content_types').whereNotNull('site_key').first();
+  if (!legacyType) return { merged: 0 };
+
   const keys = await database('content_types').distinct('key').pluck('key');
   let merged = 0;
   for (const key of keys) {

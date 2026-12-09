@@ -26,6 +26,19 @@ import {
 } from '../lib/rate-limit.js';
 import { registerContentRoutes } from './content.js';
 import { mirrorLegacyCommentToEntries } from '../lib/content-review.js';
+import { deleteMirroredEntries } from '../lib/content-store.js';
+import { asObject } from '../lib/content-schema.js';
+
+/** 旧 API 提交的审核语义与内容 API 一致：跟随 product_review 的 moderation 设置 */
+async function reviewStatusForInsert(database) {
+  const type = await database('content_types')
+    .where({ key: 'product_review', site_key: null })
+    .first();
+  const settings = asObject(type?.settings);
+  const moderation =
+    typeof type?.moderation === 'boolean' ? type.moderation : settings.moderation === true;
+  return moderation ? 'pending' : 'published';
+}
 
 function maskCommentRowForPublic(row) {
   if (!row) return row;
@@ -176,12 +189,13 @@ export default {
 
         const table = await ensureChannelTable(database, channelSlug);
         const links = JSON.stringify(parseMediaLinks(mediaLinks));
+        const status = await reviewStatusForInsert(database);
 
         const result = await database.raw(
-          `INSERT INTO "${table}" (product_id, user_id, rating, content, media_links)
-           VALUES (?, ?, ?, ?, ?::jsonb)
+          `INSERT INTO "${table}" (product_id, user_id, rating, content, media_links, status)
+           VALUES (?, ?, ?, ?, ?::jsonb, ?)
            RETURNING id, product_id, user_id, rating, content, media_links, status, date_created`,
-          [product.id, user.id, rating, content, links],
+          [product.id, user.id, rating, content, links, status],
         );
 
         const [row] = await normalizeMediaRows(database, env, result.rows ?? []);
@@ -364,12 +378,13 @@ export default {
         const table = await ensureChannelTable(database, channelSlug);
         const links = JSON.stringify(parseMediaLinks(mediaLinks));
         const langVal = lang ? String(lang).trim().slice(0, 8) : null;
+        const status = await reviewStatusForInsert(database);
 
         const result = await database.raw(
-          `INSERT INTO "${table}" (product_id, user_id, rating, content, media_links, lang)
-           VALUES (?, ?, ?, ?, ?::jsonb, ?)
-           RETURNING id, product_id, user_id, rating, content, media_links, lang, date_created`,
-          [product.id, user.id, score, String(content).trim(), links, langVal],
+          `INSERT INTO "${table}" (product_id, user_id, rating, content, media_links, lang, status)
+           VALUES (?, ?, ?, ?, ?::jsonb, ?, ?)
+           RETURNING id, product_id, user_id, rating, content, media_links, lang, status, date_created`,
+          [product.id, user.id, score, String(content).trim(), links, langVal, status],
         );
 
         const [row] = await normalizeMediaRows(database, env, result.rows ?? []);
@@ -486,9 +501,7 @@ export default {
           const product = products.find((p) => p.sku === sku);
           if (!product) return { sku, avgScore: 0, summaries: [] };
           const row = summaryMap.get(product.id);
-          const list = langCode
-            ? resolveSummariesByLang(row?.summaries, langCode)
-            : parseMediaLinks(row?.summaries);
+          const list = resolveSummariesByLang(row?.summaries, langCode);
           return {
             sku,
             avgScore: row?.avg_score ?? 0,
@@ -616,6 +629,10 @@ export default {
         if (!productId || !userId || !rating || !content) {
           return res.status(400).json({ error: '参数不完整' });
         }
+        const ratingNum = Number(rating);
+        if (!Number.isInteger(ratingNum) || ratingNum < 1 || ratingNum > 10) {
+          return res.status(400).json({ error: '评分需在 1–10 之间' });
+        }
 
         const table = await ensureChannelTable(database, slug);
         const links = JSON.stringify(parseMediaLinks(mediaLinks));
@@ -623,9 +640,21 @@ export default {
           `INSERT INTO "${table}" (product_id, user_id, rating, content, media_links)
            VALUES (?, ?, ?, ?, ?::jsonb)
            RETURNING id, product_id, user_id, rating, content, media_links, status, date_created`,
-          [productId, userId, rating, content, links],
+          [productId, userId, ratingNum, content, links],
         );
         const [row] = await normalizeMediaRows(database, env, result.rows ?? []);
+
+        // 镜像到内容引擎：读源为 entries 时后台新增评论同样可见
+        const product = await database('products').where({ id: productId }).first();
+        const user = await database('comment_users').where({ id: userId }).first();
+        if (product?.sku && user) {
+          await mirrorLegacyCommentToEntries(database, env, logger, {
+            channelSlug: slug,
+            productSku: product.sku,
+            user,
+            row,
+          });
+        }
         return res.status(201).json(row);
       } catch (error) {
         logger?.error?.(error);
@@ -646,6 +675,10 @@ export default {
         if (!row) return res.status(404).json({ error: '评论不存在' });
 
         const rating = req.body?.rating ?? row.rating;
+        const ratingNum = Number(rating);
+        if (!Number.isInteger(ratingNum) || ratingNum < 1 || ratingNum > 10) {
+          return res.status(400).json({ error: '评分需在 1–10 之间' });
+        }
         const content = req.body?.content ?? row.content;
         const links = JSON.stringify(
           parseMediaLinks(req.body?.mediaLinks ?? row.media_links),
@@ -658,9 +691,44 @@ export default {
         const result = await database.raw(
           `UPDATE "${table}" SET rating = ?, content = ?, media_links = ?::jsonb, status = ?
            WHERE id = ? RETURNING id, product_id, user_id, rating, content, media_links, status, date_created`,
-          [rating, content, links, status, id],
+          [ratingNum, content, links, status, id],
         );
         const [savedRow] = await normalizeMediaRows(database, env, result.rows ?? []);
+
+        // 同步镜像条目：审核（status）与内容修改对读 entries 的前台生效
+        try {
+          const type = await database('content_types')
+            .where({ key: 'product_review', site_key: null })
+            .first();
+          if (type) {
+            const entry = await database('content_entries')
+              .where({ type_id: type.id, source_ref: id })
+              .first();
+            if (entry) {
+              const entryData = asObject(entry.data);
+              const patch = {
+                status,
+                data: JSON.stringify({
+                  ...entryData,
+                  rating: ratingNum,
+                  content,
+                  ...(parseMediaLinks(links).length || entryData.media ? { media: parseMediaLinks(links) } : {}),
+                }),
+                date_updated: database.fn.now(),
+              };
+              if (status === 'published' && !entry.published_at) {
+                patch.published_at = database.fn.now();
+              }
+              if (status !== 'published') {
+                patch.published_at = null;
+              }
+              await database('content_entries').where({ id: entry.id }).update(patch);
+            }
+          }
+        } catch (error) {
+          logger?.warn?.(error, '评论修改同步到内容引擎失败（不影响旧表审核）');
+        }
+
         return res.json(savedRow);
       } catch (error) {
         logger?.error?.(error);
@@ -678,6 +746,7 @@ export default {
           [id],
         );
         if (!result.rows?.length) return res.status(404).json({ error: '评论不存在' });
+        await deleteMirroredEntries(database, [id]);
         return res.json({ success: true });
       } catch (error) {
         logger?.error?.(error);
@@ -700,6 +769,7 @@ export default {
           `DELETE FROM "${table}" WHERE id IN (${placeholders}) RETURNING id`,
           ids,
         );
+        await deleteMirroredEntries(database, (result.rows ?? []).map((r) => r.id));
         return res.json({ deleted: result.rows?.length ?? 0 });
       } catch (error) {
         logger?.error?.(error);

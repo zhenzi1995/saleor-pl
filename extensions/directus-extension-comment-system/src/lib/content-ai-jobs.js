@@ -630,9 +630,9 @@ export async function runAiJob(database, env, jobId, { force = false } = {}) {
   const usedRow = await database('content_ai_runs')
     .where({ job_id: job.id })
     .where('started_at', '>=', database.raw("date_trunc('day', NOW())"))
-    .sum({ created: 'created' })
+    .sum({ used: database.raw('(created + failed)') })
     .first();
-  const usedToday = Number(usedRow?.created) || 0;
+  const usedToday = Number(usedRow?.used) || 0;
   if (usedToday >= dailyLimit) {
     throw new AiJobError(`该任务今日已达到上限（${dailyLimit} 条）`, 429);
   }
