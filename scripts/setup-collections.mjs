@@ -205,6 +205,7 @@ const COLLECTIONS = [
     display_template: 'AI日志',
     translation: 'AI日志',
     sort: 2,
+    layout: 'ai-logs',
   },
   {
     collection: 'sites',
@@ -1060,7 +1061,7 @@ async function ensureContentFieldColumns(token) {
 
 async function ensureContentModelsLayoutPreset(token) {
   await ensureLayoutPreset(token, 'content_models', 'content-models');
-  await resetPresetsToTabular(token, 'content_ai_logs', 'AI日志');
+  await ensureLayoutPreset(token, 'content_ai_logs', 'ai-logs');
 }
 
 async function configureStudio(token) {
