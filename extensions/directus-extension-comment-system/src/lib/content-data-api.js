@@ -20,7 +20,7 @@ function hostOf(url) {
   }
 }
 
-function explainFetchError(error, { what, target } = {}) {
+function explainFetchError(error, { what, target, timeoutMs = 60000 } = {}) {
   const cause = error?.cause;
   const bits = [error?.message, cause?.message, cause?.code, cause?.errno]
     .filter(Boolean)
@@ -28,7 +28,7 @@ function explainFetchError(error, { what, target } = {}) {
   const raw = bits.join('；');
   const lower = raw.toLowerCase();
   const where = target ? `（${target}）` : '';
-  if (error?.name === 'AbortError') return `${what}超时（超过 20 秒）${where}`;
+  if (error?.name === 'AbortError') return `${what}超时（超过 ${Math.round(timeoutMs / 1000)} 秒）${where}`;
   if (lower.includes('enotfound') || lower.includes('getaddrinfo')) {
     return `${what}失败：域名解析不到${where}`;
   }
@@ -140,7 +140,7 @@ export async function fetchProductsFromDataApi({
   url,
   password,
   count = 5,
-  timeoutMs = 20000,
+  timeoutMs = 60000,
 } = {}) {
   const endpoint = cleanString(url, 2000);
   if (!endpoint) {
@@ -247,7 +247,7 @@ export async function fetchProductsFromDataApi({
   } catch (error) {
     if (error?.status) throw error;
     throw Object.assign(
-      new Error(explainFetchError(error, { what: '请求数据接口', target: host })),
+      new Error(explainFetchError(error, { what: '请求数据接口', target: host, timeoutMs })),
       { status: 502 },
     );
   } finally {
