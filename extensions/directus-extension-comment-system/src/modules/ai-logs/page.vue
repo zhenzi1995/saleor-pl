@@ -62,18 +62,17 @@
 				</table>
 			</div>
 			<div class="al-pager">
-				<v-pagination
-					v-if="totalPages"
-					v-model="page"
-					:length="totalPages"
-					:total="total"
-					@update:model-value="loadRuns"
-				/>
-				<v-select
-					v-model="pageSize"
-					:items="pageSizeItems"
-					@update:model-value="onPageSizeChange"
-				/>
+				<span class="al-pager-total">共 {{ total }} 条</span>
+				<div class="al-pager-pages">
+					<v-button small secondary icon :disabled="page <= 1" @click="goPage(page - 1)"><v-icon name="chevron_left" /></v-button>
+					<v-button v-for="p in pageNumbers" :key="p" small :secondary="p !== page" @click="goPage(p)">{{ p }}</v-button>
+					<v-button small secondary icon :disabled="page >= totalPages" @click="goPage(page + 1)"><v-icon name="chevron_right" /></v-button>
+				</div>
+				<div class="al-pager-size">
+					每页
+					<v-select v-model="pageSize" :items="pageSizeItems" @update:model-value="onPageSizeChange" />
+					条
+				</div>
 			</div>
 		</section>
 	</div>
@@ -102,6 +101,15 @@ export default {
 		};
 	},
 	computed: {
+		pageNumbers() {
+			const n = this.totalPages || 0;
+			if (!n) return [];
+			if (n <= 7) return Array.from({ length: n }, (_, i) => i + 1);
+			let start = Math.max(1, this.page - 3);
+			const end = Math.min(n, start + 6);
+			start = Math.max(1, end - 6);
+			return Array.from({ length: end - start + 1 }, (_, i) => start + i);
+		},
 		jobItems() {
 			return [
 				{ text: '全部任务', value: '' },
@@ -178,6 +186,11 @@ export default {
 		},
 		onFilterChange() {
 			this.page = 1;
+			this.loadRuns();
+		},
+		goPage(p) {
+			if (p < 1 || p > this.totalPages || p === this.page) return;
+			this.page = p;
 			this.loadRuns();
 		},
 		onPageSizeChange() {
@@ -300,11 +313,12 @@ export default {
 	display: flex;
 	align-items: center;
 	justify-content: flex-end;
-	gap: 12px;
+	gap: 16px;
 	padding: 12px 14px;
 	font-size: 12px;
 	color: var(--theme--foreground-subdued);
 }
-.al-pager :deep(.v-select) { inline-size: 72px; }
-.al-pager :deep(.v-pagination) { margin-inline-end: auto; }
+.al-pager-pages { display: flex; align-items: center; gap: 4px; }
+.al-pager-size { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.al-pager-size :deep(.v-select) { inline-size: 80px; }
 </style>
