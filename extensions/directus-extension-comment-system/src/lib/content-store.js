@@ -348,8 +348,4 @@ export function trimParam(value, max = 255) {
   return cleanString(value, max);
 }
 
-export function parseSettings(row) {
-  return asObject(row?.settings);
-}
-
 export { asJsonArray };

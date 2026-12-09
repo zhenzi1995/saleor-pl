@@ -15,7 +15,7 @@ function cleanup(now) {
   }
 }
 
-export function requestIp(req) {
+function requestIp(req) {
   const forwarded = req?.headers?.['x-forwarded-for'];
   if (forwarded) {
     const first = String(forwarded).split(',')[0].trim();

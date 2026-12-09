@@ -1,9 +1,9 @@
 import Busboy from 'busboy';
 
-export const UPLOAD_ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
-export const UPLOAD_MAX_BYTES = 5 * 1024 * 1024;
+const UPLOAD_ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+const UPLOAD_MAX_BYTES = 5 * 1024 * 1024;
 
-export function httpUploadError(status, message) {
+function httpUploadError(status, message) {
   const error = new Error(message);
   error.status = status;
   return error;

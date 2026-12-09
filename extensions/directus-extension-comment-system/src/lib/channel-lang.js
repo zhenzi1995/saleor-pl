@@ -1,5 +1,5 @@
 /** 旧版单一欧洲渠道时 AI 评论可随机使用的语言 */
-export const EU_COMMENT_LANGS = [
+const EU_COMMENT_LANGS = [
   'en',
   'de',
   'fr',
@@ -59,7 +59,7 @@ function isEuropeChannel(slug) {
  * - `jp-market` → ja
  * - `global-market` / 未知 → null（调用方当英语）
  */
-export function localLangFromChannelSlug(slug) {
+function localLangFromChannelSlug(slug) {
   const raw = String(slug || '').toLowerCase().trim();
   if (!raw || raw.startsWith('global')) return null;
   if (isEuropeChannel(raw)) return null;

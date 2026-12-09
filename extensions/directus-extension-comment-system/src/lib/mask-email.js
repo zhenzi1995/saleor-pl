@@ -107,11 +107,6 @@ export function generateFakeEmail() {
   return `${local}@${domain}`;
 }
 
-/** @deprecated 使用 generateFakeEmail */
-export function generateFakeGmailEmail() {
-  return generateFakeEmail();
-}
-
 /** 公开接口返回时脱敏邮箱（首字符 + ***@域名） */
 export function maskEmailForPublic(email) {
   if (!email || typeof email !== 'string') return null;

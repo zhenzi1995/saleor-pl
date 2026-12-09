@@ -17,26 +17,26 @@ export function getUploadStorage(env = process.env) {
   return locations[0] || 'local';
 }
 
-export function getCdnBase(env = process.env) {
+function getCdnBase(env = process.env) {
   return cleanString(env.MEDIA_CDN_BASE, 500).replace(/\/+$/, '');
 }
 
-export function getStorageRoot(env = process.env) {
+function getStorageRoot(env = process.env) {
   return cleanString(env.STORAGE_S3_ROOT || '', 200).replace(/^\/+|\/+$/g, '');
 }
 
-export function getAssetUrl(env, id) {
+function getAssetUrl(env, id) {
   if (!id) return null;
   const base = cleanString(env.PUBLIC_URL, 500).replace(/\/+$/, '');
   return base ? `${base}/assets/${id}` : `/assets/${id}`;
 }
 
-export function isRemoteStorage(storage) {
+function isRemoteStorage(storage) {
   const value = cleanString(storage, 32).toLowerCase();
   return Boolean(value) && value !== 'local';
 }
 
-export function getMediaKey(env, file) {
+function getMediaKey(env, file) {
   if (!file) return null;
   const disk = cleanString(file.filename_disk, 500);
   const fallback = cleanString(file.id, 100);
@@ -62,7 +62,7 @@ export function mediaUrlForFile(env, file) {
 }
 
 /** 从 /assets/{id} 或 https://host/assets/{id} 里取 file id */
-export function extractAssetId(value) {
+function extractAssetId(value) {
   const text = String(value ?? '').trim();
   if (!text) return null;
 

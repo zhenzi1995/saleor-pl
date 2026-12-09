@@ -150,7 +150,7 @@ export async function loadReviewPage(
   };
 }
 
-export function mapReviewRow(row) {
+function mapReviewRow(row) {
   const name = publicAuthorName(row);
   const media = parseMediaLinks(row.media_links);
   return {

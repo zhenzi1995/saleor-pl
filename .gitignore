@@ -4,3 +4,8 @@ extensions/*/node_modules/
 .DS_Store
 uploads/*
 !uploads/.gitkeep
+
+# build artifacts
+/dist/
+.env.prod.bak
+extensions/*/dist/

@@ -19,7 +19,7 @@ function hashString(value) {
 }
 
 /** 每个 SKU 稳定目标评论数（2～25），各商品互不相同 */
-export function targetCommentCountForSku(sku) {
+function targetCommentCountForSku(sku) {
   const seed = hashString(String(sku));
   return 2 + (seed % 24);
 }

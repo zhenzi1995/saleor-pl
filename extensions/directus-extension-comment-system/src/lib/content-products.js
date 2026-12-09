@@ -146,21 +146,4 @@ export async function sampleProducts(
   });
 }
 
-/** 解析对方文档的复合别名 → entryKey（可选兼容） */
-export function parseProductAliasId(alias, { defaultSite = null } = {}) {
-  const text = cleanString(alias, 512);
-  if (!text) return null;
-  const parts = text.split('-');
-  if (parts.length < 3) return null;
-  // domain 可能含点；从右侧拆 channel + sku，剩余拼 domain
-  // 格式约定：{domain}-{channel}-{productSku}，channel 通常含 -market
-  // 稳妥做法：若给了 defaultSite，用站点 domain 前缀匹配
-  return {
-    domain: parts[0],
-    channel: parts[1],
-    productSku: parts.slice(2).join('-'),
-    site: defaultSite,
-  };
-}
-
 export { parseJsonArray };

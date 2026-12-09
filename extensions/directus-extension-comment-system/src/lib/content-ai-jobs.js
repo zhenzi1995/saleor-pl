@@ -236,7 +236,7 @@ export async function deleteAiJob(database, id) {
 }
 
 /** {{title}} / {{language}} 等标签替换 */
-export function applyPromptTags(template, ctx) {
+function applyPromptTags(template, ctx) {
   const source = String(template ?? '');
   return source.replace(/\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g, (_, key) => {
     const value = ctx[key];
@@ -821,7 +821,7 @@ function cronPartMatches(part, current, min, max, opts = {}) {
  * 5 段之外的扩展字段忽略；服务端按本地时区执行。
  * 日/周同时受限时按标准 cron 的 OR 语义。
  */
-export function cronMatchesNow(cron, now = new Date()) {
+function cronMatchesNow(cron, now = new Date()) {
   const text = cleanString(cron, 64);
   if (!text) return false;
   const parts = text.split(/\s+/);

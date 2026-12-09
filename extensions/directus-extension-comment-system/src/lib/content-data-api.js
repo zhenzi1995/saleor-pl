@@ -10,10 +10,7 @@
  */
 import { asObject, cleanString } from './content-schema.js';
 import { langName } from './ai.js';
-
-function buildProductAliasId({ domain, channel, productSku }) {
-  return [domain, channel, productSku].map((part) => String(part || '').trim()).join('-');
-}
+import { buildProductAliasId } from './content-products.js';
 
 function hostOf(url) {
   try {
@@ -83,7 +80,7 @@ function localeFromLanguage(language, fallback = 'en') {
 }
 
 /** 把数据接口返回的一条 JSON 规范成工作流内部产品上下文 */
-export function normalizeDataApiProduct(raw) {
+function normalizeDataApiProduct(raw) {
   const item = asObject(raw);
   const domain = normalizeDomain(item.domain);
   const channel = cleanString(item.channel || item.channel_slug || '', 128);

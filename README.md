@@ -264,6 +264,27 @@ Content-Type: application/json
 - 需要系统设置里已有 `ai_api_url` / `ai_api_key` / `ai_model`
 - `product_review` 拒绝走这里，评论 AI 继续用原任务
 
+### 媒体 / 文本库 / AI 工作流（Phase 5）
+
+- 媒体文件夹 + 上云：见下文「媒体存储」一节
+- 文本库：`/public-api/content/admin/texts` CRUD，给前台提供多语言文案
+- AI 工作流：`/public-api/content/admin/ai-jobs`（创建/运行）+ `/ai-runs`（运行记录），后台「内容模型」页可管理
+
+### 全局类型 + 评论读切 entries（Phase 6）
+
+迁移不可逆，执行前备份数据库：
+
+```bash
+docker compose exec -T postgres psql -U postgres -d comment_system < database/migrate-content-phase6.sql
+node scripts/migrate-reviews-to-entries.mjs   # 旧评论回填 content_entries，幂等（legacy_comment_id 去重）
+node scripts/verify-content-phase6.mjs        # 验收烟测
+```
+
+- 类型改为全局（`site_key = NULL`）；同 key 的多站点类型合并为一份，保留字段最多的那份
+- `content_fields.read_login_required`：该字段读取也要登录
+- `content_entries.source_ref`：回填评论的来源 ID，唯一索引防重复
+- `product_review` 默认开 `writeComments` 双写：新评论同时进旧表 + entries，回填完成后再切读源
+
 ### 初始化
 
 扩展启动时会自动建表 + 写入默认数据（幂等）。也可手工触发：

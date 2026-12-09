@@ -6,33 +6,7 @@
  */
 
 export const DEFAULT_SITE_KEY = '24kvape';
-export const DEFAULT_SITE_NAME = '24K Vape';
-
-export const FIELD_TYPES = new Set([
-  'text',
-  'textarea',
-  'rich_text',
-  'number',
-  'rating',
-  'date',
-  'datetime',
-  'boolean',
-  'select',
-  'multi_select',
-  'media',
-  'media_list',
-  'user',
-  'account',
-  'tags',
-  'category',
-  'json',
-]);
-
-/** 条目来源：用户 / AI 工作流 / 管理员 / API Key */
-export const AUTHOR_KINDS = new Set(['user', 'workflow', 'admin', 'api']);
-
-export const TYPE_SCOPES = new Set(['product', 'category', 'global']);
-export const DISPLAY_MODES = new Set(['tab', 'section', 'accordion', 'sidebar']);
+const DEFAULT_SITE_NAME = '24K Vape';
 
 export function asObject(value) {
   if (value && typeof value === 'object' && !Array.isArray(value)) return value;
@@ -86,7 +60,7 @@ export function splitCsv(value) {
 }
 
 /** 字段能力：返回给前台/后台的布尔值 */
-export function fieldFlags(field) {
+function fieldFlags(field) {
   return {
     submit: Boolean(field.submit_enabled),
     read: Boolean(field.read_enabled),
@@ -98,7 +72,7 @@ export function fieldFlags(field) {
 }
 
 /** 公开字段定义：不泄漏 validation 里的内部规则（可按需补） */
-export function publicField(field) {
+function publicField(field) {
   const options = asObject(field.options);
   return {
     key: field.key,
@@ -115,7 +89,7 @@ export function publicField(field) {
  * canReadPrivate=true（已登录用户）才包含 read_login_required。
  * API Key 不算私人读。
  */
-export function viewableFields(fields, { canReadPrivate = false } = {}) {
+function viewableFields(fields, { canReadPrivate = false } = {}) {
   return fields.filter((field) => {
     if (field.enabled === false || !field.read_enabled) return false;
     if (field.read_login_required && !canReadPrivate) return false;
@@ -144,7 +118,7 @@ export function typeRequiresVerifiedPurchase(settings) {
 }
 
 /** 评论读路径：entries（JSON）或 comments（旧表） */
-export function reviewReadsFromEntries(type, env = process.env) {
+function reviewReadsFromEntries(type, env = process.env) {
   if (String(env.CONTENT_REVIEW_READ_FROM_ENTRIES || '').trim() === '1') return true;
   if (String(env.CONTENT_REVIEW_READ_FROM_ENTRIES || '').trim() === '0') return false;
   const source = asObject(type?.settings).source;
@@ -168,7 +142,7 @@ export function reviewWritesComments(type, env = process.env) {
 }
 
 /** 对外类型 Key 别名（YAML pinglun → 现网 product_review） */
-export const TYPE_KEY_ALIASES = Object.freeze({
+const TYPE_KEY_ALIASES = Object.freeze({
   pinglun: 'product_review',
   comment: 'product_review',
   review: 'product_review',
@@ -196,7 +170,7 @@ export function entryStatusFromSettings(settings, type = null) {
   return asObject(settings).moderation === true ? 'pending' : 'published';
 }
 
-export function stripHtml(value) {
+function stripHtml(value) {
   return String(value ?? '')
     .replace(/<\s*(script|style|iframe|object|embed)[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
@@ -212,7 +186,7 @@ export function stripHtml(value) {
 }
 
 /** 只允许非常有限的安全标签；公开提交默认走纯文本。 */
-export function sanitizeRichText(value, options = {}) {
+function sanitizeRichText(value, options = {}) {
   if (!options.allowHtml) return stripHtml(value);
   return String(value ?? '')
     .replace(/<\s*(script|style|iframe|object|embed)[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, '')
@@ -222,7 +196,7 @@ export function sanitizeRichText(value, options = {}) {
     .trim();
 }
 
-export function isMediaRef(value) {
+function isMediaRef(value) {
   if (typeof value !== 'string') return false;
   const text = value.trim();
   if (!text) return false;
@@ -255,7 +229,7 @@ function numberInRange(value, min, max) {
  * 校验单个字段值，返回 { ok, value, error }。
  * 空值交给 validateSubmission 判断 required。
  */
-export function coerceFieldValue(field, raw) {
+function coerceFieldValue(field, raw) {
   if (raw === undefined || raw === null || raw === '') {
     return { ok: true, value: undefined };
   }
