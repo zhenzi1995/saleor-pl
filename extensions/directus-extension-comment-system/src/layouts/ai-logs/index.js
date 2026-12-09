@@ -6,7 +6,7 @@ const EmptySlot = defineComponent({ template: '<span />' });
 
 export default defineLayout({
 	id: 'ai-logs',
-	name: 'AI日志',
+	name: 'AI运行记录',
 	icon: 'history',
 	component: LayoutComponent,
 	slots: {

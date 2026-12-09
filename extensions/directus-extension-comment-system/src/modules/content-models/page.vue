@@ -600,7 +600,7 @@ export default {
 					Array.isArray(data.errors) && data.errors.length
 						? `\n首条错误：${data.errors[0].productSku || ''} ${data.errors[0].error || ''}`
 						: '';
-				alert(`完成：成功 ${data.created} 条，失败 ${data.failed || 0}${errHint}\n详情见「系统配置 → AI日志」`);
+				alert(`完成：成功 ${data.created} 条，失败 ${data.failed || 0}${errHint}\n详情见「系统配置 → AI运行记录」`);
 				await this.loadAiJobs();
 			} catch (error) {
 				this.error = this.apiError(error);

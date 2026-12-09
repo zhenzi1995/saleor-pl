@@ -35,7 +35,7 @@ export const STUDIO_TRIM_CSS = `
 #app a[href*="/content/comment_manager/+"] {
   display: none !important;
 }
-/* 内容模型 / AI日志是自定义 layout 的承载集合，没有业务字段；隐藏「新建」入口 */
+/* 内容模型 / AI运行记录是自定义 layout 的承载集合，没有业务字段；隐藏「新建」入口 */
 #app a[href*="/content/content_models/+"],
 #app a[href*="/content/content_ai_logs/+"] {
   display: none !important;

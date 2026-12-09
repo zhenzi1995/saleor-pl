@@ -2,7 +2,7 @@
 	<div class="ai-logs-page">
 		<div class="al-header">
 			<div>
-				<h1 class="al-title">AI 日志</h1>
+				<h1 class="al-title">AI 运行记录</h1>
 			</div>
 			<div class="al-actions">
 				<v-select

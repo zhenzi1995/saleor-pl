@@ -192,7 +192,7 @@ const COLLECTIONS = [
   {
     collection: 'content_models',
     icon: 'auto_awesome',
-    note: 'AI 任务配置；生成草稿后去「内容列表」发布；成败看「系统配置 → AI日志」',
+    note: 'AI 任务配置；生成草稿后去「内容列表」发布；成败看「系统配置 → AI运行记录」',
     display_template: 'AI生成',
     translation: 'AI生成',
     sort: 1,
@@ -202,8 +202,8 @@ const COLLECTIONS = [
     collection: 'content_ai_logs',
     icon: 'history',
     note: 'AI 任务运行日志（成败与失败原因）',
-    display_template: 'AI日志',
-    translation: 'AI日志',
+    display_template: 'AI运行记录',
+    translation: 'AI运行记录',
     sort: 2,
     layout: 'ai-logs',
   },
@@ -1152,7 +1152,7 @@ async function main() {
   await ensureContentModelsLayoutPreset(token);
   await configureStudio(token);
   console.log(
-    '\n左侧菜单：扩展信息 / 文件 / 工作流(AI生成) / 系统配置(OIDC·AI日志)；站与渠已隐藏',
+    '\n左侧菜单：扩展信息 / 文件 / 工作流(AI生成) / 系统配置(OIDC·AI运行记录)；站与渠已隐藏',
   );
 }
 

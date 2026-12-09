@@ -109,13 +109,13 @@ const ITEMS = [
     hidden: true,
   },
 
-  // 系统配置：OIDC + AI 日志；站点/渠道不绑内容模型，侧栏隐藏
+  // 系统配置：OIDC + AI 运行记录；站点/渠道不绑内容模型，侧栏隐藏
   { collection: 'app_settings', group: 'content_sys', sort: 1, translation: 'OIDC' },
   {
     collection: 'content_ai_logs',
     group: 'content_sys',
     sort: 2,
-    translation: 'AI日志',
+    translation: 'AI运行记录',
   },
   {
     collection: 'comment_users',
