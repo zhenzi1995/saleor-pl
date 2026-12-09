@@ -146,7 +146,7 @@ function widgetRuntime() {
   function escapeHtml(s) {
     return String(s == null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
   function likeKey(id) { return 'lv_liked_' + id; }
@@ -183,7 +183,7 @@ function widgetRuntime() {
     if (old && old.parentNode) old.parentNode.removeChild(old);
     var s = document.createElement('script');
     s.type = 'application/ld+json';
-    s.text = JSON.stringify(data);
+    s.text = JSON.stringify(data).replace(/</g, '\\u003c');
     document.head.appendChild(s);
     container.__lvJsonLd = s;
   }
@@ -224,7 +224,7 @@ function widgetRuntime() {
       return api('/comments/ai-summaries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ skus: [sku] }),
+        body: JSON.stringify({ skus: [sku], lang: filterLang || undefined }),
       }).then(function (rows) {
         var r = (rows || []).filter(function (x) { return x.sku === sku; })[0];
         state.summaries = (r && r.summaries) || [];

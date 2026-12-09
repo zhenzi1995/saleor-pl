@@ -27,7 +27,7 @@ import {
 import { registerContentRoutes } from './content.js';
 import { mirrorLegacyCommentToEntries } from '../lib/content-review.js';
 import { deleteMirroredEntries } from '../lib/content-store.js';
-import { asObject } from '../lib/content-schema.js';
+import { asObject, stripHtml } from '../lib/content-schema.js';
 
 /** 旧 API 提交的审核语义与内容 API 一致：跟随 product_review 的 moderation 设置 */
 async function reviewStatusForInsert(database) {
@@ -190,12 +190,14 @@ export default {
         const table = await ensureChannelTable(database, channelSlug);
         const links = JSON.stringify(parseMediaLinks(mediaLinks));
         const status = await reviewStatusForInsert(database);
+        const safeContent = stripHtml(String(content ?? ''));
+        if (!safeContent) return res.status(400).json({ error: '正文内容不能为空' });
 
         const result = await database.raw(
           `INSERT INTO "${table}" (product_id, user_id, rating, content, media_links, status)
            VALUES (?, ?, ?, ?, ?::jsonb, ?)
            RETURNING id, product_id, user_id, rating, content, media_links, status, date_created`,
-          [product.id, user.id, rating, content, links, status],
+          [product.id, user.id, rating, safeContent, links, status],
         );
 
         const [row] = await normalizeMediaRows(database, env, result.rows ?? []);
@@ -379,12 +381,14 @@ export default {
         const links = JSON.stringify(parseMediaLinks(mediaLinks));
         const langVal = lang ? String(lang).trim().slice(0, 8) : null;
         const status = await reviewStatusForInsert(database);
+        const safeContent = stripHtml(String(content ?? ''));
+        if (!safeContent) return res.status(400).json({ error: '正文内容不能为空' });
 
         const result = await database.raw(
           `INSERT INTO "${table}" (product_id, user_id, rating, content, media_links, lang, status)
            VALUES (?, ?, ?, ?, ?::jsonb, ?, ?)
            RETURNING id, product_id, user_id, rating, content, media_links, lang, status, date_created`,
-          [product.id, user.id, score, String(content).trim(), links, langVal, status],
+          [product.id, user.id, score, safeContent, links, langVal, status],
         );
 
         const [row] = await normalizeMediaRows(database, env, result.rows ?? []);
@@ -636,11 +640,13 @@ export default {
 
         const table = await ensureChannelTable(database, slug);
         const links = JSON.stringify(parseMediaLinks(mediaLinks));
+        const safeContent = stripHtml(String(content ?? ''));
+        if (!safeContent) return res.status(400).json({ error: '正文内容不能为空' });
         const result = await database.raw(
           `INSERT INTO "${table}" (product_id, user_id, rating, content, media_links)
            VALUES (?, ?, ?, ?, ?::jsonb)
            RETURNING id, product_id, user_id, rating, content, media_links, status, date_created`,
-          [productId, userId, ratingNum, content, links],
+          [productId, userId, ratingNum, safeContent, links],
         );
         const [row] = await normalizeMediaRows(database, env, result.rows ?? []);
 
@@ -679,7 +685,7 @@ export default {
         if (!Number.isInteger(ratingNum) || ratingNum < 1 || ratingNum > 10) {
           return res.status(400).json({ error: '评分需在 1–10 之间' });
         }
-        const content = req.body?.content ?? row.content;
+        const content = stripHtml(String(req.body?.content ?? row.content));
         const links = JSON.stringify(
           parseMediaLinks(req.body?.mediaLinks ?? row.media_links),
         );

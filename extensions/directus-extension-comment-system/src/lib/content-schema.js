@@ -170,7 +170,7 @@ export function entryStatusFromSettings(settings, type = null) {
   return asObject(settings).moderation === true ? 'pending' : 'published';
 }
 
-function stripHtml(value) {
+export function stripHtml(value) {
   return String(value ?? '')
     .replace(/<\s*(script|style|iframe|object|embed)[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
