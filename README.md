@@ -151,24 +151,20 @@ POST /public-api/content/{typeKey}/entries                             # Logto B
 
 完整参数/响应见 [docs/public-api.md](docs/public-api.md) 第 5 节。
 
-### 后台「内容模型」
+### 后台导航
 
-Directus 左侧「内容」现在按分组折叠：**评论运营 / 内容管理 / 系统**，不再全部堆在一个分组里。
+Directus 左侧「内容」按分组折叠：**评论运营（遗留）/ 扩展信息 / 文件内容 / 工作流 / 系统配置**。
 
-左侧「内容」→「内容管理」→「内容模型」，运营可以在页面里：
+日常路径：
 
-- 在左侧「内容管理」分组点「内容模型」；页面内保留左侧集合菜单，不会再进入全屏模块
-- 按站点切换（站点本身在「内容 → 站点」里加）
-- 新建 / 编辑 / 删除内容类型（`product_review` 内置类型禁止删除）
-- 给类型加字段，开关 `允许提交 / 允许读取 / 需登录 / 允许 AI / 必填`
-- 配置产品页内容位：类型、scope、目标 SKU、标题、position、展示方式
-- 内容条目：按类型列出、新建/编辑（按字段自动生成表单）、改状态、删除
+- **扩展信息**：内容类型、字段、条目都是 Directus 原生集合（`content_types` / `content_fields` / `content_entries`），在这组里直接管理
+- **文件内容**：媒体文件（`media_files`）、文本库（`content_text_assets`）
+- **工作流 → AI生成**：自定义模块，只做 AI 任务（创建/运行/查看记录）
+- **系统配置**：OIDC 设置、AI 日志、评论用户邮箱；站点/渠道从侧栏隐藏
 
-字段的 `options` / `validation` 是 JSON 文本框；条目表单已经按字段类型动态生成，富文本/媒体/标签/下拉都可用。
-
-> 看不到「内容模型」时：确认是管理员、已经 `npm run build:ext`，然后执行
+> 看不到「AI生成」时：确认是管理员、已经 `npm run build:ext`，然后执行
 > `docker compose restart directus && npm run setup:collections`，再硬刷新后台。
-> 左侧「内容」分组里的 `sites` / `site_channels` / `content_*` 是 Directus 原生兜底，日常用「内容模型」页面即可。`content_models` 是承载自定义布局的集合，不是业务表。
+> `content_models` 是承载自定义布局的集合，不是业务表。
 
 > 新建类型后，API 和 Slot 已能返回数据，但前台还需要对应的 renderer 才能展示；FAQ / 教程等 renderer 在 Phase 4。
 
@@ -242,7 +238,7 @@ CONTENT_RATE_WINDOW_MS=600000
 
 ### AI 草稿（Phase 4）
 
-后台「内容模型 → 字段 → AI 草稿」或直接调：
+直接调（后台对话框已随字段管理并入原生集合）：
 
 ```http
 POST /public-api/content/admin/ai-draft
