@@ -1,0 +1,227 @@
+{
+ "content_quality_score": 43,
+ "eeat": {
+  "experience": 25,
+  "expertise": 30,
+  "authoritativeness": 25,
+  "trustworthiness": 32,
+  "weighted": 28
+ },
+ "ai_citation_readiness": 40,
+ "content_quality_metrics": {
+  "home": {
+   "filler": 0,
+   "ai_patterns": 0,
+   "density": 1.0,
+   "repetition": 6,
+   "overall": 91,
+   "flags": [
+    "thin-content"
+   ]
+  },
+  "bang_king_twins": {
+   "density": 0.989,
+   "repetition": 11,
+   "overall": 93,
+   "flags": []
+  },
+  "bang_king_city": {
+   "density": 1.0,
+   "repetition": 0,
+   "overall": 91,
+   "flags": [
+    "thin-content"
+   ],
+   "tokens": 75
+  },
+  "hiphop": {
+   "density": 0.084,
+   "repetition": 4,
+   "overall": 69,
+   "flags": [
+    "low-density",
+    "thin-content"
+   ]
+  },
+  "airmez": {
+   "density": 1.0,
+   "repetition": 30,
+   "overall": 93,
+   "flags": [
+    "repetitive"
+   ]
+  },
+  "nikotin_article": {
+   "density": 1.0,
+   "repetition": 9,
+   "overall": 91,
+   "flags": [
+    "thin-content"
+   ]
+  },
+  "triple_article": {
+   "density": 1.0,
+   "repetition": 9,
+   "overall": 90,
+   "flags": [
+    "thin-content"
+   ]
+  },
+  "nem_ad_gozt": {
+   "density": 0.011,
+   "repetition": 9,
+   "overall": 73,
+   "flags": [
+    "low-density"
+   ]
+  },
+  "shop": {
+   "repetition": 40,
+   "overall": 90,
+   "flags": [
+    "repetitive"
+   ]
+  },
+  "category_eldobhato": {
+   "repetition": 44,
+   "overall": 86,
+   "flags": [
+    "repetitive",
+    "thin-content"
+   ]
+  },
+  "rolunk": {
+   "overall": 85,
+   "flags": [
+    "thin-content"
+   ]
+  },
+  "kapcsolat": {
+   "overall": 74,
+   "flags": [
+    "thin-content"
+   ]
+  },
+  "gyik": {
+   "overall": 83,
+   "flags": [
+    "thin-content"
+   ]
+  }
+ },
+ "metadata_template": {
+  "pages_checked": 116,
+  "templated_count": 0,
+  "templated_ratio": 0.0,
+  "shared_cta_phrases": {},
+  "site_risk": "low",
+  "flags": {
+   "description-echoes-title": 8,
+   "brand-suffix-in-description": 6
+  },
+  "manual_truncation": {
+   "titles_with_ellipsis": 10,
+   "descriptions_with_ellipsis": 43,
+   "descriptions_bracket_ellipsis_vapesio": 37
+  }
+ },
+ "thin_pages_under_300w_total": 37,
+ "fact_contradictions": [
+  {
+   "severity": "critical",
+   "type": "review_schema_vs_visible",
+   "url": "https://vapesio.com/product/bang-king-city-50000-puffs-ketizu-e-cigaretta",
+   "detail": "Visible page says '0 vélemény / Nincs vélemény'; JSON-LD Product has aggregateRating 4.4 with reviewCount 38 and 5 Review objects including duplicated English review text and masked email authors."
+  },
+  {
+   "severity": "high",
+   "type": "delivery_time",
+   "urls": [
+    "https://vapesio.com/aszf",
+    "https://vapesio.com/rolunk",
+    "https://vapesio.com/gyik"
+   ],
+   "detail": "ASZF says 1–3 working days; Rólunk/GYIK/product pages say 5–10 days and product page shows 20–25 Dec."
+  },
+  {
+   "severity": "high",
+   "type": "return_window",
+   "urls": [
+    "https://vapesio.com/product/merry-mi-kitty-s-40000-puffs",
+    "https://vapesio.com/visszakuldes"
+   ],
+   "detail": "Meta description promises '7 napos támogatás'; returns page states 14-day withdrawal and 48-hour damage report."
+  },
+  {
+   "severity": "high",
+   "type": "nicotine_placeholder",
+   "url": "https://vapesio.com/product/bang-king-city-50000-puffs-ketizu-e-cigaretta",
+   "detail": "'Nikotin: WHO' followed later by 'Nikotin: 0% / 2% / 3% / 5%'."
+  },
+  {
+   "severity": "high",
+   "type": "brand_entity_mismatch",
+   "urls": [
+    "https://vapesio.com/",
+    "https://vapesio.com/kapcsolat"
+   ],
+   "detail": "Contact email hechunfang0329@gmail.com, Instagram kelevape (not Vapesio), WhatsApp +86 13427510801; no company name/address/tax number anywhere."
+  },
+  {
+   "severity": "medium",
+   "type": "tax_wording",
+   "urls": [
+    "https://vapesio.com/rolunk",
+    "https://vapesio.com/gyik",
+    "https://vapesio.com/aszf"
+   ],
+   "detail": "'Az árak adót nem tartalmaznak' on Rólunk/GYIK/homepage; ASZF only says prices are in HUF with no VAT treatment."
+  },
+  {
+   "severity": "medium",
+   "type": "marketing_vs_delivery",
+   "urls": [
+    "https://vapesio.com/",
+    "https://vapesio.com/rolunk"
+   ],
+   "detail": "Title/meta promise 'gyors házhozszállítás' while delivery is 5–10 days."
+  }
+ ],
+ "age_and_health": {
+  "age_gate": false,
+  "product_18_label": "5/5",
+  "nicotine_info_present": "1/5 (broken value)",
+  "nicotine_warning_on_product": "0/5",
+  "ingredients_on_product": "0/5",
+  "therapeutic_claims_found": false,
+  "blog_nicotine_warning": "5/5",
+  "blog_external_sources": "WHO URL repeated 5/5"
+ },
+ "eeat_evidence": {
+  "contact_email_decoded": "hechunfang0329@gmail.com",
+  "authors": "admin (meta + JSON-LD), no visible bio",
+  "organization_schema_missing": [
+   "sameAs",
+   "contactPoint",
+   "email"
+  ],
+  "social_links": {
+   "instagram": "https://www.instagram.com/kelevape/",
+   "facebook": "https://www.facebook.com/profile.php?id=61595482979744",
+   "whatsapp": "https://wa.me/8613427510801"
+  }
+ },
+ "thin_inventory_non_utility": [
+  "/adatvedelem",
+  "/aszf",
+  "/cikkek/page/5",
+  "/cookie-szabalyzat",
+  "/gyik",
+  "/kapcsolat",
+  "/partnereink",
+  "/product-category/airmez",
+  "/product-category/qqbang",
+  "/rolunk",
+  "/visszakuldes"
+ ]
+}

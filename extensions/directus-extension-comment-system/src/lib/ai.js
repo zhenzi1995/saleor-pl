@@ -1,3 +1,4 @@
+import { normalizeLangCode } from './channel-lang.js';
 import { getAppSettings } from './settings.js';
 
 const LANG_NAMES = {
@@ -39,7 +40,9 @@ function commentFallback(sku, lang) {
 }
 
 export function langName(lang) {
-  return LANG_NAMES[lang] || lang || 'English';
+  // 先归一（si→sl、cz→cs…），避免把国家码原样丢给模型
+  const code = normalizeLangCode(lang);
+  return LANG_NAMES[code] || code || 'English';
 }
 
 export async function generateComment(database, sku, lang = 'en') {

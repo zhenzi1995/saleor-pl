@@ -1,0 +1,3443 @@
+{
+ "url": "https://vapesio.com/product/airmez-exclusive-12-in-1-300k-puffs/",
+ "final_url": "https://vapesio.com/product/airmez-exclusive-12-in-1-300k-puffs/",
+ "viewport": "mobile",
+ "interaction_mode": "product",
+ "sandbox": true,
+ "console_errors": [],
+ "page_errors": [],
+ "failed_requests": [],
+ "responses": [
+  {
+   "url": "https://vapesio.com/product/airmez-exclusive-12-in-1-300k-puffs/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "content_length": "",
+   "cf_cache": "DYNAMIC",
+   "cache_control": "no-cache",
+   "content_encoding": "zstd"
+  },
+  {
+   "url": "https://vapesio.com/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
+   "status": 200,
+   "content_type": "application/javascript",
+   "content_length": "",
+   "cf_cache": "",
+   "cache_control": "public",
+   "content_encoding": "zstd"
+  },
+  {
+   "url": "https://vapesio.com/wp-content/plugins/woocommerce/assets/client/blocks/wc-blocks.css?ver=wc-11.0.1",
+   "status": 200,
+   "content_type": "text/css",
+   "content_length": "2620",
+   "cf_cache": "EXPIRED",
+   "cache_control": "max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/wp-content/plugins/woocommerce/assets/css/photoswipe/photoswipe.min.css?ver=11.0.1",
+   "status": 200,
+   "content_type": "text/css",
+   "content_length": "986",
+   "cf_cache": "EXPIRED",
+   "cache_control": "max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/wp-content/plugins/woocommerce/assets/css/woocommerce-layout.css?ver=11.0.1",
+   "status": 200,
+   "content_type": "text/css",
+   "content_length": "3439",
+   "cf_cache": "EXPIRED",
+   "cache_control": "max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/wp-content/plugins/woocommerce/assets/css/woocommerce-smallscreen.css?ver=11.0.1",
+   "status": 200,
+   "content_type": "text/css",
+   "content_length": "1423",
+   "cf_cache": "EXPIRED",
+   "cache_control": "max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+   "status": 200,
+   "content_type": "text/javascript;charset=UTF-8",
+   "content_length": "",
+   "cf_cache": "",
+   "cache_control": "public, max-age=86400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/wp-content/plugins/woocommerce/assets/css/woocommerce.css?ver=11.0.1",
+   "status": 200,
+   "content_type": "text/css",
+   "content_length": "11150",
+   "cf_cache": "EXPIRED",
+   "cache_control": "max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/wp-content/plugins/woocommerce/assets/css/brands.css?ver=11.0.1",
+   "status": 200,
+   "content_type": "text/css",
+   "content_length": "683",
+   "cf_cache": "EXPIRED",
+   "cache_control": "max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/wp-content/plugins/woocommerce/assets/css/photoswipe/default-skin/default-skin.min.css?ver=11.0.1",
+   "status": 200,
+   "content_type": "text/css",
+   "content_length": "1960",
+   "cf_cache": "EXPIRED",
+   "cache_control": "max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/wp-content/themes/sk-b2b/assets/css/main.css?ver=1.66.54",
+   "status": 200,
+   "content_type": "text/css",
+   "content_length": "53287",
+   "cf_cache": "EXPIRED",
+   "cache_control": "max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/wp-content/plugins/flexible-shipping/assets/dist/css/free-shipping.css?ver=6.12.1.34",
+   "status": 200,
+   "content_type": "text/css",
+   "content_length": "328",
+   "cf_cache": "EXPIRED",
+   "cache_control": "max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+   "status": 200,
+   "content_type": "text/javascript",
+   "content_length": "30368",
+   "cf_cache": "EXPIRED",
+   "cache_control": "max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/wp-content/plugins/reddit-for-woocommerce/js/build/tracking.js?ver=136275acfdf1e4c46472",
+   "status": 200,
+   "content_type": "text/javascript",
+   "content_length": "1582",
+   "cf_cache": "EXPIRED",
+   "cache_control": "max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-01-768x768.webp",
+   "status": 200,
+   "content_type": "image/webp",
+   "content_length": "44834",
+   "cf_cache": "MISS",
+   "cache_control": "max-age=14400",
+   "content_encoding": ""
+  },
+  {
+   "url": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-01.webp",
+   "status": 200,
+   "content_type": "image/webp",
+   "content_length": "96036",
+   "cf_cache": "MISS",
+   "cache_control": "max-age=14400",
+   "content_encoding": ""
+  },
+  {
+   "url": "https://pl.vapesio.com/public-api/widget.js?ver=1.66.54",
+   "status": 200,
+   "content_type": "application/javascript; charset=utf-8",
+   "content_length": "",
+   "cf_cache": "EXPIRED",
+   "cache_control": "public, max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-03-100x100.webp",
+   "status": 200,
+   "content_type": "image/webp",
+   "content_length": "2288",
+   "cf_cache": "MISS",
+   "cache_control": "max-age=14400",
+   "content_encoding": ""
+  },
+  {
+   "url": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-04-100x100.webp",
+   "status": 200,
+   "content_type": "image/webp",
+   "content_length": "2004",
+   "cf_cache": "REVALIDATED",
+   "cache_control": "max-age=14400",
+   "content_encoding": ""
+  },
+  {
+   "url": "https://vapesio.com/wp-content/plugins/snapchat-for-woocommerce/js/build/tracking.js?ver=473d55cab1066a2e4200",
+   "status": 200,
+   "content_type": "text/javascript",
+   "content_length": "1600",
+   "cf_cache": "EXPIRED",
+   "cache_control": "max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-05-100x100.webp",
+   "status": 200,
+   "content_type": "image/webp",
+   "content_length": "2546",
+   "cf_cache": "REVALIDATED",
+   "cache_control": "max-age=14400",
+   "content_encoding": ""
+  },
+  {
+   "url": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-01-100x100.webp",
+   "status": 200,
+   "content_type": "image/webp",
+   "content_length": "2472",
+   "cf_cache": "MISS",
+   "cache_control": "max-age=14400",
+   "content_encoding": ""
+  },
+  {
+   "url": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-02-100x100.webp",
+   "status": 200,
+   "content_type": "image/webp",
+   "content_length": "1918",
+   "cf_cache": "MISS",
+   "cache_control": "max-age=14400",
+   "content_encoding": ""
+  },
+  {
+   "url": "https://vapesio.com/wp-includes/js/underscore.min.js?ver=1.13.8",
+   "status": 200,
+   "content_type": "text/javascript",
+   "content_length": "7372",
+   "cf_cache": "EXPIRED",
+   "cache_control": "max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/wp-includes/js/wp-util.min.js?ver=7.2",
+   "status": 200,
+   "content_type": "text/javascript",
+   "content_length": "754",
+   "cf_cache": "EXPIRED",
+   "cache_control": "max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/wp-includes/js/dist/dom-ready.min.js?ver=3fe927cab37bf38d6a23",
+   "status": 200,
+   "content_type": "text/javascript",
+   "content_length": "498",
+   "cf_cache": "EXPIRED",
+   "cache_control": "max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/wp-content/plugins/woocommerce-payments/dist/frontend-tracks.js?ver=11.0.0",
+   "status": 200,
+   "content_type": "text/javascript",
+   "content_length": "824",
+   "cf_cache": "EXPIRED",
+   "cache_control": "max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/jquery-blockui/jquery.blockUI.min.js?ver=2.7.0-wc.11.0.1",
+   "status": 200,
+   "content_type": "text/javascript",
+   "content_length": "3537",
+   "cf_cache": "EXPIRED",
+   "cache_control": "max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/wp-includes/js/dist/vendor/wp-polyfill.min.js?ver=3.15.0",
+   "status": 200,
+   "content_type": "text/javascript",
+   "content_length": "10716",
+   "cf_cache": "EXPIRED",
+   "cache_control": "max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/frontend/add-to-cart.min.js?ver=11.0.1",
+   "status": 200,
+   "content_type": "text/javascript",
+   "content_length": "1439",
+   "cf_cache": "EXPIRED",
+   "cache_control": "max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/zoom/jquery.zoom.min.js?ver=1.7.21-wc.11.0.1",
+   "status": 200,
+   "content_type": "text/javascript",
+   "content_length": "1192",
+   "cf_cache": "EXPIRED",
+   "cache_control": "max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/flexslider/jquery.flexslider.min.js?ver=2.7.2-wc.11.0.1",
+   "status": 200,
+   "content_type": "text/javascript",
+   "content_length": "6204",
+   "cf_cache": "EXPIRED",
+   "cache_control": "max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/frontend/woocommerce.min.js?ver=11.0.1",
+   "status": 200,
+   "content_type": "text/javascript",
+   "content_length": "1586",
+   "cf_cache": "EXPIRED",
+   "cache_control": "max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/frontend/single-product.min.js?ver=11.0.1",
+   "status": 200,
+   "content_type": "text/javascript",
+   "content_length": "2937",
+   "cf_cache": "EXPIRED",
+   "cache_control": "max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/photoswipe/photoswipe.min.js?ver=4.1.1-wc.11.0.1",
+   "status": 200,
+   "content_type": "text/javascript",
+   "content_length": "12042",
+   "cf_cache": "EXPIRED",
+   "cache_control": "max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/js-cookie/js.cookie.min.js?ver=2.1.4-wc.11.0.1",
+   "status": 200,
+   "content_type": "text/javascript",
+   "content_length": "833",
+   "cf_cache": "EXPIRED",
+   "cache_control": "max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/photoswipe/photoswipe-ui-default.min.js?ver=4.1.1-wc.11.0.1",
+   "status": 200,
+   "content_type": "text/javascript",
+   "content_length": "3674",
+   "cf_cache": "EXPIRED",
+   "cache_control": "max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/frontend/add-to-cart-variation.min.js?ver=11.0.1",
+   "status": 200,
+   "content_type": "text/javascript",
+   "content_length": "4364",
+   "cf_cache": "EXPIRED",
+   "cache_control": "max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/wp-content/themes/sk-b2b/assets/js/main.js?ver=1.66.54",
+   "status": 200,
+   "content_type": "text/javascript",
+   "content_length": "22550",
+   "cf_cache": "EXPIRED",
+   "cache_control": "max-age=14400",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://www.googletagmanager.com/gtag/js?id=GT-5R4WW3T2",
+   "status": 200,
+   "content_type": "application/javascript; charset=UTF-8",
+   "content_length": "184789",
+   "cf_cache": "",
+   "cache_control": "private, max-age=900",
+   "content_encoding": "zstd"
+  },
+  {
+   "url": "https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Syne:wght@700;800&display=swap",
+   "status": 200,
+   "content_type": "text/css; charset=utf-8",
+   "content_length": "",
+   "cf_cache": "",
+   "cache_control": "private, max-age=86400, stale-while-revalidate=604800",
+   "content_encoding": "gzip"
+  },
+  {
+   "url": "https://vapesio.com/cdn-cgi/rum?",
+   "status": 204,
+   "content_type": "text/plain",
+   "content_length": "",
+   "cf_cache": "",
+   "cache_control": "",
+   "content_encoding": ""
+  },
+  {
+   "url": "https://pl.vapesio.com/public-api/comments/ai-summaries",
+   "status": 200,
+   "content_type": "application/json; charset=utf-8",
+   "content_length": "46",
+   "cf_cache": "DYNAMIC",
+   "cache_control": "no-cache",
+   "content_encoding": ""
+  },
+  {
+   "url": "https://pl.vapesio.com/public-api/comments/stats",
+   "status": 200,
+   "content_type": "application/json; charset=utf-8",
+   "content_length": "42",
+   "cf_cache": "DYNAMIC",
+   "cache_control": "no-cache",
+   "content_encoding": ""
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtqUYLknw.woff2",
+   "status": 200,
+   "content_type": "font/woff2",
+   "content_length": "32228",
+   "cf_cache": "",
+   "cache_control": "public, max-age=31536000",
+   "content_encoding": ""
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/syne/v24/8vIH7w4qzmVxm25L9G78HEZnMg.woff2",
+   "status": 200,
+   "content_type": "font/woff2",
+   "content_length": "14652",
+   "cf_cache": "",
+   "cache_control": "public, max-age=31536000",
+   "content_encoding": ""
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/syne/v24/8vIH7w4qzmVxm2BL9G78HEY.woff2",
+   "status": 200,
+   "content_type": "font/woff2",
+   "content_length": "34560",
+   "cf_cache": "",
+   "cache_control": "public, max-age=31536000",
+   "content_encoding": ""
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJuktqUYLkn8BJ.woff2",
+   "status": 200,
+   "content_type": "font/woff2",
+   "content_length": "14760",
+   "cf_cache": "",
+   "cache_control": "public, max-age=31536000",
+   "content_encoding": ""
+  },
+  {
+   "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-HDB2FKBS02&gtm=45Pe6ca0h1v9261621992za208zd9261621992xf1&_p=1797272654865&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dZTNiMT&cid=1499094146.1797272657&frm=0&ngs=1&pscdl=noapi&r",
+   "status": 204,
+   "content_type": "text/plain",
+   "content_length": "0",
+   "cf_cache": "",
+   "cache_control": "no-cache, no-store, must-revalidate",
+   "content_encoding": ""
+  },
+  {
+   "url": "https://vapesio.com/wp-admin/admin-ajax.php",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "content_length": "1",
+   "cf_cache": "DYNAMIC",
+   "cache_control": "no-cache, must-revalidate, max-age=0, no-store, private, no-cache",
+   "content_encoding": ""
+  }
+ ],
+ "actions": [
+  {
+   "name": "click_nav_toggle",
+   "ok": true,
+   "error": null,
+   "start": 8475.1,
+   "end": 9247,
+   "wall_ms": 771.9,
+   "events": [
+    {
+     "name": "pointerover",
+     "startTime": 8532.9,
+     "duration": 16,
+     "interactionId": 0,
+     "processingStart": 8533.2,
+     "processingEnd": 8533.3,
+     "target": {
+      "tag": "span",
+      "id": "",
+      "cls": "",
+      "text": "",
+      "rect": {
+       "x": 344,
+       "y": 35,
+       "w": 20,
+       "h": 2
+      }
+     }
+    },
+    {
+     "name": "pointerenter",
+     "startTime": 8532.9,
+     "duration": 16,
+     "interactionId": 0,
+     "processingStart": 8533.3,
+     "processingEnd": 8533.3,
+     "target": null
+    },
+    {
+     "name": "pointerenter",
+     "startTime": 8532.9,
+     "duration": 16,
+     "interactionId": 0,
+     "processingStart": 8533.3,
+     "processingEnd": 8533.3,
+     "target": null
+    },
+    {
+     "name": "pointerenter",
+     "startTime": 8532.9,
+     "duration": 16,
+     "interactionId": 0,
+     "processingStart": 8533.3,
+     "processingEnd": 8533.3,
+     "target": null
+    },
+    {
+     "name": "pointerenter",
+     "startTime": 8532.9,
+     "duration": 16,
+     "interactionId": 0,
+     "processingStart": 8533.3,
+     "processingEnd": 8533.3,
+     "target": null
+    },
+    {
+     "name": "pointerenter",
+     "startTime": 8532.9,
+     "duration": 16,
+     "interactionId": 0,
+     "processingStart": 8533.3,
+     "processingEnd": 8533.3,
+     "target": null
+    },
+    {
+     "name": "pointerenter",
+     "startTime": 8532.9,
+     "duration": 16,
+     "interactionId": 0,
+     "processingStart": 8533.3,
+     "processingEnd": 8533.3,
+     "target": null
+    },
+    {
+     "name": "pointerenter",
+     "startTime": 8532.9,
+     "duration": 16,
+     "interactionId": 0,
+     "processingStart": 8533.3,
+     "processingEnd": 8533.3,
+     "target": null
+    },
+    {
+     "name": "pointerenter",
+     "startTime": 8532.9,
+     "duration": 16,
+     "interactionId": 0,
+     "processingStart": 8533.3,
+     "processingEnd": 8533.3,
+     "target": null
+    },
+    {
+     "name": "mouseover",
+     "startTime": 8532.9,
+     "duration": 16,
+     "interactionId": 0,
+     "processingStart": 8533.3,
+     "processingEnd": 8533.3,
+     "target": {
+      "tag": "span",
+      "id": "",
+      "cls": "",
+      "text": "",
+      "rect": {
+       "x": 344,
+       "y": 35,
+       "w": 20,
+       "h": 2
+      }
+     }
+    },
+    {
+     "name": "pointerdown",
+     "startTime": 8533.2,
+     "duration": 16,
+     "interactionId": 1806,
+     "processingStart": 8533.6,
+     "processingEnd": 8533.9,
+     "target": {
+      "tag": "span",
+      "id": "",
+      "cls": "",
+      "text": "",
+      "rect": {
+       "x": 344,
+       "y": 35,
+       "w": 20,
+       "h": 2
+      }
+     }
+    },
+    {
+     "name": "mousedown",
+     "startTime": 8533.2,
+     "duration": 16,
+     "interactionId": 0,
+     "processingStart": 8533.9,
+     "processingEnd": 8534,
+     "target": {
+      "tag": "span",
+      "id": "",
+      "cls": "",
+      "text": "",
+      "rect": {
+       "x": 344,
+       "y": 35,
+       "w": 20,
+       "h": 2
+      }
+     }
+    },
+    {
+     "name": "pointerup",
+     "startTime": 8533.2,
+     "duration": 16,
+     "interactionId": 1806,
+     "processingStart": 8534.1,
+     "processingEnd": 8534.1,
+     "target": {
+      "tag": "span",
+      "id": "",
+      "cls": "",
+      "text": "",
+      "rect": {
+       "x": 344,
+       "y": 35,
+       "w": 20,
+       "h": 2
+      }
+     }
+    },
+    {
+     "name": "mouseup",
+     "startTime": 8533.2,
+     "duration": 16,
+     "interactionId": 0,
+     "processingStart": 8534.1,
+     "processingEnd": 8534.1,
+     "target": {
+      "tag": "span",
+      "id": "",
+      "cls": "",
+      "text": "",
+      "rect": {
+       "x": 344,
+       "y": 35,
+       "w": 20,
+       "h": 2
+      }
+     }
+    },
+    {
+     "name": "click",
+     "startTime": 8533.2,
+     "duration": 16,
+     "interactionId": 1806,
+     "processingStart": 8534.1,
+     "processingEnd": 8535.1,
+     "target": {
+      "tag": "span",
+      "id": "",
+      "cls": "",
+      "text": "",
+      "rect": {
+       "x": 344,
+       "y": 35,
+       "w": 20,
+       "h": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "click_nav_toggle_close",
+   "ok": false,
+   "error": "Page.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator(\"button.nav-toggle\")\n    - locator resolved to <button type=\"button\" aria-label=\"Menü\" class=\"nav-toggle\" aria-expanded=\"true\" ar",
+   "start": 9248.5,
+   "end": 12961.9,
+   "wall_ms": 3713.4
+  },
+  {
+   "name": "change_flavor_select",
+   "ok": false,
+   "error": "Page.select_option: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator(\"select[name=\\\"attribute_smak\\\"]\")\n",
+   "start": 12962.8,
+   "end": 16675.8,
+   "wall_ms": 3713.0
+  },
+  {
+   "name": "click_wishlist",
+   "ok": false,
+   "error": "Page.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator(\"button.pd-wish-btn\")\n    - locator resolved to <button type=\"button\" class=\"pd-wish-btn\" aria-pressed=\"false\" data-sk-wish-toggl",
+   "start": 16676.9,
+   "end": 20388.9,
+   "wall_ms": 3712.0
+  }
+ ],
+ "error": null,
+ "status": 200,
+ "load_wait_s": 4.42,
+ "snapshot": {
+  "url": "https://vapesio.com/product/airmez-exclusive-12-in-1-300k-puffs/",
+  "title": "Airmez Exclusive 12 IN 1 300K Puffs – eldobható | vapesio - Magyarország",
+  "viewport": {
+   "w": 375,
+   "h": 812,
+   "dpr": 2
+  },
+  "nav": {
+   "startTime": 0,
+   "responseStart": 1740,
+   "responseEnd": 1930.5999999046326,
+   "domInteractive": 3624.399999856949,
+   "domContentLoadedEventStart": 4260.399999856949,
+   "domContentLoadedEventEnd": 4262.099999904633,
+   "loadEventStart": 4416,
+   "loadEventEnd": 4416.199999809265,
+   "transferSize": 29277,
+   "encodedBodySize": 28977,
+   "decodedBodySize": 175098,
+   "nextHopProtocol": "h2",
+   "serverTiming": [
+    {
+     "name": "cfCacheStatus",
+     "duration": 0,
+     "description": "DYNAMIC"
+    },
+    {
+     "name": "cfEdge",
+     "duration": 2,
+     "description": ""
+    },
+    {
+     "name": "cfOrigin",
+     "duration": 1326,
+     "description": ""
+    }
+   ]
+  },
+  "paints": [
+   {
+    "name": "first-paint",
+    "startTime": 2712
+   },
+   {
+    "name": "first-contentful-paint",
+    "startTime": 2712
+   }
+  ],
+  "cwv": {
+   "lcp": [
+    {
+     "startTime": 2712,
+     "renderTime": 2712,
+     "loadTime": 0,
+     "size": 24050,
+     "url": "",
+     "element": {
+      "tag": "h1",
+      "id": "",
+      "cls": "pd-sku-name",
+      "text": "Airmez Exclusive 12 IN 1 300K Puffs, 300k slukk, Type-C újratölthető, LED kijelző",
+      "rect": {
+       "x": 12,
+       "y": 470,
+       "w": 351,
+       "h": 77
+      }
+     }
+    },
+    {
+     "startTime": 2856,
+     "renderTime": 2856,
+     "loadTime": 2843.399999856949,
+     "size": 84535,
+     "url": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-01-768x768.webp",
+     "element": {
+      "tag": "img",
+      "id": "",
+      "cls": "pd-image",
+      "text": "",
+      "rect": {
+       "x": 13,
+       "y": 86,
+       "w": 349,
+       "h": 291
+      },
+      "src": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-01-768x768.webp",
+      "loading": "eager",
+      "fetchpriority": "high",
+      "naturalWidth": 345,
+      "naturalHeight": 345,
+      "widthAttr": null,
+      "heightAttr": null,
+      "clientWidth": 349,
+      "clientHeight": 291
+     }
+    }
+   ],
+   "shifts": [
+    {
+     "startTime": 4258.099999904633,
+     "value": 0.0044866896111893035,
+     "sources": [
+      {
+       "node": {
+        "tag": "ul",
+        "id": "",
+        "cls": "pd-facts",
+        "text": "EU raktár Szállítás Euróból — vám nélkül Szállítás kb. 20 dec.–25 dec. Futár Magyarországon Utánvét (COD) Min. 2 darab",
+        "rect": {
+         "x": 12,
+         "y": 762,
+         "w": 351,
+         "h": 170
+        }
+       },
+       "previousRect": {
+        "x": 12,
+        "y": 725.421875,
+        "width": 351,
+        "height": 86.578125,
+        "top": 725.421875,
+        "right": 363,
+        "bottom": 812,
+        "left": 12
+       },
+       "currentRect": {
+        "x": 12,
+        "y": 761.75,
+        "width": 351,
+        "height": 50.25,
+        "top": 761.75,
+        "right": 363,
+        "bottom": 812,
+        "left": 12
+       }
+      },
+      {
+       "node": {
+        "tag": "li",
+        "id": "",
+        "cls": "",
+        "text": "Szállítás kb. 20 dec.–25 dec. Futár Magyarországon",
+        "rect": {
+         "x": 12,
+         "y": 821,
+         "w": 351,
+         "h": 53
+        }
+       },
+       "previousRect": {
+        "x": 12,
+        "y": 784.3125,
+        "width": 351,
+        "height": 27.6875,
+        "top": 784.3125,
+        "right": 363,
+        "bottom": 812,
+        "left": 12
+       },
+       "currentRect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       }
+      }
+     ]
+    },
+    {
+     "startTime": 4803.599999904633,
+     "value": 0.011050434661825492,
+     "sources": [
+      {
+       "node": {
+        "tag": "div",
+        "id": "",
+        "cls": "pd-flavor-pick",
+        "text": "Válassz ízt 1、Watermelon Ice、Mango Peach、Dr Blue、Strawberry Kiwi、Love66、Triple Mango 2、Cola Ice、Mixed Berries、Bingo Crus",
+        "rect": {
+         "x": 12,
+         "y": 615,
+         "w": 351,
+         "h": 111
+        }
+       },
+       "previousRect": {
+        "x": 12,
+        "y": 640.765625,
+        "width": 351,
+        "height": 110.921875,
+        "top": 640.765625,
+        "right": 363,
+        "bottom": 751.6875,
+        "left": 12
+       },
+       "currentRect": {
+        "x": 12,
+        "y": 615,
+        "width": 351,
+        "height": 110.921875,
+        "top": 615,
+        "right": 363,
+        "bottom": 725.921875,
+        "left": 12
+       }
+      },
+      {
+       "node": {
+        "tag": "div",
+        "id": "",
+        "cls": "pd-price-sec",
+        "text": "8 800,00 Ft Original price was: 8 800,00 Ft.6 420,00 FtCurrent price is: 6 420,00 Ft. Eladva: 0 db -27% · Megtakarítás 2",
+        "rect": {
+         "x": 12,
+         "y": 526,
+         "w": 351,
+         "h": 57
+        }
+       },
+       "previousRect": {
+        "x": 12,
+        "y": 549.03125,
+        "width": 351,
+        "height": 59.75,
+        "top": 549.03125,
+        "right": 363,
+        "bottom": 608.78125,
+        "left": 12
+       },
+       "currentRect": {
+        "x": 12,
+        "y": 525.265625,
+        "width": 351,
+        "height": 57.75,
+        "top": 525.265625,
+        "right": 363,
+        "bottom": 583.015625,
+        "left": 12
+       }
+      },
+      {
+       "node": {
+        "tag": "ul",
+        "id": "",
+        "cls": "pd-facts",
+        "text": "EU raktár Szállítás Euróból — vám nélkül Szállítás kb. 20 dec.–25 dec. Futár Magyarországon Utánvét (COD) Min. 2 darab",
+        "rect": {
+         "x": 12,
+         "y": 736,
+         "w": 351,
+         "h": 170
+        }
+       },
+       "previousRect": {
+        "x": 12,
+        "y": 761.75,
+        "width": 351,
+        "height": 50.25,
+        "top": 761.75,
+        "right": 363,
+        "bottom": 812,
+        "left": 12
+       },
+       "currentRect": {
+        "x": 12,
+        "y": 735.984375,
+        "width": 351,
+        "height": 76.015625,
+        "top": 735.984375,
+        "right": 363,
+        "bottom": 812,
+        "left": 12
+       }
+      },
+      {
+       "node": {
+        "tag": "a",
+        "id": "",
+        "cls": "pd-rating-line",
+        "text": "0 vélemény",
+        "rect": {
+         "x": 12,
+         "y": 587,
+         "w": 169,
+         "h": 23
+        }
+       },
+       "previousRect": {
+        "x": 12,
+        "y": 613.25,
+        "width": 170.875,
+        "height": 23.046875,
+        "top": 613.25,
+        "right": 182.875,
+        "bottom": 636.296875,
+        "left": 12
+       },
+       "currentRect": {
+        "x": 12,
+        "y": 587.484375,
+        "width": 169.109375,
+        "height": 23.046875,
+        "top": 587.484375,
+        "right": 181.109375,
+        "bottom": 610.53125,
+        "left": 12
+       }
+      },
+      {
+       "node": {
+        "tag": "form",
+        "id": "",
+        "cls": "puff-search-m",
+        "text": "Termékek keresése",
+        "rect": {
+         "x": 135,
+         "y": 18,
+         "w": 187,
+         "h": 36
+        }
+       },
+       "previousRect": {
+        "x": 138.421875,
+        "y": 18,
+        "width": 183.84375,
+        "height": 36,
+        "top": 18,
+        "right": 322.265625,
+        "bottom": 54,
+        "left": 138.421875
+       },
+       "currentRect": {
+        "x": 135.25,
+        "y": 18,
+        "width": 186.5625,
+        "height": 36,
+        "top": 18,
+        "right": 321.8125,
+        "bottom": 54,
+        "left": 135.25
+       }
+      }
+     ]
+    },
+    {
+     "startTime": 4830.099999904633,
+     "value": 0.010348495562761371,
+     "sources": [
+      {
+       "node": {
+        "tag": "div",
+        "id": "",
+        "cls": "pd-flavor-pick",
+        "text": "Válassz ízt 1、Watermelon Ice、Mango Peach、Dr Blue、Strawberry Kiwi、Love66、Triple Mango 2、Cola Ice、Mixed Berries、Bingo Crus",
+        "rect": {
+         "x": 12,
+         "y": 641,
+         "w": 351,
+         "h": 111
+        }
+       },
+       "previousRect": {
+        "x": 12,
+        "y": 615,
+        "width": 351,
+        "height": 110.921875,
+        "top": 615,
+        "right": 363,
+        "bottom": 725.921875,
+        "left": 12
+       },
+       "currentRect": {
+        "x": 12,
+        "y": 640.765625,
+        "width": 351,
+        "height": 110.921875,
+        "top": 640.765625,
+        "right": 363,
+        "bottom": 751.6875,
+        "left": 12
+       }
+      },
+      {
+       "node": {
+        "tag": "div",
+        "id": "",
+        "cls": "pd-price-sec",
+        "text": "8 800,00 Ft Original price was: 8 800,00 Ft.6 420,00 FtCurrent price is: 6 420,00 Ft. Eladva: 0 db -27% · Megtakarítás 2",
+        "rect": {
+         "x": 12,
+         "y": 552,
+         "w": 351,
+         "h": 57
+        }
+       },
+       "previousRect": {
+        "x": 12,
+        "y": 525.265625,
+        "width": 351,
+        "height": 57.75,
+        "top": 525.265625,
+        "right": 363,
+        "bottom": 583.015625,
+        "left": 12
+       },
+       "currentRect": {
+        "x": 12,
+        "y": 551.03125,
+        "width": 351,
+        "height": 57.75,
+        "top": 551.03125,
+        "right": 363,
+        "bottom": 608.78125,
+        "left": 12
+       }
+      },
+      {
+       "node": {
+        "tag": "ul",
+        "id": "",
+        "cls": "pd-facts",
+        "text": "EU raktár Szállítás Euróból — vám nélkül Szállítás kb. 20 dec.–25 dec. Futár Magyarországon Utánvét (COD) Min. 2 darab",
+        "rect": {
+         "x": 12,
+         "y": 762,
+         "w": 351,
+         "h": 170
+        }
+       },
+       "previousRect": {
+        "x": 12,
+        "y": 735.984375,
+        "width": 351,
+        "height": 76.015625,
+        "top": 735.984375,
+        "right": 363,
+        "bottom": 812,
+        "left": 12
+       },
+       "currentRect": {
+        "x": 12,
+        "y": 761.75,
+        "width": 351,
+        "height": 50.25,
+        "top": 761.75,
+        "right": 363,
+        "bottom": 812,
+        "left": 12
+       }
+      },
+      {
+       "node": {
+        "tag": "a",
+        "id": "",
+        "cls": "pd-rating-line",
+        "text": "0 vélemény",
+        "rect": {
+         "x": 12,
+         "y": 613,
+         "w": 169,
+         "h": 23
+        }
+       },
+       "previousRect": {
+        "x": 12,
+        "y": 587.484375,
+        "width": 169.109375,
+        "height": 23.046875,
+        "top": 587.484375,
+        "right": 181.109375,
+        "bottom": 610.53125,
+        "left": 12
+       },
+       "currentRect": {
+        "x": 12,
+        "y": 613.25,
+        "width": 169.109375,
+        "height": 23.046875,
+        "top": 613.25,
+        "right": 181.109375,
+        "bottom": 636.296875,
+        "left": 12
+       }
+      },
+      {
+       "node": {
+        "tag": "li",
+        "id": "",
+        "cls": "",
+        "text": "Szállítás kb. 20 dec.–25 dec. Futár Magyarországon",
+        "rect": {
+         "x": 12,
+         "y": 821,
+         "w": 351,
+         "h": 53
+        }
+       },
+       "previousRect": {
+        "x": 12,
+        "y": 794.875,
+        "width": 351,
+        "height": 17.125,
+        "top": 794.875,
+        "right": 363,
+        "bottom": 812,
+        "left": 12
+       },
+       "currentRect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+       }
+      }
+     ]
+    }
+   ],
+   "longtasks": [],
+   "events": [],
+   "paints": [
+    {
+     "name": "first-paint",
+     "startTime": 2712
+    },
+    {
+     "name": "first-contentful-paint",
+     "startTime": 2712
+    }
+   ]
+  },
+  "resources": [
+   {
+    "name": "https://vapesio.com/wp-content/plugins/woocommerce/assets/client/blocks/wc-blocks.css?ver=wc-11.0.1",
+    "initiatorType": "link",
+    "startTime": 1932,
+    "duration": 258,
+    "transferSize": 2920,
+    "encodedBodySize": 2620,
+    "decodedBodySize": 14015,
+    "renderBlockingStatus": "blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-content/plugins/woocommerce/assets/css/photoswipe/photoswipe.min.css?ver=11.0.1",
+    "initiatorType": "link",
+    "startTime": 1932,
+    "duration": 258,
+    "transferSize": 1286,
+    "encodedBodySize": 986,
+    "decodedBodySize": 3285,
+    "renderBlockingStatus": "blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-content/plugins/woocommerce/assets/css/photoswipe/default-skin/default-skin.min.css?ver=11.0.1",
+    "initiatorType": "link",
+    "startTime": 1932,
+    "duration": 362,
+    "transferSize": 2260,
+    "encodedBodySize": 1960,
+    "decodedBodySize": 7953,
+    "renderBlockingStatus": "blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-content/plugins/woocommerce/assets/css/woocommerce-layout.css?ver=11.0.1",
+    "initiatorType": "link",
+    "startTime": 1932,
+    "duration": 332,
+    "transferSize": 3739,
+    "encodedBodySize": 3439,
+    "decodedBodySize": 19780,
+    "renderBlockingStatus": "blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-content/plugins/woocommerce/assets/css/woocommerce-smallscreen.css?ver=11.0.1",
+    "initiatorType": "link",
+    "startTime": 1932,
+    "duration": 333,
+    "transferSize": 1723,
+    "encodedBodySize": 1423,
+    "decodedBodySize": 8655,
+    "renderBlockingStatus": "blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-content/plugins/woocommerce/assets/css/woocommerce.css?ver=11.0.1",
+    "initiatorType": "link",
+    "startTime": 1932,
+    "duration": 361,
+    "transferSize": 11450,
+    "encodedBodySize": 11150,
+    "decodedBodySize": 87430,
+    "renderBlockingStatus": "blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-content/plugins/woocommerce/assets/css/brands.css?ver=11.0.1",
+    "initiatorType": "link",
+    "startTime": 1932,
+    "duration": 361,
+    "transferSize": 983,
+    "encodedBodySize": 683,
+    "decodedBodySize": 2277,
+    "renderBlockingStatus": "blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-content/themes/sk-b2b/assets/css/main.css?ver=1.66.54",
+    "initiatorType": "link",
+    "startTime": 1932,
+    "duration": 703,
+    "transferSize": 53587,
+    "encodedBodySize": 53287,
+    "decodedBodySize": 307435,
+    "renderBlockingStatus": "blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-content/plugins/flexible-shipping/assets/dist/css/free-shipping.css?ver=6.12.1.34",
+    "initiatorType": "link",
+    "startTime": 1932,
+    "duration": 383,
+    "transferSize": 628,
+    "encodedBodySize": 328,
+    "decodedBodySize": 762,
+    "renderBlockingStatus": "blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+    "initiatorType": "script",
+    "startTime": 1932,
+    "duration": 561,
+    "transferSize": 30668,
+    "encodedBodySize": 30368,
+    "decodedBodySize": 87553,
+    "renderBlockingStatus": "blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/jquery-blockui/jquery.blockUI.min.js?ver=2.7.0-wc.11.0.1",
+    "initiatorType": "script",
+    "startTime": 1932,
+    "duration": 1683,
+    "transferSize": 3837,
+    "encodedBodySize": 3537,
+    "decodedBodySize": 9636,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/frontend/add-to-cart.min.js?ver=11.0.1",
+    "initiatorType": "script",
+    "startTime": 1932,
+    "duration": 1918,
+    "transferSize": 1739,
+    "encodedBodySize": 1439,
+    "decodedBodySize": 4350,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/zoom/jquery.zoom.min.js?ver=1.7.21-wc.11.0.1",
+    "initiatorType": "script",
+    "startTime": 1932,
+    "duration": 1918,
+    "transferSize": 1492,
+    "encodedBodySize": 1192,
+    "decodedBodySize": 2673,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/flexslider/jquery.flexslider.min.js?ver=2.7.2-wc.11.0.1",
+    "initiatorType": "script",
+    "startTime": 1932,
+    "duration": 1926,
+    "transferSize": 6504,
+    "encodedBodySize": 6204,
+    "decodedBodySize": 21555,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/photoswipe/photoswipe.min.js?ver=4.1.1-wc.11.0.1",
+    "initiatorType": "script",
+    "startTime": 1932,
+    "duration": 2019,
+    "transferSize": 12342,
+    "encodedBodySize": 12042,
+    "decodedBodySize": 31626,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/photoswipe/photoswipe-ui-default.min.js?ver=4.1.1-wc.11.0.1",
+    "initiatorType": "script",
+    "startTime": 1932,
+    "duration": 2057,
+    "transferSize": 3974,
+    "encodedBodySize": 3674,
+    "decodedBodySize": 9749,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/frontend/woocommerce.min.js?ver=11.0.1",
+    "initiatorType": "script",
+    "startTime": 1932,
+    "duration": 2019,
+    "transferSize": 1886,
+    "encodedBodySize": 1586,
+    "decodedBodySize": 4270,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/frontend/single-product.min.js?ver=11.0.1",
+    "initiatorType": "script",
+    "startTime": 1932,
+    "duration": 2020,
+    "transferSize": 3237,
+    "encodedBodySize": 2937,
+    "decodedBodySize": 9802,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/js-cookie/js.cookie.min.js?ver=2.1.4-wc.11.0.1",
+    "initiatorType": "script",
+    "startTime": 1932,
+    "duration": 2057,
+    "transferSize": 1133,
+    "encodedBodySize": 833,
+    "decodedBodySize": 1720,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-01-768x768.webp",
+    "initiatorType": "img",
+    "startTime": 1932,
+    "duration": 911,
+    "transferSize": 45134,
+    "encodedBodySize": 44834,
+    "decodedBodySize": 44834,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://www.googletagmanager.com/gtag/js?id=GT-5R4WW3T2",
+    "initiatorType": "script",
+    "startTime": 1932,
+    "duration": 2434,
+    "transferSize": 0,
+    "encodedBodySize": 0,
+    "decodedBodySize": 0,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": ""
+   },
+   {
+    "name": "https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Syne:wght@700;800&display=swap",
+    "initiatorType": "link",
+    "startTime": 1934,
+    "duration": 2481,
+    "transferSize": 849,
+    "encodedBodySize": 549,
+    "decodedBodySize": 4790,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
+    "initiatorType": "script",
+    "startTime": 1935,
+    "duration": 167,
+    "transferSize": 961,
+    "encodedBodySize": 661,
+    "decodedBodySize": 1239,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-content/plugins/reddit-for-woocommerce/js/build/tracking.js?ver=136275acfdf1e4c46472",
+    "initiatorType": "script",
+    "startTime": 1935,
+    "duration": 570,
+    "transferSize": 1882,
+    "encodedBodySize": 1582,
+    "decodedBodySize": 3684,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-01.webp",
+    "initiatorType": "img",
+    "startTime": 1935,
+    "duration": 1353,
+    "transferSize": 96336,
+    "encodedBodySize": 96036,
+    "decodedBodySize": 96036,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://pl.vapesio.com/public-api/widget.js?ver=1.66.54",
+    "initiatorType": "script",
+    "startTime": 1935,
+    "duration": 1284,
+    "transferSize": 0,
+    "encodedBodySize": 0,
+    "decodedBodySize": 0,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": ""
+   },
+   {
+    "name": "https://vapesio.com/wp-content/plugins/snapchat-for-woocommerce/js/build/tracking.js?ver=473d55cab1066a2e4200",
+    "initiatorType": "script",
+    "startTime": 1935,
+    "duration": 1353,
+    "transferSize": 1900,
+    "encodedBodySize": 1600,
+    "decodedBodySize": 3826,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-includes/js/underscore.min.js?ver=1.13.8",
+    "initiatorType": "script",
+    "startTime": 1935,
+    "duration": 1615,
+    "transferSize": 7672,
+    "encodedBodySize": 7372,
+    "decodedBodySize": 19012,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-includes/js/wp-util.min.js?ver=7.2",
+    "initiatorType": "script",
+    "startTime": 1935,
+    "duration": 1621,
+    "transferSize": 1054,
+    "encodedBodySize": 754,
+    "decodedBodySize": 1431,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-content/themes/sk-b2b/assets/js/main.js?ver=1.66.54",
+    "initiatorType": "script",
+    "startTime": 1935,
+    "duration": 2314,
+    "transferSize": 22850,
+    "encodedBodySize": 22550,
+    "decodedBodySize": 93474,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+    "initiatorType": "script",
+    "startTime": 1936,
+    "duration": 353,
+    "transferSize": 0,
+    "encodedBodySize": 0,
+    "decodedBodySize": 0,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": ""
+   },
+   {
+    "name": "https://vapesio.com/wp-includes/js/dist/dom-ready.min.js?ver=3fe927cab37bf38d6a23",
+    "initiatorType": "script",
+    "startTime": 1936,
+    "duration": 1679,
+    "transferSize": 798,
+    "encodedBodySize": 498,
+    "decodedBodySize": 881,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-content/plugins/woocommerce-payments/dist/frontend-tracks.js?ver=11.0.0",
+    "initiatorType": "script",
+    "startTime": 1936,
+    "duration": 1679,
+    "transferSize": 1124,
+    "encodedBodySize": 824,
+    "decodedBodySize": 1577,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-includes/js/dist/vendor/wp-polyfill.min.js?ver=3.15.0",
+    "initiatorType": "script",
+    "startTime": 1936,
+    "duration": 1680,
+    "transferSize": 11016,
+    "encodedBodySize": 10716,
+    "decodedBodySize": 29874,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/frontend/add-to-cart-variation.min.js?ver=11.0.1",
+    "initiatorType": "script",
+    "startTime": 1936,
+    "duration": 2186,
+    "transferSize": 4664,
+    "encodedBodySize": 4364,
+    "decodedBodySize": 16627,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-01-100x100.webp",
+    "initiatorType": "img",
+    "startTime": 2702,
+    "duration": 600,
+    "transferSize": 2772,
+    "encodedBodySize": 2472,
+    "decodedBodySize": 2472,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-03-100x100.webp",
+    "initiatorType": "img",
+    "startTime": 2702,
+    "duration": 587,
+    "transferSize": 2588,
+    "encodedBodySize": 2288,
+    "decodedBodySize": 2288,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-04-100x100.webp",
+    "initiatorType": "img",
+    "startTime": 2702,
+    "duration": 587,
+    "transferSize": 2304,
+    "encodedBodySize": 2004,
+    "decodedBodySize": 2004,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-05-100x100.webp",
+    "initiatorType": "img",
+    "startTime": 2702,
+    "duration": 599,
+    "transferSize": 2846,
+    "encodedBodySize": 2546,
+    "decodedBodySize": 2546,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-02-100x100.webp",
+    "initiatorType": "img",
+    "startTime": 2702,
+    "duration": 600,
+    "transferSize": 2218,
+    "encodedBodySize": 1918,
+    "decodedBodySize": 1918,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": "h2"
+   },
+   {
+    "name": "https://pl.vapesio.com/public-api/comments/stats",
+    "initiatorType": "fetch",
+    "startTime": 4255,
+    "duration": 523,
+    "transferSize": 0,
+    "encodedBodySize": 0,
+    "decodedBodySize": 0,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": ""
+   },
+   {
+    "name": "https://pl.vapesio.com/public-api/comments/stats",
+    "initiatorType": "fetch",
+    "startTime": 4262,
+    "duration": 516,
+    "transferSize": 0,
+    "encodedBodySize": 0,
+    "decodedBodySize": 0,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": ""
+   },
+   {
+    "name": "https://pl.vapesio.com/public-api/comments/ai-summaries",
+    "initiatorType": "fetch",
+    "startTime": 4262,
+    "duration": 433,
+    "transferSize": 0,
+    "encodedBodySize": 0,
+    "decodedBodySize": 0,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": ""
+   },
+   {
+    "name": "https://www.google-analytics.com/g/collect?v=2&tid=G-HDB2FKBS02&gtm=45Pe6ca0h1v9261621992za208zd9261621992xf1&_p=1797272654865&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dZTNiMT&cid=1499094146.1797272657&frm=0&ngs=1&pscdl=noapi&rcb=14&sr=375x812&uaa=arm&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=1&uap=Android&uapv=14&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938468~120213116~120385423~124706729~124706737&sid=1797272656&sct=1&seg=0&dl=https%3A%2F%2Fvapesio.com%2Fproduct%2Fairmez-exclusive-12-in-1-300k-puffs%2F&dt=Airmez%20Exclusive%2012%20IN%201%20300K%20Puffs%20%E2%80%93%20eldobhat%C3%B3%20%7C%20vapesio%20-%20Magyarorsz%C3%A1g&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&ep.googlesitekit_post_type=product&tfd=4405",
+    "initiatorType": "fetch",
+    "startTime": 4405,
+    "duration": 643,
+    "transferSize": 0,
+    "encodedBodySize": 0,
+    "decodedBodySize": 0,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": ""
+   },
+   {
+    "name": "https://vapesio.com/cdn-cgi/rum?",
+    "initiatorType": "xmlhttprequest",
+    "startTime": 4421,
+    "duration": 152,
+    "transferSize": 300,
+    "encodedBodySize": 0,
+    "decodedBodySize": 0,
+    "renderBlockingStatus": "non-blocking",
+    "nextHopProtocol": "h2"
+   }
+  ],
+  "summary": {
+   "domElements": 1214,
+   "maxDepth": 16,
+   "scriptCount": 44,
+   "inlineScriptBytes": 14111,
+   "stylesheetCount": 15,
+   "iframeCount": 0,
+   "imgCount": 27,
+   "lazyImgCount": 24,
+   "eagerImgCount": 1,
+   "cssCount": 10,
+   "cssBytes": 79425,
+   "jsCount": 23,
+   "jsBytes": 120733,
+   "imgResourceCount": 7,
+   "imgResourceBytes": 154198,
+   "totalResourceBytes": 354656,
+   "renderBlocking": [
+    {
+     "name": "https://vapesio.com/wp-content/plugins/woocommerce/assets/client/blocks/wc-blocks.css?ver=wc-11.0.1",
+     "initiatorType": "link",
+     "startTime": 1932,
+     "duration": 258,
+     "transferSize": 2920,
+     "encodedBodySize": 2620,
+     "decodedBodySize": 14015,
+     "renderBlockingStatus": "blocking",
+     "nextHopProtocol": "h2"
+    },
+    {
+     "name": "https://vapesio.com/wp-content/plugins/woocommerce/assets/css/photoswipe/photoswipe.min.css?ver=11.0.1",
+     "initiatorType": "link",
+     "startTime": 1932,
+     "duration": 258,
+     "transferSize": 1286,
+     "encodedBodySize": 986,
+     "decodedBodySize": 3285,
+     "renderBlockingStatus": "blocking",
+     "nextHopProtocol": "h2"
+    },
+    {
+     "name": "https://vapesio.com/wp-content/plugins/woocommerce/assets/css/photoswipe/default-skin/default-skin.min.css?ver=11.0.1",
+     "initiatorType": "link",
+     "startTime": 1932,
+     "duration": 362,
+     "transferSize": 2260,
+     "encodedBodySize": 1960,
+     "decodedBodySize": 7953,
+     "renderBlockingStatus": "blocking",
+     "nextHopProtocol": "h2"
+    },
+    {
+     "name": "https://vapesio.com/wp-content/plugins/woocommerce/assets/css/woocommerce-layout.css?ver=11.0.1",
+     "initiatorType": "link",
+     "startTime": 1932,
+     "duration": 332,
+     "transferSize": 3739,
+     "encodedBodySize": 3439,
+     "decodedBodySize": 19780,
+     "renderBlockingStatus": "blocking",
+     "nextHopProtocol": "h2"
+    },
+    {
+     "name": "https://vapesio.com/wp-content/plugins/woocommerce/assets/css/woocommerce-smallscreen.css?ver=11.0.1",
+     "initiatorType": "link",
+     "startTime": 1932,
+     "duration": 333,
+     "transferSize": 1723,
+     "encodedBodySize": 1423,
+     "decodedBodySize": 8655,
+     "renderBlockingStatus": "blocking",
+     "nextHopProtocol": "h2"
+    },
+    {
+     "name": "https://vapesio.com/wp-content/plugins/woocommerce/assets/css/woocommerce.css?ver=11.0.1",
+     "initiatorType": "link",
+     "startTime": 1932,
+     "duration": 361,
+     "transferSize": 11450,
+     "encodedBodySize": 11150,
+     "decodedBodySize": 87430,
+     "renderBlockingStatus": "blocking",
+     "nextHopProtocol": "h2"
+    },
+    {
+     "name": "https://vapesio.com/wp-content/plugins/woocommerce/assets/css/brands.css?ver=11.0.1",
+     "initiatorType": "link",
+     "startTime": 1932,
+     "duration": 361,
+     "transferSize": 983,
+     "encodedBodySize": 683,
+     "decodedBodySize": 2277,
+     "renderBlockingStatus": "blocking",
+     "nextHopProtocol": "h2"
+    },
+    {
+     "name": "https://vapesio.com/wp-content/themes/sk-b2b/assets/css/main.css?ver=1.66.54",
+     "initiatorType": "link",
+     "startTime": 1932,
+     "duration": 703,
+     "transferSize": 53587,
+     "encodedBodySize": 53287,
+     "decodedBodySize": 307435,
+     "renderBlockingStatus": "blocking",
+     "nextHopProtocol": "h2"
+    },
+    {
+     "name": "https://vapesio.com/wp-content/plugins/flexible-shipping/assets/dist/css/free-shipping.css?ver=6.12.1.34",
+     "initiatorType": "link",
+     "startTime": 1932,
+     "duration": 383,
+     "transferSize": 628,
+     "encodedBodySize": 328,
+     "decodedBodySize": 762,
+     "renderBlockingStatus": "blocking",
+     "nextHopProtocol": "h2"
+    },
+    {
+     "name": "https://vapesio.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+     "initiatorType": "script",
+     "startTime": 1932,
+     "duration": 561,
+     "transferSize": 30668,
+     "encodedBodySize": 30368,
+     "decodedBodySize": 87553,
+     "renderBlockingStatus": "blocking",
+     "nextHopProtocol": "h2"
+    }
+   ],
+   "thirdPartyHosts": [
+    "www.googletagmanager.com",
+    "fonts.googleapis.com",
+    "pl.vapesio.com",
+    "static.cloudflareinsights.com",
+    "www.google-analytics.com"
+   ],
+   "thirdPartyBytes": 849
+  },
+  "images": [
+   {
+    "currentSrc": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-01-100x100.webp",
+    "src": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-01-100x100.webp",
+    "dataSrc": "",
+    "alt": "",
+    "loading": "lazy",
+    "fetchpriority": "",
+    "decoding": "async",
+    "widthAttr": "80",
+    "heightAttr": "80",
+    "naturalWidth": 100,
+    "naturalHeight": 100,
+    "clientWidth": 60,
+    "clientHeight": 60,
+    "srcset": "",
+    "sizes": "",
+    "rect": {
+     "x": 16,
+     "y": 391,
+     "w": 60,
+     "h": 60
+    },
+    "inViewport": true,
+    "complete": true
+   },
+   {
+    "currentSrc": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-02-100x100.webp",
+    "src": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-02-100x100.webp",
+    "dataSrc": "",
+    "alt": "",
+    "loading": "lazy",
+    "fetchpriority": "",
+    "decoding": "async",
+    "widthAttr": "80",
+    "heightAttr": "80",
+    "naturalWidth": 100,
+    "naturalHeight": 100,
+    "clientWidth": 60,
+    "clientHeight": 60,
+    "srcset": "",
+    "sizes": "",
+    "rect": {
+     "x": 91,
+     "y": 391,
+     "w": 60,
+     "h": 60
+    },
+    "inViewport": true,
+    "complete": true
+   },
+   {
+    "currentSrc": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-03-100x100.webp",
+    "src": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-03-100x100.webp",
+    "dataSrc": "",
+    "alt": "",
+    "loading": "lazy",
+    "fetchpriority": "",
+    "decoding": "async",
+    "widthAttr": "80",
+    "heightAttr": "80",
+    "naturalWidth": 100,
+    "naturalHeight": 100,
+    "clientWidth": 60,
+    "clientHeight": 60,
+    "srcset": "",
+    "sizes": "",
+    "rect": {
+     "x": 166,
+     "y": 391,
+     "w": 60,
+     "h": 60
+    },
+    "inViewport": true,
+    "complete": true
+   },
+   {
+    "currentSrc": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-04-100x100.webp",
+    "src": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-04-100x100.webp",
+    "dataSrc": "",
+    "alt": "",
+    "loading": "lazy",
+    "fetchpriority": "",
+    "decoding": "async",
+    "widthAttr": "80",
+    "heightAttr": "80",
+    "naturalWidth": 100,
+    "naturalHeight": 100,
+    "clientWidth": 60,
+    "clientHeight": 60,
+    "srcset": "",
+    "sizes": "",
+    "rect": {
+     "x": 241,
+     "y": 391,
+     "w": 60,
+     "h": 60
+    },
+    "inViewport": true,
+    "complete": true
+   },
+   {
+    "currentSrc": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-05-100x100.webp",
+    "src": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-05-100x100.webp",
+    "dataSrc": "",
+    "alt": "",
+    "loading": "lazy",
+    "fetchpriority": "",
+    "decoding": "async",
+    "widthAttr": "80",
+    "heightAttr": "80",
+    "naturalWidth": 100,
+    "naturalHeight": 100,
+    "clientWidth": 60,
+    "clientHeight": 60,
+    "srcset": "",
+    "sizes": "",
+    "rect": {
+     "x": 316,
+     "y": 391,
+     "w": 60,
+     "h": 60
+    },
+    "inViewport": true,
+    "complete": true
+   },
+   {
+    "currentSrc": "",
+    "src": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-06-100x100.webp",
+    "dataSrc": "",
+    "alt": "",
+    "loading": "lazy",
+    "fetchpriority": "",
+    "decoding": "async",
+    "widthAttr": "80",
+    "heightAttr": "80",
+    "naturalWidth": 0,
+    "naturalHeight": 0,
+    "clientWidth": 60,
+    "clientHeight": 60,
+    "srcset": "",
+    "sizes": "",
+    "rect": {
+     "x": 392,
+     "y": 391,
+     "w": 60,
+     "h": 60
+    },
+    "inViewport": true,
+    "complete": false
+   },
+   {
+    "currentSrc": "",
+    "src": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-07-100x100.webp",
+    "dataSrc": "",
+    "alt": "",
+    "loading": "lazy",
+    "fetchpriority": "",
+    "decoding": "async",
+    "widthAttr": "80",
+    "heightAttr": "80",
+    "naturalWidth": 0,
+    "naturalHeight": 0,
+    "clientWidth": 60,
+    "clientHeight": 60,
+    "srcset": "",
+    "sizes": "",
+    "rect": {
+     "x": 467,
+     "y": 391,
+     "w": 60,
+     "h": 60
+    },
+    "inViewport": true,
+    "complete": false
+   },
+   {
+    "currentSrc": "",
+    "src": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-08-100x100.webp",
+    "dataSrc": "",
+    "alt": "",
+    "loading": "lazy",
+    "fetchpriority": "",
+    "decoding": "async",
+    "widthAttr": "80",
+    "heightAttr": "80",
+    "naturalWidth": 0,
+    "naturalHeight": 0,
+    "clientWidth": 60,
+    "clientHeight": 60,
+    "srcset": "",
+    "sizes": "",
+    "rect": {
+     "x": 542,
+     "y": 391,
+     "w": 60,
+     "h": 60
+    },
+    "inViewport": true,
+    "complete": false
+   },
+   {
+    "currentSrc": "",
+    "src": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-09-100x100.webp",
+    "dataSrc": "",
+    "alt": "",
+    "loading": "lazy",
+    "fetchpriority": "",
+    "decoding": "async",
+    "widthAttr": "80",
+    "heightAttr": "80",
+    "naturalWidth": 0,
+    "naturalHeight": 0,
+    "clientWidth": 60,
+    "clientHeight": 60,
+    "srcset": "",
+    "sizes": "",
+    "rect": {
+     "x": 617,
+     "y": 391,
+     "w": 60,
+     "h": 60
+    },
+    "inViewport": true,
+    "complete": false
+   },
+   {
+    "currentSrc": "",
+    "src": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-10-100x100.webp",
+    "dataSrc": "",
+    "alt": "",
+    "loading": "lazy",
+    "fetchpriority": "",
+    "decoding": "async",
+    "widthAttr": "80",
+    "heightAttr": "80",
+    "naturalWidth": 0,
+    "naturalHeight": 0,
+    "clientWidth": 60,
+    "clientHeight": 60,
+    "srcset": "",
+    "sizes": "",
+    "rect": {
+     "x": 692,
+     "y": 391,
+     "w": 60,
+     "h": 60
+    },
+    "inViewport": true,
+    "complete": false
+   },
+   {
+    "currentSrc": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-01-768x768.webp",
+    "src": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-01.webp",
+    "dataSrc": "",
+    "alt": "Airmez Exclusive 12 IN 1 300K Puffs",
+    "loading": "eager",
+    "fetchpriority": "high",
+    "decoding": "async",
+    "widthAttr": null,
+    "heightAttr": null,
+    "naturalWidth": 345,
+    "naturalHeight": 345,
+    "clientWidth": 349,
+    "clientHeight": 291,
+    "srcset": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-01.webp 1024w, https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-01-300x300.webp 300w, https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-01-150x150.webp 150w, https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-01-768x768.webp 768w, https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-01-600x600.webp 600w, https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-01-100x100.webp 100w",
+    "sizes": "(max-width: 900px) 92vw, 640px",
+    "rect": {
+     "x": 13,
+     "y": 86,
+     "w": 349,
+     "h": 291
+    },
+    "inViewport": true,
+    "complete": true
+   },
+   {
+    "currentSrc": "",
+    "src": "",
+    "dataSrc": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-02.webp",
+    "alt": "Airmez Exclusive 12 IN 1 300K Puffs 2",
+    "loading": "lazy",
+    "fetchpriority": "",
+    "decoding": "async",
+    "widthAttr": null,
+    "heightAttr": null,
+    "naturalWidth": 0,
+    "naturalHeight": 0,
+    "clientWidth": 0,
+    "clientHeight": 0,
+    "srcset": "",
+    "sizes": "",
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "inViewport": false,
+    "complete": true
+   },
+   {
+    "currentSrc": "",
+    "src": "",
+    "dataSrc": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-03.webp",
+    "alt": "Airmez Exclusive 12 IN 1 300K Puffs 3",
+    "loading": "lazy",
+    "fetchpriority": "",
+    "decoding": "async",
+    "widthAttr": null,
+    "heightAttr": null,
+    "naturalWidth": 0,
+    "naturalHeight": 0,
+    "clientWidth": 0,
+    "clientHeight": 0,
+    "srcset": "",
+    "sizes": "",
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "inViewport": false,
+    "complete": true
+   },
+   {
+    "currentSrc": "",
+    "src": "",
+    "dataSrc": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-04.webp",
+    "alt": "Airmez Exclusive 12 IN 1 300K Puffs 4",
+    "loading": "lazy",
+    "fetchpriority": "",
+    "decoding": "async",
+    "widthAttr": null,
+    "heightAttr": null,
+    "naturalWidth": 0,
+    "naturalHeight": 0,
+    "clientWidth": 0,
+    "clientHeight": 0,
+    "srcset": "",
+    "sizes": "",
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "inViewport": false,
+    "complete": true
+   },
+   {
+    "currentSrc": "",
+    "src": "",
+    "dataSrc": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-05.webp",
+    "alt": "Airmez Exclusive 12 IN 1 300K Puffs 5",
+    "loading": "lazy",
+    "fetchpriority": "",
+    "decoding": "async",
+    "widthAttr": null,
+    "heightAttr": null,
+    "naturalWidth": 0,
+    "naturalHeight": 0,
+    "clientWidth": 0,
+    "clientHeight": 0,
+    "srcset": "",
+    "sizes": "",
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "inViewport": false,
+    "complete": true
+   },
+   {
+    "currentSrc": "",
+    "src": "",
+    "dataSrc": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-06.webp",
+    "alt": "Airmez Exclusive 12 IN 1 300K Puffs 6",
+    "loading": "lazy",
+    "fetchpriority": "",
+    "decoding": "async",
+    "widthAttr": null,
+    "heightAttr": null,
+    "naturalWidth": 0,
+    "naturalHeight": 0,
+    "clientWidth": 0,
+    "clientHeight": 0,
+    "srcset": "",
+    "sizes": "",
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "inViewport": false,
+    "complete": true
+   },
+   {
+    "currentSrc": "",
+    "src": "",
+    "dataSrc": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-07.webp",
+    "alt": "Airmez Exclusive 12 IN 1 300K Puffs 7",
+    "loading": "lazy",
+    "fetchpriority": "",
+    "decoding": "async",
+    "widthAttr": null,
+    "heightAttr": null,
+    "naturalWidth": 0,
+    "naturalHeight": 0,
+    "clientWidth": 0,
+    "clientHeight": 0,
+    "srcset": "",
+    "sizes": "",
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "inViewport": false,
+    "complete": true
+   },
+   {
+    "currentSrc": "",
+    "src": "",
+    "dataSrc": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-08.webp",
+    "alt": "Airmez Exclusive 12 IN 1 300K Puffs 8",
+    "loading": "lazy",
+    "fetchpriority": "",
+    "decoding": "async",
+    "widthAttr": null,
+    "heightAttr": null,
+    "naturalWidth": 0,
+    "naturalHeight": 0,
+    "clientWidth": 0,
+    "clientHeight": 0,
+    "srcset": "",
+    "sizes": "",
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "inViewport": false,
+    "complete": true
+   },
+   {
+    "currentSrc": "",
+    "src": "",
+    "dataSrc": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-09.webp",
+    "alt": "Airmez Exclusive 12 IN 1 300K Puffs 9",
+    "loading": "lazy",
+    "fetchpriority": "",
+    "decoding": "async",
+    "widthAttr": null,
+    "heightAttr": null,
+    "naturalWidth": 0,
+    "naturalHeight": 0,
+    "clientWidth": 0,
+    "clientHeight": 0,
+    "srcset": "",
+    "sizes": "",
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "inViewport": false,
+    "complete": true
+   },
+   {
+    "currentSrc": "",
+    "src": "",
+    "dataSrc": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-10.webp",
+    "alt": "Airmez Exclusive 12 IN 1 300K Puffs 10",
+    "loading": "lazy",
+    "fetchpriority": "",
+    "decoding": "async",
+    "widthAttr": null,
+    "heightAttr": null,
+    "naturalWidth": 0,
+    "naturalHeight": 0,
+    "clientWidth": 0,
+    "clientHeight": 0,
+    "srcset": "",
+    "sizes": "",
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "inViewport": false,
+    "complete": true
+   },
+   {
+    "currentSrc": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-01.webp",
+    "src": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-01.webp",
+    "dataSrc": "",
+    "alt": "Airmez Exclusive 12 IN 1 300K Puffs",
+    "loading": "",
+    "fetchpriority": "",
+    "decoding": "",
+    "widthAttr": null,
+    "heightAttr": null,
+    "naturalWidth": 1024,
+    "naturalHeight": 1024,
+    "clientWidth": 210,
+    "clientHeight": 210,
+    "srcset": "",
+    "sizes": "",
+    "rect": {
+     "x": 53,
+     "y": 1344,
+     "w": 210,
+     "h": 210
+    },
+    "inViewport": false,
+    "complete": true
+   },
+   {
+    "currentSrc": "",
+    "src": "https://vapesio.com/wp-content/uploads/2026/12/airmez-fox-8-in-1-160000-puffs-01-300x300.webp",
+    "dataSrc": "",
+    "alt": "Airmez Fox 8-in-1 160000 Puffs",
+    "loading": "lazy",
+    "fetchpriority": "",
+    "decoding": "async",
+    "widthAttr": "300",
+    "heightAttr": "300",
+    "naturalWidth": 0,
+    "naturalHeight": 0,
+    "clientWidth": 169,
+    "clientHeight": 169,
+    "srcset": "https://vapesio.com/wp-content/uploads/2026/12/airmez-fox-8-in-1-160000-puffs-01-300x300.webp 300w, https://vapesio.com/wp-content/uploads/2026/12/airmez-fox-8-in-1-160000-puffs-01-150x150.webp 150w, https://vapesio.com/wp-content/uploads/2026/12/airmez-fox-8-in-1-160000-puffs-01-768x768.webp 768w, https://vapesio.com/wp-content/uploads/2026/12/airmez-fox-8-in-1-160000-puffs-01-600x600.webp 600w, https://vapesio.com/wp-content/uploads/2026/12/airmez-fox-8-in-1-160000-puffs-01-100x100.webp 100w, https://vapesio.com/wp-content/uploads/2026/12/airmez-fox-8-in-1-160000-puffs-01.webp 1024w",
+    "sizes": "auto, (max-width: 300px) 100vw, 300px",
+    "rect": {
+     "x": 13,
+     "y": 8221,
+     "w": 169,
+     "h": 169
+    },
+    "inViewport": false,
+    "complete": false
+   },
+   {
+    "currentSrc": "",
+    "src": "https://vapesio.com/wp-content/uploads/2026/12/airmez-lux-100000-puffs-01-300x300.webp",
+    "dataSrc": "",
+    "alt": "Airmez Lux 100000 Puffs",
+    "loading": "lazy",
+    "fetchpriority": "",
+    "decoding": "async",
+    "widthAttr": "300",
+    "heightAttr": "300",
+    "naturalWidth": 0,
+    "naturalHeight": 0,
+    "clientWidth": 169,
+    "clientHeight": 169,
+    "srcset": "https://vapesio.com/wp-content/uploads/2026/12/airmez-lux-100000-puffs-01-300x300.webp 300w, https://vapesio.com/wp-content/uploads/2026/12/airmez-lux-100000-puffs-01-150x150.webp 150w, https://vapesio.com/wp-content/uploads/2026/12/airmez-lux-100000-puffs-01-768x768.webp 768w, https://vapesio.com/wp-content/uploads/2026/12/airmez-lux-100000-puffs-01-600x600.webp 600w, https://vapesio.com/wp-content/uploads/2026/12/airmez-lux-100000-puffs-01-100x100.webp 100w, https://vapesio.com/wp-content/uploads/2026/12/airmez-lux-100000-puffs-01.webp 1024w",
+    "sizes": "auto, (max-width: 300px) 100vw, 300px",
+    "rect": {
+     "x": 193,
+     "y": 8221,
+     "w": 169,
+     "h": 169
+    },
+    "inViewport": false,
+    "complete": false
+   },
+   {
+    "currentSrc": "",
+    "src": "https://vapesio.com/wp-content/uploads/2026/12/airmez-fox-6-in-1-140000-puffs-01-300x300.webp",
+    "dataSrc": "",
+    "alt": "Airmez Fox 6-in-1 140000 Puffs",
+    "loading": "lazy",
+    "fetchpriority": "",
+    "decoding": "async",
+    "widthAttr": "300",
+    "heightAttr": "300",
+    "naturalWidth": 0,
+    "naturalHeight": 0,
+    "clientWidth": 169,
+    "clientHeight": 169,
+    "srcset": "https://vapesio.com/wp-content/uploads/2026/12/airmez-fox-6-in-1-140000-puffs-01-300x300.webp 300w, https://vapesio.com/wp-content/uploads/2026/12/airmez-fox-6-in-1-140000-puffs-01-150x150.webp 150w, https://vapesio.com/wp-content/uploads/2026/12/airmez-fox-6-in-1-140000-puffs-01-768x768.webp 768w, https://vapesio.com/wp-content/uploads/2026/12/airmez-fox-6-in-1-140000-puffs-01-600x600.webp 600w, https://vapesio.com/wp-content/uploads/2026/12/airmez-fox-6-in-1-140000-puffs-01-100x100.webp 100w, https://vapesio.com/wp-content/uploads/2026/12/airmez-fox-6-in-1-140000-puffs-01.webp 1024w",
+    "sizes": "auto, (max-width: 300px) 100vw, 300px",
+    "rect": {
+     "x": 13,
+     "y": 8662,
+     "w": 169,
+     "h": 169
+    },
+    "inViewport": false,
+    "complete": false
+   },
+   {
+    "currentSrc": "",
+    "src": "https://vapesio.com/wp-content/uploads/2026/08/airmez-fox-2in1-120k-main.webp-300x300.webp",
+    "dataSrc": "",
+    "alt": "Airmez Fox 120K 4 az 1-ben vape",
+    "loading": "lazy",
+    "fetchpriority": "",
+    "decoding": "async",
+    "widthAttr": "300",
+    "heightAttr": "300",
+    "naturalWidth": 0,
+    "naturalHeight": 0,
+    "clientWidth": 169,
+    "clientHeight": 169,
+    "srcset": "https://vapesio.com/wp-content/uploads/2026/08/airmez-fox-2in1-120k-main.webp-300x300.webp 300w, https://vapesio.com/wp-content/uploads/2026/08/airmez-fox-2in1-120k-main.webp-1024x1024.webp 1024w, https://vapesio.com/wp-content/uploads/2026/08/airmez-fox-2in1-120k-main.webp-150x150.webp 150w, https://vapesio.com/wp-content/uploads/2026/08/airmez-fox-2in1-120k-main.webp-768x768.webp 768w, https://vapesio.com/wp-content/uploads/2026/08/airmez-fox-2in1-120k-main.webp-1536x1536.webp 1536w, https://vapesio.com/wp-content/uploads/2026/08/airmez-fox-2in1-120k-main.webp-2048x2048.webp 2048w, https://vapesio.com/wp-content/uploads/2026/08/airmez-fox-2in1-120k-main.webp-1320x1320.webp 1320w, https://vapesio.com/wp-content/uploads/2026/08/airmez-fox-2in1-120k-main.webp-600x600.webp 600w, https://vapesio.com/wp-content/uploads/2026/08/airmez-fox-2in1-120k-main.webp-100x100.webp 100w",
+    "sizes": "auto, (max-width: 300px) 100vw, 300px",
+    "rect": {
+     "x": 193,
+     "y": 8662,
+     "w": 169,
+     "h": 169
+    },
+    "inViewport": false,
+    "complete": false
+   },
+   {
+    "currentSrc": "",
+    "src": "https://vapesio.com/wp-content/uploads/2026/10/mystery-box-hu-300x300.png",
+    "dataSrc": "",
+    "alt": "Mystery Box Vape",
+    "loading": "lazy",
+    "fetchpriority": "",
+    "decoding": "async",
+    "widthAttr": "300",
+    "heightAttr": "300",
+    "naturalWidth": 0,
+    "naturalHeight": 0,
+    "clientWidth": 169,
+    "clientHeight": 169,
+    "srcset": "https://vapesio.com/wp-content/uploads/2026/10/mystery-box-hu-300x300.png 300w, https://vapesio.com/wp-content/uploads/2026/10/mystery-box-hu-150x150.png 150w, https://vapesio.com/wp-content/uploads/2026/10/mystery-box-hu-768x768.png 768w, https://vapesio.com/wp-content/uploads/2026/10/mystery-box-hu-600x600.png 600w, https://vapesio.com/wp-content/uploads/2026/10/mystery-box-hu-100x100.png 100w, https://vapesio.com/wp-content/uploads/2026/10/mystery-box-hu.png 1024w",
+    "sizes": "auto, (max-width: 300px) 100vw, 300px",
+    "rect": {
+     "x": 13,
+     "y": 9104,
+     "w": 169,
+     "h": 169
+    },
+    "inViewport": false,
+    "complete": false
+   },
+   {
+    "currentSrc": "",
+    "src": "",
+    "dataSrc": "",
+    "alt": "",
+    "loading": "",
+    "fetchpriority": "",
+    "decoding": "",
+    "widthAttr": null,
+    "heightAttr": null,
+    "naturalWidth": 0,
+    "naturalHeight": 0,
+    "clientWidth": 0,
+    "clientHeight": 0,
+    "srcset": "",
+    "sizes": "",
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "inViewport": false,
+    "complete": true
+   }
+  ],
+  "stylesheets": [
+   {
+    "href": "",
+    "media": "",
+    "disabled": false
+   },
+   {
+    "href": "",
+    "media": "",
+    "disabled": false
+   },
+   {
+    "href": "",
+    "media": "",
+    "disabled": false
+   },
+   {
+    "href": "https://vapesio.com/wp-content/plugins/woocommerce/assets/client/blocks/wc-blocks.css?ver=wc-11.0.1",
+    "media": "all",
+    "disabled": false
+   },
+   {
+    "href": "",
+    "media": "",
+    "disabled": false
+   },
+   {
+    "href": "https://vapesio.com/wp-content/plugins/woocommerce/assets/css/photoswipe/photoswipe.min.css?ver=11.0.1",
+    "media": "all",
+    "disabled": false
+   },
+   {
+    "href": "https://vapesio.com/wp-content/plugins/woocommerce/assets/css/photoswipe/default-skin/default-skin.min.css?ver=11.0.1",
+    "media": "all",
+    "disabled": false
+   },
+   {
+    "href": "https://vapesio.com/wp-content/plugins/woocommerce/assets/css/woocommerce-layout.css?ver=11.0.1",
+    "media": "all",
+    "disabled": false
+   },
+   {
+    "href": "https://vapesio.com/wp-content/plugins/woocommerce/assets/css/woocommerce-smallscreen.css?ver=11.0.1",
+    "media": "only screen and (max-width: 768px)",
+    "disabled": false
+   },
+   {
+    "href": "https://vapesio.com/wp-content/plugins/woocommerce/assets/css/woocommerce.css?ver=11.0.1",
+    "media": "all",
+    "disabled": false
+   },
+   {
+    "href": "",
+    "media": "",
+    "disabled": false
+   },
+   {
+    "href": "https://vapesio.com/wp-content/plugins/woocommerce/assets/css/brands.css?ver=11.0.1",
+    "media": "all",
+    "disabled": false
+   },
+   {
+    "href": "https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Syne:wght@700;800&display=swap",
+    "media": "all",
+    "disabled": false
+   },
+   {
+    "href": "https://vapesio.com/wp-content/themes/sk-b2b/assets/css/main.css?ver=1.66.54",
+    "media": "all",
+    "disabled": false
+   },
+   {
+    "href": "https://vapesio.com/wp-content/plugins/flexible-shipping/assets/dist/css/free-shipping.css?ver=6.12.1.34",
+    "media": "all",
+    "disabled": false
+   }
+  ],
+  "scripts": [
+   {
+    "src": "",
+    "async": false,
+    "defer": false,
+    "type": "",
+    "inlineLen": 216
+   },
+   {
+    "src": "",
+    "async": true,
+    "defer": false,
+    "type": "application/ld+json",
+    "inlineLen": 3019
+   },
+   {
+    "src": "https://vapesio.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+    "async": false,
+    "defer": false,
+    "type": "",
+    "inlineLen": 0
+   },
+   {
+    "src": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/jquery-blockui/jquery.blockUI.min.js?ver=2.7.0-wc.11.0.1",
+    "async": false,
+    "defer": true,
+    "type": "",
+    "inlineLen": 0
+   },
+   {
+    "src": "",
+    "async": false,
+    "defer": false,
+    "type": "",
+    "inlineLen": 278
+   },
+   {
+    "src": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/frontend/add-to-cart.min.js?ver=11.0.1",
+    "async": false,
+    "defer": true,
+    "type": "",
+    "inlineLen": 0
+   },
+   {
+    "src": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/zoom/jquery.zoom.min.js?ver=1.7.21-wc.11.0.1",
+    "async": false,
+    "defer": true,
+    "type": "",
+    "inlineLen": 0
+   },
+   {
+    "src": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/flexslider/jquery.flexslider.min.js?ver=2.7.2-wc.11.0.1",
+    "async": false,
+    "defer": true,
+    "type": "",
+    "inlineLen": 0
+   },
+   {
+    "src": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/photoswipe/photoswipe.min.js?ver=4.1.1-wc.11.0.1",
+    "async": false,
+    "defer": true,
+    "type": "",
+    "inlineLen": 0
+   },
+   {
+    "src": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/photoswipe/photoswipe-ui-default.min.js?ver=4.1.1-wc.11.0.1",
+    "async": false,
+    "defer": true,
+    "type": "",
+    "inlineLen": 0
+   },
+   {
+    "src": "",
+    "async": false,
+    "defer": false,
+    "type": "",
+    "inlineLen": 773
+   },
+   {
+    "src": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/frontend/single-product.min.js?ver=11.0.1",
+    "async": false,
+    "defer": true,
+    "type": "",
+    "inlineLen": 0
+   },
+   {
+    "src": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/js-cookie/js.cookie.min.js?ver=2.1.4-wc.11.0.1",
+    "async": false,
+    "defer": true,
+    "type": "",
+    "inlineLen": 0
+   },
+   {
+    "src": "",
+    "async": false,
+    "defer": false,
+    "type": "",
+    "inlineLen": 250
+   },
+   {
+    "src": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/frontend/woocommerce.min.js?ver=11.0.1",
+    "async": false,
+    "defer": true,
+    "type": "",
+    "inlineLen": 0
+   },
+   {
+    "src": "",
+    "async": false,
+    "defer": false,
+    "type": "",
+    "inlineLen": 132
+   },
+   {
+    "src": "https://www.googletagmanager.com/gtag/js?id=GT-5R4WW3T2",
+    "async": true,
+    "defer": false,
+    "type": "",
+    "inlineLen": 0
+   },
+   {
+    "src": "",
+    "async": false,
+    "defer": false,
+    "type": "",
+    "inlineLen": 311
+   },
+   {
+    "src": "",
+    "async": false,
+    "defer": false,
+    "type": "",
+    "inlineLen": 101
+   },
+   {
+    "src": "",
+    "async": false,
+    "defer": false,
+    "type": "",
+    "inlineLen": 103
+   },
+   {
+    "src": "",
+    "async": false,
+    "defer": false,
+    "type": "speculationrules",
+    "inlineLen": 376
+   },
+   {
+    "src": "",
+    "async": false,
+    "defer": false,
+    "type": "",
+    "inlineLen": 152
+   },
+   {
+    "src": "",
+    "async": true,
+    "defer": false,
+    "type": "text/template",
+    "inlineLen": 278
+   },
+   {
+    "src": "",
+    "async": true,
+    "defer": false,
+    "type": "text/template",
+    "inlineLen": 98
+   },
+   {
+    "src": "",
+    "async": false,
+    "defer": false,
+    "type": "",
+    "inlineLen": 257
+   },
+   {
+    "src": "https://vapesio.com/wp-content/plugins/reddit-for-woocommerce/js/build/tracking.js?ver=136275acfdf1e4c46472",
+    "async": false,
+    "defer": false,
+    "type": "",
+    "inlineLen": 0
+   },
+   {
+    "src": "",
+    "async": false,
+    "defer": false,
+    "type": "",
+    "inlineLen": 474
+   },
+   {
+    "src": "",
+    "async": false,
+    "defer": false,
+    "type": "",
+    "inlineLen": 308
+   },
+   {
+    "src": "https://vapesio.com/wp-content/plugins/snapchat-for-woocommerce/js/build/tracking.js?ver=473d55cab1066a2e4200",
+    "async": false,
+    "defer": false,
+    "type": "",
+    "inlineLen": 0
+   },
+   {
+    "src": "",
+    "async": false,
+    "defer": false,
+    "type": "",
+    "inlineLen": 419
+   },
+   {
+    "src": "",
+    "async": false,
+    "defer": false,
+    "type": "",
+    "inlineLen": 515
+   },
+   {
+    "src": "https://vapesio.com/wp-content/themes/sk-b2b/assets/js/main.js?ver=1.66.54",
+    "async": false,
+    "defer": true,
+    "type": "",
+    "inlineLen": 0
+   },
+   {
+    "src": "https://pl.vapesio.com/public-api/widget.js?ver=1.66.54",
+    "async": false,
+    "defer": false,
+    "type": "",
+    "inlineLen": 0
+   },
+   {
+    "src": "https://vapesio.com/wp-includes/js/underscore.min.js?ver=1.13.8",
+    "async": false,
+    "defer": false,
+    "type": "",
+    "inlineLen": 0
+   },
+   {
+    "src": "",
+    "async": false,
+    "defer": false,
+    "type": "",
+    "inlineLen": 99
+   },
+   {
+    "src": "https://vapesio.com/wp-includes/js/wp-util.min.js?ver=7.2",
+    "async": false,
+    "defer": false,
+    "type": "",
+    "inlineLen": 0
+   },
+   {
+    "src": "",
+    "async": false,
+    "defer": false,
+    "type": "",
+    "inlineLen": 693
+   },
+   {
+    "src": "https://vapesio.com/wp-content/plugins/woocommerce/assets/js/frontend/add-to-cart-variation.min.js?ver=11.0.1",
+    "async": false,
+    "defer": true,
+    "type": "",
+    "inlineLen": 0
+   },
+   {
+    "src": "https://vapesio.com/wp-includes/js/dist/dom-ready.min.js?ver=3fe927cab37bf38d6a23",
+    "async": false,
+    "defer": false,
+    "type": "",
+    "inlineLen": 0
+   },
+   {
+    "src": "https://vapesio.com/wp-includes/js/dist/vendor/wp-polyfill.min.js?ver=3.15.0",
+    "async": false,
+    "defer": false,
+    "type": "",
+    "inlineLen": 0
+   },
+   {
+    "src": "",
+    "async": false,
+    "defer": false,
+    "type": "",
+    "inlineLen": 218
+   },
+   {
+    "src": "",
+    "async": false,
+    "defer": false,
+    "type": "",
+    "inlineLen": 5041
+   },
+   {
+    "src": "https://vapesio.com/wp-content/plugins/woocommerce-payments/dist/frontend-tracks.js?ver=11.0.0",
+    "async": false,
+    "defer": false,
+    "type": "",
+    "inlineLen": 0
+   },
+   {
+    "src": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+    "async": false,
+    "defer": false,
+    "type": "module",
+    "inlineLen": 0
+   }
+  ],
+  "fonts": [
+   {
+    "family": "star",
+    "weight": "400",
+    "style": "normal",
+    "status": "unloaded",
+    "display": "auto"
+   },
+   {
+    "family": "WooCommerce",
+    "weight": "400",
+    "style": "normal",
+    "status": "unloaded",
+    "display": "auto"
+   },
+   {
+    "family": "Outfit",
+    "weight": "400",
+    "style": "normal",
+    "status": "loaded",
+    "display": "swap"
+   },
+   {
+    "family": "Outfit",
+    "weight": "400",
+    "style": "normal",
+    "status": "loaded",
+    "display": "swap"
+   },
+   {
+    "family": "Outfit",
+    "weight": "600",
+    "style": "normal",
+    "status": "loaded",
+    "display": "swap"
+   },
+   {
+    "family": "Outfit",
+    "weight": "600",
+    "style": "normal",
+    "status": "loaded",
+    "display": "swap"
+   },
+   {
+    "family": "Outfit",
+    "weight": "700",
+    "style": "normal",
+    "status": "loaded",
+    "display": "swap"
+   },
+   {
+    "family": "Outfit",
+    "weight": "700",
+    "style": "normal",
+    "status": "loaded",
+    "display": "swap"
+   },
+   {
+    "family": "Syne",
+    "weight": "700",
+    "style": "normal",
+    "status": "unloaded",
+    "display": "swap"
+   },
+   {
+    "family": "Syne",
+    "weight": "700",
+    "style": "normal",
+    "status": "loaded",
+    "display": "swap"
+   },
+   {
+    "family": "Syne",
+    "weight": "700",
+    "style": "normal",
+    "status": "loaded",
+    "display": "swap"
+   },
+   {
+    "family": "Syne",
+    "weight": "800",
+    "style": "normal",
+    "status": "unloaded",
+    "display": "swap"
+   },
+   {
+    "family": "Syne",
+    "weight": "800",
+    "style": "normal",
+    "status": "unloaded",
+    "display": "swap"
+   },
+   {
+    "family": "Syne",
+    "weight": "800",
+    "style": "normal",
+    "status": "unloaded",
+    "display": "swap"
+   }
+  ]
+ },
+ "metrics": {
+  "fcp_ms": 2712,
+  "lcp_ms": 2856,
+  "lcp_candidates": [
+   {
+    "startTime": 2712,
+    "size": 24050,
+    "url": "",
+    "element": {
+     "tag": "h1",
+     "id": "",
+     "cls": "pd-sku-name",
+     "text": "Airmez Exclusive 12 IN 1 300K Puffs, 300k slukk, Type-C újratölthető, LED kijelző",
+     "rect": {
+      "x": 12,
+      "y": 470,
+      "w": 351,
+      "h": 77
+     }
+    }
+   },
+   {
+    "startTime": 2856,
+    "size": 84535,
+    "url": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-01-768x768.webp",
+    "element": {
+     "tag": "img",
+     "id": "",
+     "cls": "pd-image",
+     "text": "",
+     "rect": {
+      "x": 13,
+      "y": 86,
+      "w": 349,
+      "h": 291
+     },
+     "src": "https://vapesio.com/wp-content/uploads/2026/12/airmez-exclusive-12-in-1-300k-puffs-01-768x768.webp",
+     "loading": "eager",
+     "fetchpriority": "high",
+     "naturalWidth": 345,
+     "naturalHeight": 345,
+     "widthAttr": null,
+     "heightAttr": null,
+     "clientWidth": 349,
+     "clientHeight": 291
+    }
+   }
+  ],
+  "cls": 0.0259,
+  "shift_count": 3,
+  "shifts": [
+   {
+    "startTime": 4258.1,
+    "value": 0.00449,
+    "sources": [
+     {
+      "tag": "ul",
+      "id": "",
+      "cls": "pd-facts",
+      "text": "EU raktár Szállítás Euróból — vám nélkül Szállítás kb. 20 dec.–25 dec. Futár Magyarországon Utánvét (COD) Min. 2 darab",
+      "rect": {
+       "x": 12,
+       "y": 762,
+       "w": 351,
+       "h": 170
+      }
+     },
+     {
+      "tag": "li",
+      "id": "",
+      "cls": "",
+      "text": "Szállítás kb. 20 dec.–25 dec. Futár Magyarországon",
+      "rect": {
+       "x": 12,
+       "y": 821,
+       "w": 351,
+       "h": 53
+      }
+     }
+    ]
+   },
+   {
+    "startTime": 4803.6,
+    "value": 0.01105,
+    "sources": [
+     {
+      "tag": "div",
+      "id": "",
+      "cls": "pd-flavor-pick",
+      "text": "Válassz ízt 1、Watermelon Ice、Mango Peach、Dr Blue、Strawberry Kiwi、Love66、Triple Mango 2、Cola Ice、Mixed Berries、Bingo Crus",
+      "rect": {
+       "x": 12,
+       "y": 615,
+       "w": 351,
+       "h": 111
+      }
+     },
+     {
+      "tag": "div",
+      "id": "",
+      "cls": "pd-price-sec",
+      "text": "8 800,00 Ft Original price was: 8 800,00 Ft.6 420,00 FtCurrent price is: 6 420,00 Ft. Eladva: 0 db -27% · Megtakarítás 2",
+      "rect": {
+       "x": 12,
+       "y": 526,
+       "w": 351,
+       "h": 57
+      }
+     },
+     {
+      "tag": "ul",
+      "id": "",
+      "cls": "pd-facts",
+      "text": "EU raktár Szállítás Euróból — vám nélkül Szállítás kb. 20 dec.–25 dec. Futár Magyarországon Utánvét (COD) Min. 2 darab",
+      "rect": {
+       "x": 12,
+       "y": 736,
+       "w": 351,
+       "h": 170
+      }
+     }
+    ]
+   },
+   {
+    "startTime": 4830.1,
+    "value": 0.01035,
+    "sources": [
+     {
+      "tag": "div",
+      "id": "",
+      "cls": "pd-flavor-pick",
+      "text": "Válassz ízt 1、Watermelon Ice、Mango Peach、Dr Blue、Strawberry Kiwi、Love66、Triple Mango 2、Cola Ice、Mixed Berries、Bingo Crus",
+      "rect": {
+       "x": 12,
+       "y": 641,
+       "w": 351,
+       "h": 111
+      }
+     },
+     {
+      "tag": "div",
+      "id": "",
+      "cls": "pd-price-sec",
+      "text": "8 800,00 Ft Original price was: 8 800,00 Ft.6 420,00 FtCurrent price is: 6 420,00 Ft. Eladva: 0 db -27% · Megtakarítás 2",
+      "rect": {
+       "x": 12,
+       "y": 552,
+       "w": 351,
+       "h": 57
+      }
+     },
+     {
+      "tag": "ul",
+      "id": "",
+      "cls": "pd-facts",
+      "text": "EU raktár Szállítás Euróból — vám nélkül Szállítás kb. 20 dec.–25 dec. Futár Magyarországon Utánvét (COD) Min. 2 darab",
+      "rect": {
+       "x": 12,
+       "y": 762,
+       "w": 351,
+       "h": 170
+      }
+     }
+    ]
+   }
+  ],
+  "tbt_ms": 0.0,
+  "longtask_count": 0,
+  "longtasks_top": [],
+  "initial_events": [],
+  "post_interaction_longtasks": []
+ },
+ "interaction_events": [
+  {
+   "name": "pointerover",
+   "startTime": 8532.9,
+   "duration": 16,
+   "interactionId": 0,
+   "processingStart": 8533.2,
+   "processingEnd": 8533.3,
+   "target": {
+    "tag": "span",
+    "id": "",
+    "cls": "",
+    "text": "",
+    "rect": {
+     "x": 344,
+     "y": 35,
+     "w": 20,
+     "h": 2
+    }
+   }
+  },
+  {
+   "name": "pointerenter",
+   "startTime": 8532.9,
+   "duration": 16,
+   "interactionId": 0,
+   "processingStart": 8533.3,
+   "processingEnd": 8533.3,
+   "target": null
+  },
+  {
+   "name": "pointerenter",
+   "startTime": 8532.9,
+   "duration": 16,
+   "interactionId": 0,
+   "processingStart": 8533.3,
+   "processingEnd": 8533.3,
+   "target": null
+  },
+  {
+   "name": "pointerenter",
+   "startTime": 8532.9,
+   "duration": 16,
+   "interactionId": 0,
+   "processingStart": 8533.3,
+   "processingEnd": 8533.3,
+   "target": null
+  },
+  {
+   "name": "pointerenter",
+   "startTime": 8532.9,
+   "duration": 16,
+   "interactionId": 0,
+   "processingStart": 8533.3,
+   "processingEnd": 8533.3,
+   "target": null
+  },
+  {
+   "name": "pointerenter",
+   "startTime": 8532.9,
+   "duration": 16,
+   "interactionId": 0,
+   "processingStart": 8533.3,
+   "processingEnd": 8533.3,
+   "target": null
+  },
+  {
+   "name": "pointerenter",
+   "startTime": 8532.9,
+   "duration": 16,
+   "interactionId": 0,
+   "processingStart": 8533.3,
+   "processingEnd": 8533.3,
+   "target": null
+  },
+  {
+   "name": "pointerenter",
+   "startTime": 8532.9,
+   "duration": 16,
+   "interactionId": 0,
+   "processingStart": 8533.3,
+   "processingEnd": 8533.3,
+   "target": null
+  },
+  {
+   "name": "pointerenter",
+   "startTime": 8532.9,
+   "duration": 16,
+   "interactionId": 0,
+   "processingStart": 8533.3,
+   "processingEnd": 8533.3,
+   "target": null
+  },
+  {
+   "name": "mouseover",
+   "startTime": 8532.9,
+   "duration": 16,
+   "interactionId": 0,
+   "processingStart": 8533.3,
+   "processingEnd": 8533.3,
+   "target": {
+    "tag": "span",
+    "id": "",
+    "cls": "",
+    "text": "",
+    "rect": {
+     "x": 344,
+     "y": 35,
+     "w": 20,
+     "h": 2
+    }
+   }
+  },
+  {
+   "name": "pointerdown",
+   "startTime": 8533.2,
+   "duration": 16,
+   "interactionId": 1806,
+   "processingStart": 8533.6,
+   "processingEnd": 8533.9,
+   "target": {
+    "tag": "span",
+    "id": "",
+    "cls": "",
+    "text": "",
+    "rect": {
+     "x": 344,
+     "y": 35,
+     "w": 20,
+     "h": 2
+    }
+   }
+  },
+  {
+   "name": "mousedown",
+   "startTime": 8533.2,
+   "duration": 16,
+   "interactionId": 0,
+   "processingStart": 8533.9,
+   "processingEnd": 8534,
+   "target": {
+    "tag": "span",
+    "id": "",
+    "cls": "",
+    "text": "",
+    "rect": {
+     "x": 344,
+     "y": 35,
+     "w": 20,
+     "h": 2
+    }
+   }
+  },
+  {
+   "name": "pointerup",
+   "startTime": 8533.2,
+   "duration": 16,
+   "interactionId": 1806,
+   "processingStart": 8534.1,
+   "processingEnd": 8534.1,
+   "target": {
+    "tag": "span",
+    "id": "",
+    "cls": "",
+    "text": "",
+    "rect": {
+     "x": 344,
+     "y": 35,
+     "w": 20,
+     "h": 2
+    }
+   }
+  },
+  {
+   "name": "mouseup",
+   "startTime": 8533.2,
+   "duration": 16,
+   "interactionId": 0,
+   "processingStart": 8534.1,
+   "processingEnd": 8534.1,
+   "target": {
+    "tag": "span",
+    "id": "",
+    "cls": "",
+    "text": "",
+    "rect": {
+     "x": 344,
+     "y": 35,
+     "w": 20,
+     "h": 2
+    }
+   }
+  },
+  {
+   "name": "click",
+   "startTime": 8533.2,
+   "duration": 16,
+   "interactionId": 1806,
+   "processingStart": 8534.1,
+   "processingEnd": 8535.1,
+   "target": {
+    "tag": "span",
+    "id": "",
+    "cls": "",
+    "text": "",
+    "rect": {
+     "x": 344,
+     "y": 35,
+     "w": 20,
+     "h": 2
+    }
+   }
+  }
+ ],
+ "interaction_durations_max": [
+  16
+ ],
+ "post_shift_cls": 0.0259
+}

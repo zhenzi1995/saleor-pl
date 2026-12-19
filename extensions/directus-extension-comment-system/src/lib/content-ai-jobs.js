@@ -1,13 +1,14 @@
-import { asObject, cleanString, validateSubmission } from './content-schema.js';
+import {
+  asObject,
+  cleanString,
+  normalizeDomain,
+  validateSubmission,
+} from './content-schema.js';
 import {
   jitteredTimestamp,
-  pickRandomAccountText,
   pickRandomMedia,
 } from './content-assets.js';
-import {
-  fetchProductsFromDataApi,
-  resolveSiteKeyByDomain,
-} from './content-data-api.js';
+import { fetchProductsFromDataApi } from './content-data-api.js';
 import {
   createContentEntry,
   listContentFields,
@@ -17,6 +18,9 @@ import {
 import { getAppSettings } from './settings.js';
 import { langName } from './ai.js';
 import { decryptSecret, encryptSecret } from './secret.js';
+import { ensureAiUserPool, pickRandomAiUser } from './ai-users.js';
+import { maskEmailForPublic } from './mask-public.js';
+import { pickAccountField } from './content-account.js';
 
 export class AiJobError extends Error {
   constructor(message, status = 400, details = []) {
@@ -42,7 +46,13 @@ function stableHash(text) {
 
 function aiEnabledFields(fields) {
   return (fields || []).filter(
-    (field) => field.enabled !== false && field.ai_enabled && !field.is_system,
+    (field) =>
+      field.enabled !== false &&
+      field.ai_enabled &&
+      !field.is_system &&
+      field.key !== 'account' &&
+      field.field_type !== 'account' &&
+      field.field_type !== 'user',
   );
 }
 
@@ -67,6 +77,7 @@ function mapJobRow(row) {
     sampleCount,
     scheduleCron: row.schedule_cron || null,
     dailyLimit: Number(row.daily_limit) || 50,
+    autoPublish: Boolean(row.auto_publish),
     lastRunAt: row.last_run_at,
     lastError: row.last_error,
     dateCreated: row.date_created,
@@ -123,14 +134,21 @@ function mapRunRow(row) {
 /** 运行日志：全局（可按任务）倒序；不再按站点筛 */
 export async function listAiRuns(
   database,
-  { jobId = null, limit = 50, page = 1 } = {},
+  { jobId = null, status = null, limit = 50, page = 1 } = {},
 ) {
   const pageSize = Math.min(Math.max(Number(limit) || 50, 1), 200);
   const currentPage = Math.max(Number(page) || 1, 1);
   const base = () =>
     database('content_ai_runs as r').join('content_ai_jobs as j', 'j.id', 'r.job_id');
+  // 各状态数量（按任务筛，不受当前状态筛选影响）
+  const statusQuery = base().select('r.status').count({ count: 'r.id' }).groupBy('r.status');
+  if (jobId) statusQuery.where('r.job_id', jobId);
+  const statusRows = await statusQuery;
+  const statusCounts = {};
+  for (const row of statusRows) statusCounts[row.status] = Number(row.count) || 0;
   const countQuery = base();
   if (jobId) countQuery.where('r.job_id', jobId);
+  if (status) countQuery.where('r.status', status);
   const totalRow = await countQuery.count({ total: 'r.id' }).first();
   const total = Number(totalRow?.total) || 0;
   let query = base()
@@ -150,6 +168,7 @@ export async function listAiRuns(
     .limit(pageSize)
     .offset((currentPage - 1) * pageSize);
   if (jobId) query = query.where('r.job_id', jobId);
+  if (status) query = query.where('r.status', status);
   const rows = await query;
   return {
     items: rows.map(mapRunRow),
@@ -157,6 +176,7 @@ export async function listAiRuns(
     page: currentPage,
     pageSize,
     totalPages: Math.ceil(total / pageSize) || 0,
+    statusCounts,
   };
 }
 
@@ -192,6 +212,7 @@ export async function upsertAiJob(
     sampleCount = 5,
     scheduleCron = null,
     dailyLimit = 50,
+    autoPublish = false,
   },
 ) {
   const url = cleanString(dataApiUrl, 2000);
@@ -214,6 +235,7 @@ export async function upsertAiJob(
     sample_count: count,
     schedule_cron: cleanString(scheduleCron, 64) || null,
     daily_limit: Math.min(Math.max(Number(dailyLimit) || 50, 1), 1000),
+    auto_publish: Boolean(autoPublish),
     date_updated: database.fn.now(),
   };
   // 密码：未传则保留原值；传空串可清空；写入前加密
@@ -393,10 +415,13 @@ async function callAi(settings, messages) {
       } catch {
         /* ignore */
       }
-      throw new AiJobError(
+      const error = new AiJobError(
         `调用 AI 接口失败（HTTP ${response.status}，${host}）${detail}`,
         503,
       );
+      error.httpStatus = response.status;
+      error.host = host;
+      throw error;
     }
     const data = await response.json();
     const content = data.choices?.[0]?.message?.content;
@@ -413,18 +438,32 @@ async function callAi(settings, messages) {
   }
 }
 
-async function callAiWithRetry(settings, messages) {
-  try {
-    return await callAi(settings, messages);
-  } catch (error) {
-    const message = String(error?.message || '');
-    const retryable =
-      error instanceof AiJobError &&
-      /证书|TLS|网络|超时|断开|连接|fetch failed|ECONN|ETIMEDOUT|UND_ERR/i.test(message);
-    if (!retryable) throw error;
-    await new Promise((resolve) => setTimeout(resolve, 800));
-    return callAi(settings, messages);
+/** AI 服务端过载/限流时值得重试的状态码 */
+const AI_RETRY_STATUS = new Set([408, 425, 429, 500, 502, 503, 504]);
+/** 重试间隔：首次 2s，第二次 6s（+ 随机抖动，避免同时打爆） */
+const AI_RETRY_DELAYS = [2000, 6000];
+
+async function callAiWithRetry(settings, messages, logger) {
+  for (let attempt = 0; attempt <= AI_RETRY_DELAYS.length; attempt += 1) {
+    try {
+      return await callAi(settings, messages);
+    } catch (error) {
+      const message = String(error?.message || '');
+      const status = Number(error?.httpStatus) || 0;
+      const retryable =
+        AI_RETRY_STATUS.has(status) ||
+        (error instanceof AiJobError &&
+          /证书|TLS|网络|超时|断开|连接|fetch failed|ECONN|ETIMEDOUT|UND_ERR/i.test(message));
+      if (!retryable || attempt === AI_RETRY_DELAYS.length) throw error;
+
+      const wait = AI_RETRY_DELAYS[attempt] + Math.floor(Math.random() * 800);
+      logger?.warn?.(
+        `AI 接口 ${status || '网络异常'}，${Math.round(wait / 1000)}s 后重试（第 ${attempt + 1} 次）`,
+      );
+      await new Promise((resolve) => setTimeout(resolve, wait));
+    }
   }
+  return null;
 }
 
 function parseJsonObject(content) {
@@ -452,10 +491,7 @@ function parseJsonObject(content) {
 async function fillSpecialField(database, field, cfg) {
   const type = field.field_type;
   // 素材库不绑任务站点：全局（site_key 空）+ 任意站素材都可抽
-  if (type === 'account' || type === 'user') {
-    const folder = cfg.textFolder || cfg.folder || '/accounts';
-    return pickRandomAccountText(database, { siteKey: null, folder });
-  }
+  // 账号字段由用户模块/假用户池分配，不再从文本库抽
   if (type === 'media' || type === 'media_list') {
     const folder = cfg.mediaFolder || cfg.folder || '/';
     const url = await pickRandomMedia(database, { siteKey: null, folder });
@@ -477,7 +513,7 @@ async function fillSpecialField(database, field, cfg) {
  */
 export async function generateWorkflowDraft(
   database,
-  { job, type, fields, product, locale },
+  { job, type, fields, product, locale, logger },
 ) {
   const fieldConfig = asObject(job.fieldConfig);
   const tagCtx = buildTagContext(product, locale);
@@ -497,8 +533,11 @@ export async function generateWorkflowDraft(
 
   for (const field of fields) {
     if (field.enabled === false || !field.ai_enabled || field.is_system) continue;
+    if (field.key === 'account' || field.field_type === 'account' || field.field_type === 'user') {
+      continue;
+    }
     const cfg = asObject(fieldConfig[field.key]);
-    if (['account', 'user', 'media', 'media_list', 'datetime', 'date'].includes(field.field_type)) {
+    if (['media', 'media_list', 'datetime', 'date'].includes(field.field_type)) {
       const value = await fillSpecialField(database, field, cfg);
       if (value !== undefined) localData[field.key] = value;
       continue;
@@ -537,24 +576,35 @@ ${JSON.stringify(fieldSpecs, null, 2)}
 4. 只输出 JSON${requiredKeys.length ? `
 5. 必须包含这些 key，不能省略或换名：${requiredKeys.join(', ')}` : ''}`;
 
-    const content = await callAiWithRetry(settings, [
-      { role: 'system', content: system },
-      { role: 'user', content: user },
-    ]);
+    const content = await callAiWithRetry(
+      settings,
+      [
+        { role: 'system', content: system },
+        { role: 'user', content: user },
+      ],
+      logger,
+    );
     const parsed = parseJsonObject(content);
     if (!parsed) throw new AiJobError('AI 没有返回合法 JSON', 502);
     aiData = parsed;
   }
 
   const submitable = fields.filter(
-    (field) => field.enabled !== false && field.submit_enabled && !field.is_system,
+    (field) => field.enabled !== false && !field.is_system,
   );
-  // 工作流允许只填 ai_enabled 字段：临时把它们当成可提交来校验
-  const forValidate = fields.map((field) =>
-    field.ai_enabled
-      ? { ...field, submit_enabled: true }
-      : field,
+  // 字段已无提交开关：AI 字段和其它字段用同一套定义校验
+  // 账号字段由 runAiJob 从用户模块分配，不参与 AI 校验/必填检查
+  const accountKeys = new Set(
+    fields
+      .filter(
+        (field) =>
+          field.key === 'account' ||
+          field.field_type === 'account' ||
+          field.field_type === 'user',
+      )
+      .map((field) => field.key),
   );
+  const forValidate = fields.filter((field) => !accountKeys.has(field.key));
   const validate = (data) =>
     validateSubmission(
       forValidate.filter(
@@ -585,14 +635,18 @@ ${aiFields
 语言：${tagCtx.language}（${locale}）
 只输出修正后的完整 JSON。`;
     try {
-      const repairedContent = await callAiWithRetry(settings, [
-        {
-          role: 'system',
-          content:
-            '你是电商内容编辑。只输出一个合法 JSON 对象，不要 Markdown 代码块，不要解释。',
-        },
-        { role: 'user', content: repair },
-      ]);
+      const repairedContent = await callAiWithRetry(
+        settings,
+        [
+          {
+            role: 'system',
+            content:
+              '你是电商内容编辑。只输出一个合法 JSON 对象，不要 Markdown 代码块，不要解释。',
+          },
+          { role: 'user', content: repair },
+        ],
+        logger,
+      );
       const repaired = parseJsonObject(repairedContent);
       if (repaired) {
         aiData = { ...aiData, ...repaired };
@@ -642,7 +696,7 @@ ${aiFields
  * 跑一次 AI 工作流：抽 N 个产品 → 各写一条 draft。
  * 绝不 published。
  */
-export async function runAiJob(database, env, jobId, { force = false } = {}) {
+export async function runAiJob(database, env, jobId, { force = false, logger } = {}) {
   const job = await getAiJob(database, jobId);
   if (!job) throw new AiJobError('任务不存在', 404);
   if (!job.enabled && !force) throw new AiJobError('任务未启用', 400);
@@ -722,32 +776,55 @@ export async function runAiJob(database, env, jobId, { force = false } = {}) {
         fields,
         product,
         locale,
+        logger,
       });
-      const accountField = fields.find((f) => f.field_type === 'account' && data[f.key]);
-      const siteKey = await resolveSiteKeyByDomain(database, product.domain);
-      if (!siteKey) {
-        throw new AiJobError(
-          `数据接口 domain 未匹配站点：${product.domain || '(空)'}`,
-          422,
-        );
+      const accountField = pickAccountField(fields);
+      // 账号只来自用户模块（随机假用户），不从 AI 文本或文本库生成
+      let autoAiUser = null;
+      let autoAiName = null;
+      if (accountField) {
+        const pool = await ensureAiUserPool(database);
+        autoAiUser = pickRandomAiUser(pool, []);
+        if (autoAiUser) {
+          autoAiName =
+            autoAiUser.name ||
+            maskEmailForPublic(autoAiUser.email) ||
+            autoAiUser.user_account ||
+            autoAiUser.email ||
+            'u***';
+          data[accountField.key] = autoAiUser.user_account || autoAiUser.email;
+          // 评论类兼容展示字段（用户账号唯一来源仍是 account 字段）
+          if (fields.some((f) => f.key === 'created_at')) {
+            data.created_at = data.created_at || new Date().toISOString();
+          }
+        }
       }
+      const domain = normalizeDomain(product.domain);
+      // v2 口径：domain 直接存 host，不再要求匹配站点；缺 domain 时照常生成，管理员可事后补
+      if (!domain) logger?.warn?.(`AI 任务 ${job.name}：数据接口未提供 domain，条目 ${sku} 将不带 domain`);
       if (product.domain) {
         await rememberTypeDomain(database, type.id, product.domain);
       }
       const row = await createContentEntry(database, {
         type,
-        siteKey,
+        siteKey: null,
         channel,
         productSku: sku,
         locale,
-        status: 'draft',
+        status: job.autoPublish ? 'published' : 'draft',
         data,
+        publishedAt: job.autoPublish ? new Date().toISOString() : null,
         sourceRef: product.id || null,
-        author: {
-          kind: 'workflow',
-          name: accountField ? data[accountField.key] : `workflow:${job.name}`,
-          avatar: null,
-        },
+        author: autoAiUser
+          ? { kind: 'user', id: autoAiUser.id, name: autoAiName, avatar: null }
+          : {
+              kind: 'workflow',
+              name: accountField ? data[accountField.key] : `workflow:${job.name}`,
+              avatar: null,
+            },
+        domain: domain || null,
+        slug: sku,
+        contentSlug: type.key,
       });
       if (!row) {
         skipped += 1;
@@ -812,97 +889,76 @@ export async function runAiJob(database, env, jobId, { force = false } = {}) {
   };
 }
 
-/** 简易 cron：支持 `m h * * *`（分 时）；`*` 表示每分钟/每小时由调用方每分钟触发后匹配 */
-function parseCronNumber(value, min, max, { sunday7 = false } = {}) {
-  if (value === '*') return null;
-  const num = Number(value);
-  if (!Number.isInteger(num)) return null;
-  if (sunday7 && num === 7) return 0;
-  return num >= min && num <= max ? num : null;
+/* ------------------------------------------------------------------ *
+ * 自动运行：不再用 cron。
+ * 勾了「启用」的任务，每天在自己的随机时间点（按任务 id + 日期哈希）跑一次；
+ * 不勾就只能手动跑（手动接口带 force）。
+ * ------------------------------------------------------------------ */
+
+const pad2 = (n) => String(n).padStart(2, '0');
+
+function dayKeyOf(value) {
+  const d = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(d.getTime())) return null;
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
 }
 
-/** 解析单个 cron 段：*, 5, 1-5, 1,3,5, 星号斜杠步长 */
-function cronPartMatches(part, current, min, max, opts = {}) {
-  const text = String(part || '').trim();
-  if (!text) return false;
-  for (const item of text.split(',')) {
-    const chunk = item.trim();
-    if (!chunk) continue;
-    if (chunk === '*') return true;
-    const stepMatch = chunk.match(/^\*\/(\d+)$/);
-    if (stepMatch) {
-      const step = Number(stepMatch[1]);
-      if (step > 0 && (current - min) % step === 0) return true;
-      continue;
-    }
-    const rangeMatch = chunk.match(/^(\d+)-(\d+)(?:\/(\d+))?$/);
-    if (rangeMatch) {
-      const from = parseCronNumber(rangeMatch[1], min, max, opts);
-      const to = parseCronNumber(rangeMatch[2], min, max, opts);
-      const step = rangeMatch[3] ? Number(rangeMatch[3]) : 1;
-      if (from == null || to == null || step < 1) continue;
-      if (current >= from && current <= to && (current - from) % step === 0) return true;
-      continue;
-    }
-    const value = parseCronNumber(chunk, min, max, opts);
-    if (value === current) return true;
-  }
-  return false;
+function formatMinute(minute) {
+  return `${pad2(Math.floor(minute / 60))}:${pad2(minute % 60)}`;
+}
+
+/** 32 位整数混合（splitmix32），避免相邻 id/日期算出相邻时间 */
+function mix32(value) {
+  let x = value >>> 0;
+  x = Math.imul(x ^ (x >>> 16), 0x7feb352d) >>> 0;
+  x = Math.imul(x ^ (x >>> 15), 0x846ca68b) >>> 0;
+  return (x ^ (x >>> 16)) >>> 0;
+}
+
+/** 某任务某天的随机时间点（0–1439 分钟），同一天重启不会变 */
+export function randomMinuteForJob(jobId, dayKey) {
+  const seed = stableHash(`${jobId}|${dayKey}`) >>> 0;
+  return mix32(seed ^ 0x9e3779b9) % 1440;
 }
 
 /**
- * 完整五段 cron：分 时 日 月 周。
- * 5 段之外的扩展字段忽略；服务端按本地时区执行。
- * 日/周同时受限时按标准 cron 的 OR 语义。
+ * 每分钟被 hook 调用：启用且今天还没跑过、且已过当天随机时间点的任务跑一次。
+ * 新建/当天跑过的任务当天不再自动跑，避免"一建就跑"和重复执行。
  */
-function cronMatchesNow(cron, now = new Date()) {
-  const text = cleanString(cron, 64);
-  if (!text) return false;
-  const parts = text.split(/\s+/);
-  if (parts.length < 5) {
-    // 兼容旧的两段配置（分 时）
-    if (parts.length === 2) {
-      return (
-        cronPartMatches(parts[0], now.getMinutes(), 0, 59) &&
-        cronPartMatches(parts[1], now.getHours(), 0, 23)
-      );
-    }
-    return false;
-  }
-  const [minute, hour, dom, month, dow] = parts;
-  if (!cronPartMatches(minute, now.getMinutes(), 0, 59)) return false;
-  if (!cronPartMatches(hour, now.getHours(), 0, 23)) return false;
-  if (!cronPartMatches(month, now.getMonth() + 1, 1, 12)) return false;
-  const domRestricted = dom !== '*';
-  const dowRestricted = dow !== '*';
-  const dayOfMonthOk = cronPartMatches(dom, now.getDate(), 1, 31);
-  const dayOfWeekOk = cronPartMatches(dow, now.getDay(), 0, 6, { sunday7: true });
-  if (domRestricted && dowRestricted) return dayOfMonthOk || dayOfWeekOk;
-  if (domRestricted) return dayOfMonthOk;
-  if (dowRestricted) return dayOfWeekOk;
-  return true;
-}
+/** 到点后允许执行的窗口（分钟）：错过就等明天，不会半夜补跑 */
+const AI_JOB_RUN_WINDOW = 30;
 
 export async function runDueAiJobs(database, env, logger) {
-  const rows = await database('content_ai_jobs')
-    .where({ enabled: true })
-    .whereNotNull('schedule_cron');
+  const rows = await database('content_ai_jobs').where({ enabled: true });
+  if (!rows.length) return 0;
+
+  const now = new Date();
+  const dayKey = dayKeyOf(now);
+  const minuteOfDay = now.getHours() * 60 + now.getMinutes();
   let ran = 0;
+
   for (const row of rows) {
     const job = mapJobRow(row);
-    if (!cronMatchesNow(job.scheduleCron)) continue;
-    // 同一分钟内不重复：last_run_at 在 55 秒内则跳过
-    if (job.lastRunAt) {
-      const last = new Date(job.lastRunAt).getTime();
-      if (Number.isFinite(last) && Date.now() - last < 55_000) continue;
-    }
+    const target = randomMinuteForJob(job.id, dayKey);
+
+    if (minuteOfDay < target) continue;
+    if (minuteOfDay - target > AI_JOB_RUN_WINDOW) continue;
+    if (dayKeyOf(job.lastRunAt) === dayKey) continue;
+    if (dayKeyOf(job.dateCreated) === dayKey) continue;
+
     try {
-      const result = await runAiJob(database, env, job.id, { force: true });
+      const result = await runAiJob(database, env, job.id, { force: true, logger });
       ran += 1;
       logger?.info?.(
-        `内容 AI 工作流 ${job.name}：创建 ${result.created}，失败 ${result.failed}`,
+        `内容 AI 工作流 ${job.name}：创建 ${result.created}，失败 ${result.failed}` +
+          `（今日随机时间点 ${formatMinute(target)}）`,
       );
     } catch (error) {
+      // 失败也记一次运行时间，避免这一分钟内反复重试到晚上
+      await database('content_ai_jobs')
+        .where({ id: job.id })
+        .update({ last_run_at: database.fn.now(), last_error: String(error?.message || error).slice(0, 1000) })
+        .catch(() => {});
       logger?.error?.(error, `内容 AI 工作流 ${job.name} 失败`);
     }
   }

@@ -8,11 +8,6 @@ function normalizeFolder(value) {
   return folder || '/';
 }
 
-function pickRandom(arr) {
-  if (!arr?.length) return null;
-  return arr[Math.floor(Math.random() * arr.length)];
-}
-
 /** 媒体库：按站点/文件夹列出 */
 export async function listMediaFiles(
   database,
@@ -81,10 +76,10 @@ export async function pickRandomMedia(database, { siteKey, folder }) {
 /** 文本库列表 */
 export async function listTextAssets(
   database,
-  { siteKey, folder, search, limit = 100 } = {},
+  { siteKey, search, limit = 100 } = {},
 ) {
   let q = database('content_text_assets')
-    .select('id', 'site_key', 'folder', 'title', 'body', 'enabled', 'date_created', 'date_updated')
+    .select('id', 'site_key', 'slug', 'title', 'body', 'enabled', 'date_created', 'date_updated')
     .orderBy('date_updated', 'desc')
     .limit(Math.min(Math.max(Number(limit) || 100, 1), 500));
 
@@ -93,7 +88,6 @@ export async function listTextAssets(
       this.where('site_key', siteKey).orWhereNull('site_key');
     });
   }
-  if (folder) q = q.where('folder', normalizeFolder(folder));
   if (search) {
     const term = `%${cleanString(search, 120)}%`;
     q = q.andWhere(function whereSearch() {
@@ -103,26 +97,13 @@ export async function listTextAssets(
   return q;
 }
 
-export async function listTextFolders(database, { siteKey } = {}) {
-  let q = database('content_text_assets').distinct('folder').orderBy('folder', 'asc');
-  if (siteKey) {
-    q = q.andWhere(function whereSite() {
-      this.where('site_key', siteKey).orWhereNull('site_key');
-    });
-  }
-  const rows = await q;
-  const folders = rows.map((row) => row.folder || '/');
-  if (!folders.includes('/')) folders.unshift('/');
-  return [...new Set(folders)];
-}
-
 export async function upsertTextAsset(
   database,
-  { id, siteKey, folder = '/', title, body, enabled = true },
+  { id, siteKey, slug, title, body, enabled = true },
 ) {
   const payload = {
     site_key: siteKey || null,
-    folder: normalizeFolder(folder),
+    slug: cleanString(slug, 255) || null,
     title: cleanString(title, 255) || null,
     body: String(body ?? ''),
     enabled: enabled !== false,
@@ -146,27 +127,6 @@ export async function upsertTextAsset(
 
 export async function deleteTextAsset(database, id) {
   await database('content_text_assets').where({ id }).del();
-}
-
-/**
- * 从文本库随机抽一段账号名。
- * body 可多行：优先按行拆；否则整段作为一个值。
- */
-export async function pickRandomAccountText(database, { siteKey, folder }) {
-  const normalized = normalizeFolder(folder || '/');
-  const row = await database('content_text_assets')
-    .where({ folder: normalized, enabled: true })
-    .andWhere(function whereSite() {
-      if (siteKey) this.where('site_key', siteKey).orWhereNull('site_key');
-    })
-    .orderByRaw('random()')
-    .first();
-  if (!row?.body) return null;
-  const lines = String(row.body)
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter(Boolean);
-  return pickRandom(lines.length ? lines : [String(row.body).trim()]);
 }
 
 /** 时间抖动：now - random([minSec, maxSec]) */

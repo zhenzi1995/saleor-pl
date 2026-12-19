@@ -40,7 +40,7 @@ export function verifyPreviewToken(env, token) {
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
   try {
     const data = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
-    if (!data?.e || !data?.t || !data?.s) return null;
+    if (!data?.e || !data?.t) return null;
     if (Number(data.exp) < Math.floor(Date.now() / 1000)) return null;
     return data;
   } catch {

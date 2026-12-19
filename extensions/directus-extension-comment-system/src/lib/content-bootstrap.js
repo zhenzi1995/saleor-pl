@@ -75,15 +75,12 @@ export async function ensureContentSchema(database) {
   await database.raw(`
     CREATE TABLE IF NOT EXISTS content_fields (
       id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-      type_id UUID NOT NULL REFERENCES content_types(id) ON DELETE CASCADE,
+      type_id UUID REFERENCES content_types(id) ON DELETE CASCADE,
       key VARCHAR(64) NOT NULL,
       label VARCHAR(255) NOT NULL,
       field_type VARCHAR(32) NOT NULL,
       required BOOLEAN NOT NULL DEFAULT FALSE,
       position INTEGER NOT NULL DEFAULT 0,
-      submit_enabled BOOLEAN NOT NULL DEFAULT FALSE,
-      read_enabled BOOLEAN NOT NULL DEFAULT TRUE,
-      login_required BOOLEAN NOT NULL DEFAULT FALSE,
       ai_enabled BOOLEAN NOT NULL DEFAULT FALSE,
       is_system BOOLEAN NOT NULL DEFAULT FALSE,
       enabled BOOLEAN NOT NULL DEFAULT TRUE,
@@ -92,6 +89,35 @@ export async function ensureContentSchema(database) {
       date_created TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       UNIQUE (type_id, key)
     )
+  `);
+  // 字段全局化：新字段不再归属某个类型（type_id 可空，使用关系走绑定表）
+  await database.raw(`
+    ALTER TABLE content_fields ALTER COLUMN type_id DROP NOT NULL
+  `);
+  // 需求：字段不再有「允许提交/提交需要登录/允许获取/获取需要登录」开关
+  await database.raw(`
+    ALTER TABLE content_fields
+      DROP COLUMN IF EXISTS submit_enabled,
+      DROP COLUMN IF EXISTS read_enabled,
+      DROP COLUMN IF EXISTS login_required,
+      DROP COLUMN IF EXISTS read_login_required
+  `);
+
+  // v2：字段↔类型多对多（一个字段可被多个类型圈选；类型圈选字段）。
+  // content_fields.type_id 保留为遗留列（老类型仍绑单个字段），新字段走绑定表。
+  await database.raw(`
+    CREATE TABLE IF NOT EXISTS content_type_fields (
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      type_id UUID NOT NULL REFERENCES content_types(id) ON DELETE CASCADE,
+      field_id UUID NOT NULL REFERENCES content_fields(id) ON DELETE CASCADE,
+      position INTEGER NOT NULL DEFAULT 0,
+      date_created TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      UNIQUE (type_id, field_id)
+    )
+  `);
+  await database.raw(`
+    CREATE INDEX IF NOT EXISTS content_type_fields_field_idx
+      ON content_type_fields (field_id)
   `);
 
   await database.raw(`
@@ -125,6 +151,32 @@ export async function ensureContentSchema(database) {
     CREATE UNIQUE INDEX IF NOT EXISTS content_entries_source_ref_idx
       ON content_entries (type_id, source_ref)
       WHERE source_ref IS NOT NULL
+  `);
+
+  // 内容平台 v2：URL 级定位（domain/channel/slug）+ 用户 + 父级 + 类型 slug 副本。
+  // 旧列（site_key/product_sku/author_*）保留，老挂件继续读写，前台切完再清理。
+  await database.raw(`
+    ALTER TABLE content_entries
+      ADD COLUMN IF NOT EXISTS domain VARCHAR(255),
+      ADD COLUMN IF NOT EXISTS slug VARCHAR(255),
+      ADD COLUMN IF NOT EXISTS parent_uuid UUID,
+      ADD COLUMN IF NOT EXISTS content_slug VARCHAR(64)
+  `);
+  await database.raw(`
+    CREATE INDEX IF NOT EXISTS content_entries_v2_locator_idx
+      ON content_entries (domain, channel_slug, slug, content_slug, status, date_created DESC)
+  `);
+  await database.raw(`
+    CREATE INDEX IF NOT EXISTS content_entries_v2_parent_idx
+      ON content_entries (parent_uuid, content_slug, date_created DESC)
+  `);
+  // 内容提交限流：按账号全局固定窗口，多进程/重启共享；不再使用进程内 Map。
+  await database.raw(`
+    CREATE TABLE IF NOT EXISTS content_submit_rate_limits (
+      limit_key VARCHAR(255) PRIMARY KEY,
+      window_started_at TIMESTAMPTZ NOT NULL,
+      count INTEGER NOT NULL
+    )
   `);
 
   await database.raw(`
@@ -181,6 +233,25 @@ export async function ensureContentSchema(database) {
       ON content_api_keys (site_key, enabled, date_created DESC)
   `);
 
+  // 用户模块：Logto 登录用户首见自动建档（id=sub），AI 假用户 is_fake_user=true
+  await database.raw(`
+    CREATE TABLE IF NOT EXISTS content_users (
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      oidc_sub VARCHAR(255),
+      user_account VARCHAR(255) NOT NULL,
+      email VARCHAR(255),
+      name VARCHAR(255),
+      avatar TEXT,
+      is_fake_user BOOLEAN NOT NULL DEFAULT FALSE,
+      date_created TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      date_updated TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )
+  `);
+  await database.raw(`
+    CREATE UNIQUE INDEX IF NOT EXISTS content_users_sub_idx
+      ON content_users (oidc_sub) WHERE oidc_sub IS NOT NULL
+  `);
+
   await database.raw(`
     CREATE TABLE IF NOT EXISTS content_slots (
       id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -233,9 +304,9 @@ export async function ensureContentSchema(database) {
   await database.raw(
     `ALTER TABLE content_fields ADD COLUMN IF NOT EXISTS enabled BOOLEAN NOT NULL DEFAULT TRUE`,
   );
-  // Phase 6：登录才能读取
+  // v2：列表隐藏（勾选后列表查询不返回该字段）
   await database.raw(
-    `ALTER TABLE content_fields ADD COLUMN IF NOT EXISTS read_login_required BOOLEAN NOT NULL DEFAULT FALSE`,
+    `ALTER TABLE content_fields ADD COLUMN IF NOT EXISTS list_hidden BOOLEAN NOT NULL DEFAULT FALSE`,
   );
 
   await database.raw(`ALTER TABLE products ADD COLUMN IF NOT EXISTS name VARCHAR(255)`);
@@ -261,7 +332,6 @@ export async function ensureContentSchema(database) {
     CREATE TABLE IF NOT EXISTS content_text_assets (
       id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
       site_key VARCHAR(64) REFERENCES sites(key) ON DELETE CASCADE,
-      folder VARCHAR(255) NOT NULL DEFAULT '/',
       title VARCHAR(255),
       body TEXT NOT NULL,
       enabled BOOLEAN NOT NULL DEFAULT TRUE,
@@ -269,9 +339,20 @@ export async function ensureContentSchema(database) {
       date_updated TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )
   `);
+  // 文本库不再分文件夹：老库直接移除 folder 列与索引
   await database.raw(`
-    CREATE INDEX IF NOT EXISTS content_text_assets_folder_idx
-      ON content_text_assets (site_key, folder, enabled, date_updated DESC)
+    DROP INDEX IF EXISTS content_text_assets_folder_idx
+  `);
+  await database.raw(`
+    ALTER TABLE content_text_assets DROP COLUMN IF EXISTS folder
+  `);
+  // v2：文本库增加 slug（对外稳定标识）
+  await database.raw(
+    `ALTER TABLE content_text_assets ADD COLUMN IF NOT EXISTS slug VARCHAR(255)`,
+  );
+  await database.raw(`
+    CREATE INDEX IF NOT EXISTS content_text_assets_slug_idx
+      ON content_text_assets (site_key, slug)
   `);
 
   await database.raw(`
@@ -297,6 +378,11 @@ export async function ensureContentSchema(database) {
   await database.raw(`
     ALTER TABLE content_ai_jobs
       ADD COLUMN IF NOT EXISTS daily_limit INTEGER NOT NULL DEFAULT 50
+  `);
+  // AI 任务生成后是否直接发布（默认草稿）
+  await database.raw(`
+    ALTER TABLE content_ai_jobs
+      ADD COLUMN IF NOT EXISTS auto_publish BOOLEAN NOT NULL DEFAULT FALSE
   `);
   // 任务不绑站/渠：site_key 可空；数据来自任务上的数据接口
   await database.raw(`
@@ -355,38 +441,6 @@ const REVIEW_FIELDS = [
     field_type: 'account',
     required: false,
     position: 1,
-    submit_enabled: false,
-    read_enabled: true,
-    login_required: false,
-    read_login_required: false,
-    ai_enabled: false,
-    is_system: true,
-    options: {},
-  },
-  {
-    key: 'avatar',
-    label: '头像',
-    field_type: 'media',
-    required: false,
-    position: 2,
-    submit_enabled: false,
-    read_enabled: true,
-    login_required: false,
-    read_login_required: false,
-    ai_enabled: false,
-    is_system: true,
-    options: {},
-  },
-  {
-    key: 'user_name',
-    label: '昵称',
-    field_type: 'text',
-    required: false,
-    position: 3,
-    submit_enabled: false,
-    read_enabled: true,
-    login_required: false,
-    read_login_required: false,
     ai_enabled: false,
     is_system: true,
     options: {},
@@ -396,11 +450,7 @@ const REVIEW_FIELDS = [
     label: '时间',
     field_type: 'datetime',
     required: false,
-    position: 4,
-    submit_enabled: false,
-    read_enabled: true,
-    login_required: false,
-    read_login_required: false,
+    position: 2,
     ai_enabled: false,
     is_system: true,
     options: {},
@@ -410,11 +460,7 @@ const REVIEW_FIELDS = [
     label: '评分',
     field_type: 'rating',
     required: true,
-    position: 5,
-    submit_enabled: true,
-    read_enabled: true,
-    login_required: true,
-    read_login_required: false,
+    position: 3,
     ai_enabled: true,
     is_system: false,
     options: { min: 1, max: 10 },
@@ -424,11 +470,7 @@ const REVIEW_FIELDS = [
     label: '正文内容',
     field_type: 'rich_text',
     required: true,
-    position: 6,
-    submit_enabled: true,
-    read_enabled: true,
-    login_required: true,
-    read_login_required: false,
+    position: 4,
     ai_enabled: true,
     is_system: false,
     options: { maxLength: 5000, allowHtml: false },
@@ -438,11 +480,7 @@ const REVIEW_FIELDS = [
     label: '媒体文件',
     field_type: 'media_list',
     required: false,
-    position: 7,
-    submit_enabled: true,
-    read_enabled: true,
-    login_required: true,
-    read_login_required: false,
+    position: 5,
     ai_enabled: true,
     is_system: false,
     options: { maxItems: 6 },
@@ -456,10 +494,6 @@ const SUMMARY_FIELDS = [
     field_type: 'text',
     required: true,
     position: 1,
-    submit_enabled: true,
-    read_enabled: true,
-    login_required: false,
-    read_login_required: false,
     ai_enabled: false,
     is_system: false,
     options: {},
@@ -470,10 +504,6 @@ const SUMMARY_FIELDS = [
     field_type: 'json',
     required: false,
     position: 2,
-    submit_enabled: false,
-    read_enabled: true,
-    login_required: false,
-    read_login_required: false,
     ai_enabled: true,
     is_system: false,
     options: {
@@ -549,22 +579,175 @@ async function ensureFields(database, typeId, fields, defaults = {}) {
     const existing = await database('content_fields')
       .where({ type_id: typeId, key: field.key })
       .first();
-    if (existing) continue;
-    await database('content_fields').insert({
-      type_id: typeId,
-      submit_enabled: false,
-      read_enabled: true,
-      login_required: false,
-      read_login_required: false,
-      ai_enabled: false,
-      is_system: false,
-      enabled: true,
-      ...defaults,
-      ...field,
-      options: JSON.stringify(field.options || {}),
-      validation: JSON.stringify({}),
-    });
+    let fieldId = existing?.id;
+    if (!existing) {
+      const inserted = await database('content_fields')
+        .insert({
+          type_id: typeId,
+          ai_enabled: false,
+          is_system: false,
+          enabled: true,
+          ...defaults,
+          ...field,
+          options: JSON.stringify(field.options || {}),
+          validation: JSON.stringify({}),
+        })
+        .returning('id');
+      fieldId = inserted[0]?.id;
+    }
+    // 绑定表同步（幂等）
+    if (fieldId) {
+      await database('content_type_fields')
+        .insert({ type_id: typeId, field_id: fieldId, position: field.position || 0 })
+        .onConflict(['type_id', 'field_id'])
+        .ignore();
+    }
   }
+}
+
+async function getCanonicalAccountField(database) {
+  const byKey = await database('content_fields')
+    .where({ key: 'account' })
+    .where('enabled', true)
+    .orderByRaw('CASE WHEN is_system THEN 0 ELSE 1 END')
+    .orderBy('date_created', 'asc')
+    .first();
+  if (byKey) return byKey;
+  return database('content_fields')
+    .where({ field_type: 'account' })
+    .where('enabled', true)
+    .orderByRaw('CASE WHEN is_system THEN 0 ELSE 1 END')
+    .orderBy('date_created', 'asc')
+    .first();
+}
+
+/** 给单个内容类型自动补上账号字段绑定；幂等。 */
+export async function bindAccountFieldToType(database, typeId) {
+  if (!typeId) return null;
+  const field = await getCanonicalAccountField(database);
+  if (!field) return null;
+  const existing = await database('content_type_fields')
+    .where({ type_id: typeId, field_id: field.id })
+    .first();
+  if (existing) return existing;
+  const maxRow = await database('content_type_fields')
+    .where({ type_id: typeId })
+    .max({ max: 'position' })
+    .first();
+  const position = Number(maxRow?.max || 0) + 1;
+  const inserted = await database('content_type_fields')
+    .insert({ type_id: typeId, field_id: field.id, position })
+    .returning('*');
+  return inserted[0] || null;
+}
+
+/** 所有内容类型都自动绑定 account 字段（账号由用户模块填写，客户端不能提交）。 */
+export async function ensureAccountFieldBindings(database, logger) {
+  const field = await getCanonicalAccountField(database);
+  if (!field) return { bound: 0 };
+  const types = await database('content_types').select('id');
+  let bound = 0;
+  for (const type of types) {
+    const before = await database('content_type_fields')
+      .where({ type_id: type.id, field_id: field.id })
+      .first();
+    if (before) continue;
+    await bindAccountFieldToType(database, type.id);
+    bound += 1;
+  }
+  if (bound) logger?.info?.(`已为 ${bound} 个内容类型自动绑定 account 字段`);
+  return { bound };
+}
+
+/** 去掉评论遗留的昵称/头像系统字段及其绑定、字段值和 AI 配置里的引用。 */
+async function cleanupLegacyContentFields(database, logger) {
+  const fields = await database('content_fields')
+    .whereIn('key', ['user_name', 'avatar'])
+    .where({ is_system: true })
+    .select('id', 'key');
+  if (!fields.length) return { removed: 0 };
+  const fieldIds = fields.map((field) => field.id);
+  const bindings = await database('content_type_fields')
+    .whereIn('field_id', fieldIds)
+    .select('type_id');
+  const typeIds = [...new Set(bindings.map((binding) => binding.type_id))];
+  const keys = [...new Set(fields.map((field) => field.key))];
+
+  await database('content_type_fields').whereIn('field_id', fieldIds).del();
+  await database('content_fields').whereIn('id', fieldIds).del();
+  for (const typeId of typeIds) {
+    const placeholders = keys.map(() => '?').join(' - ');
+    await database.raw(
+      `UPDATE content_entries SET data = data - ${placeholders} WHERE type_id = ?`,
+      [...keys, typeId],
+    );
+  }
+  try {
+    await database.raw(`
+      UPDATE content_ai_jobs
+         SET field_config = field_config - 'user_name' - 'avatar'
+       WHERE field_config ?| ARRAY['user_name','avatar']
+    `);
+  } catch (error) {
+    logger?.warn?.(error, '清理 AI 任务字段配置里的旧字段失败');
+  }
+  logger?.info?.(`已移除评论遗留字段：${keys.join(', ')}`);
+  return { removed: fields.length };
+}
+
+/** 物理删除旧顶层账号列和索引，并清掉 Directus 字段元数据。 */
+async function cleanupLegacyContentColumns(database, logger) {
+  await database.raw('DROP INDEX IF EXISTS content_entries_v2_user_idx');
+  for (const column of ['user_account', 'user_id']) {
+    if (await database.schema.hasColumn('content_entries', column)) {
+      await database.raw(`ALTER TABLE content_entries DROP COLUMN IF EXISTS ${column}`);
+    }
+  }
+  await database.raw(`
+    DELETE FROM directus_fields
+     WHERE collection = 'content_entries' AND field IN ('user_account', 'user_id')
+  `);
+  logger?.info?.('旧 content_entries.user_account / user_id 列已清理');
+}
+
+/** 旧评论数据表和旧评论集合元数据：没有旧评论后彻底删除。 */
+async function cleanupLegacyCommentTables(database, logger) {
+  const { rows } = await database.raw(`
+    SELECT tablename
+      FROM pg_tables
+     WHERE schemaname = 'public'
+       AND (tablename LIKE 'comments_%'
+            OR tablename IN ('ai_summaries', 'ai_comment_runs', 'comment_manager'))
+  `);
+  for (const row of rows || []) {
+    const table = String(row.tablename || '');
+    if (!/^(comments_[a-z0-9_]+|ai_summaries|ai_comment_runs|comment_manager)$/i.test(table)) continue;
+    await database.raw(`DROP TABLE IF EXISTS "${table}" CASCADE`);
+  }
+  await database.raw(`
+    DELETE FROM directus_fields
+     WHERE collection IN ('comment_manager', 'ai_summaries')
+        OR collection LIKE 'comments_%'
+  `);
+  await database.raw(`
+    DELETE FROM directus_relations
+     WHERE many_collection IN ('comment_manager', 'ai_summaries')
+        OR one_collection IN ('comment_manager', 'ai_summaries')
+        OR many_collection LIKE 'comments_%'
+        OR one_collection LIKE 'comments_%'
+  `);
+  await database.raw(`
+    DELETE FROM directus_collections
+     WHERE collection IN ('comment_manager', 'ai_summaries', 'comment_system')
+        OR collection LIKE 'comments_%'
+  `);
+  await database.raw(`
+    DELETE FROM directus_presets
+     WHERE collection IN ('comment_manager', 'ai_summaries', 'comment_system')
+        OR collection LIKE 'comments_%'
+  `);
+  if (rows?.length) logger?.info?.(`旧评论表已清理：${rows.length} 张`);
+  return { dropped: rows?.length || 0 };
 }
 
 /**
@@ -737,15 +920,191 @@ async function ensureMerchantProfileType(database) {
     settings: {},
     fields: MERCHANT_FIELDS,
     fieldDefaults: {
-      submit_enabled: false,
-      read_enabled: true,
-      login_required: false,
-      read_login_required: false,
       ai_enabled: false,
       is_system: false,
       enabled: true,
     },
   });
+}
+
+/** 字段↔类型绑定回填：把 content_fields.type_id 的遗留绑定同步进绑定表（幂等） */
+async function backfillFieldTypeBindings(database) {
+  await database.raw(`
+    INSERT INTO content_type_fields (type_id, field_id, position)
+    SELECT f.type_id, f.id, COALESCE(f.position, 0)
+    FROM content_fields f
+    WHERE f.type_id IS NOT NULL
+    ON CONFLICT (type_id, field_id) DO NOTHING
+  `);
+}
+
+/**
+ * v2 列回填：只补 NULL（幂等），让旧行也能被新接口查到。
+ * shortcut: 每次启动全表扫一遍（只 UPDATE NULL 行）；数据量上来后改成一次性迁移脚本。
+ */
+async function backfillV2Columns(database, logger) {
+  await database.raw(`
+    UPDATE content_entries e
+    SET content_slug = t.key
+    FROM content_types t
+    WHERE e.type_id = t.id AND e.content_slug IS NULL
+  `);
+  await database.raw(`
+    UPDATE content_entries SET slug = product_sku
+    WHERE slug IS NULL AND product_sku IS NOT NULL
+  `);
+  await database.raw(`
+    UPDATE content_entries e
+    SET domain = LOWER(REGEXP_REPLACE(REGEXP_REPLACE(s.domain, '^https?://', ''), '/.*$', ''))
+    FROM sites s
+    WHERE e.site_key = s.key AND e.domain IS NULL AND s.domain IS NOT NULL
+  `);
+  logger?.info?.('内容条目 v2 列回填完成');
+}
+
+/** 账号字段（data.account）回填：以用户模块的 user_account 为唯一账号标识。 */
+async function backfillEntryAccounts(database, logger) {
+  await database.raw(`
+    CREATE INDEX IF NOT EXISTS content_entries_account_idx
+      ON content_entries (type_id, (data->>'account'))
+  `);
+
+  let bindingResult;
+  try {
+    bindingResult = await database.raw(`
+      SELECT DISTINCT tf.type_id, f.key
+        FROM content_type_fields tf
+        JOIN content_fields f ON f.id = tf.field_id
+       WHERE COALESCE(f.enabled, TRUE) = TRUE
+         AND (f.key = 'account' OR f.field_type = 'account')
+    `);
+  } catch (error) {
+    logger?.warn?.(error, '读取 account 字段绑定失败，跳过账号回填');
+    return;
+  }
+  const bindings = bindingResult?.rows || [];
+  const hasUserId = await database.schema.hasColumn('content_entries', 'user_id');
+  const hasUserAccount = await database.schema.hasColumn('content_entries', 'user_account');
+
+  for (const binding of bindings) {
+    const typeId = binding.type_id;
+    const key = binding.key;
+    // 1) 旧 AI 条目：user_id 指向 comment_users（仅旧库有该列）
+    if (hasUserId) {
+      await database.raw(
+        `UPDATE content_entries e
+            SET data = jsonb_set(COALESCE(e.data, '{}'::jsonb), ARRAY[?]::text[], to_jsonb(u.user_account), true)
+           FROM comment_users u
+          WHERE e.type_id = ?
+            AND e.user_id = u.id
+            AND COALESCE(u.user_account, '') <> ''
+            AND e.data->>? IS DISTINCT FROM u.user_account`,
+        [key, typeId, key],
+      );
+    }
+    // 2) data.account 现在是邮箱/账号，统一改成用户模块的 user_account
+    await database.raw(
+      `UPDATE content_entries e
+          SET data = jsonb_set(COALESCE(e.data, '{}'::jsonb), ARRAY[?]::text[], to_jsonb(u.user_account), true)
+         FROM comment_users u
+        WHERE e.type_id = ?
+          AND COALESCE(u.user_account, '') <> ''
+          AND (
+            u.user_account = e.data->>?
+            OR (u.email IS NOT NULL AND LOWER(u.email) = LOWER(e.data->>?))
+          )
+          AND e.data->>? IS DISTINCT FROM u.user_account`,
+      [key, typeId, key, key, key],
+    );
+    // 3) 旧数据只在顶层 user_account 里有账号（可能是用户模块账号）
+    if (hasUserAccount) {
+      await database.raw(
+        `UPDATE content_entries e
+            SET data = jsonb_set(COALESCE(e.data, '{}'::jsonb), ARRAY[?]::text[], to_jsonb(u.user_account), true)
+           FROM comment_users u
+          WHERE e.type_id = ?
+            AND e.user_account IS NOT NULL
+            AND e.user_account <> ''
+            AND COALESCE(u.user_account, '') <> ''
+            AND (
+              u.user_account = e.user_account
+              OR (u.email IS NOT NULL AND LOWER(u.email) = LOWER(e.user_account))
+            )
+            AND e.data->>? IS DISTINCT FROM u.user_account`,
+        [key, typeId, key],
+      );
+    }
+  }
+  logger?.info?.('内容条目 account 字段已按用户模块回填');
+}
+
+/**
+ * 用户表合并：内容平台的 content_users 并进评论系统的 comment_users（后台「用户管理」），
+ * 只跑一次、幂等。content_entries.user_id 指向 comment_users。
+ */
+async function mergeContentUsers(database) {
+  if (!(await database.schema.hasTable('comment_users'))) return;
+  await database.raw(`
+    ALTER TABLE comment_users
+      ADD COLUMN IF NOT EXISTS user_account VARCHAR(255),
+      ADD COLUMN IF NOT EXISTS name VARCHAR(255),
+      ADD COLUMN IF NOT EXISTS avatar TEXT
+  `);
+  await database.raw(`
+    CREATE INDEX IF NOT EXISTS comment_users_user_account_idx
+      ON comment_users (user_account)
+  `);
+  // 账号兜底：老用户/假用户没有 user_account 时先用邮箱补上（OIDC 登录后会更新为 Logto 用户名）
+  await database.raw(`
+    UPDATE comment_users
+       SET user_account = email
+     WHERE (user_account IS NULL OR user_account = '')
+       AND email IS NOT NULL AND email <> ''
+  `);
+  if (!(await database.schema.hasTable('content_users'))) return;
+
+  await database.raw(`
+    UPDATE comment_users u
+       SET user_account = COALESCE(u.user_account, c.user_account),
+           name = COALESCE(u.name, c.name),
+           avatar = COALESCE(u.avatar, c.avatar),
+           oidc_sub = COALESCE(u.oidc_sub, c.oidc_sub)
+      FROM content_users c
+     WHERE (u.oidc_sub IS NOT NULL AND u.oidc_sub = c.oidc_sub)
+        OR (u.email = c.email AND c.email IS NOT NULL)
+  `);
+  await database.raw(`
+    INSERT INTO comment_users
+      (id, email, oidc_sub, is_ai_user, user_account, name, avatar, date_created, date_updated)
+    SELECT c.id,
+           COALESCE(NULLIF(c.email, ''), c.user_account || '@local'),
+           c.oidc_sub,
+           COALESCE(c.is_fake_user, FALSE),
+           c.user_account,
+           c.name,
+           c.avatar,
+           COALESCE(c.date_created, NOW()),
+           COALESCE(c.date_updated, NOW())
+      FROM content_users c
+     WHERE NOT EXISTS (
+       SELECT 1 FROM comment_users u
+        WHERE (c.oidc_sub IS NOT NULL AND u.oidc_sub = c.oidc_sub)
+           OR (c.email IS NOT NULL AND u.email = c.email)
+           OR u.id = c.id
+     )
+     ON CONFLICT DO NOTHING
+  `);
+  if (await database.schema.hasColumn('content_entries', 'user_id')) {
+    await database.raw(`
+      UPDATE content_entries e
+         SET user_id = u.id
+        FROM content_users c, comment_users u
+       WHERE e.user_id = c.id
+         AND e.user_id <> u.id
+         AND ((c.oidc_sub IS NOT NULL AND u.oidc_sub = c.oidc_sub)
+              OR (c.email IS NOT NULL AND u.email = c.email))
+    `);
+  }
 }
 
 /**
@@ -759,6 +1118,14 @@ export async function seedDefaultContent(database, env = process.env, logger) {
   const type = await ensureReviewType(database, siteKey);
   await ensureProductSummaryType(database);
   await ensureMerchantProfileType(database);
+  await backfillFieldTypeBindings(database);
+  await cleanupLegacyContentFields(database, logger);
+  await ensureAccountFieldBindings(database, logger);
+  await backfillV2Columns(database, logger);
+  await mergeContentUsers(database);
+  await backfillEntryAccounts(database, logger);
+  await cleanupLegacyContentColumns(database, logger);
+  await cleanupLegacyCommentTables(database, logger);
 
   logger?.info?.(`内容引擎默认数据已就绪：site=${siteKey} type=${type.key}+product_summary`);
   return { siteKey, typeId: type.id };

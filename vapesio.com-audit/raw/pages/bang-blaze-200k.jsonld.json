@@ -1,0 +1,202 @@
+{
+  "block_count": 1,
+  "processed_count": 1,
+  "total_bytes": 4379,
+  "truncated": false,
+  "blocks": [
+    {
+      "index": 1,
+      "size_bytes": 4379,
+      "valid": true,
+      "types": [
+        "Article",
+        "BreadcrumbList",
+        "CommentAction",
+        "EntryPoint",
+        "ImageObject",
+        "ListItem",
+        "Organization",
+        "Person",
+        "PropertyValueSpecification",
+        "ReadAction",
+        "SearchAction",
+        "WebPage",
+        "WebSite"
+      ],
+      "types_truncated": false,
+      "data": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "@id": "https://vapesio.com/bang-blaze-200k/#article",
+            "isPartOf": {
+              "@id": "https://vapesio.com/bang-blaze-200k/"
+            },
+            "author": {
+              "name": "admin",
+              "@id": "https://vapesio.com/#/schema/person/557602d0e5c43c5b9f0f6053d57ead5a"
+            },
+            "headline": "Bang Blaze 200K 6 az 1-ben: mikor a nagy Blaze",
+            "datePublished": "2026-11-04T09:00:29+00:00",
+            "dateModified": "2026-11-04T09:07:03+00:00",
+            "mainEntityOfPage": {
+              "@id": "https://vapesio.com/bang-blaze-200k/"
+            },
+            "wordCount": 318,
+            "commentCount": 0,
+            "publisher": {
+              "@id": "https://vapesio.com/#organization"
+            },
+            "image": {
+              "@id": "https://vapesio.com/bang-blaze-200k/#primaryimage"
+            },
+            "thumbnailUrl": "https://vapesio.com/wp-content/uploads/2026/08/BANG-BLAZE-200K-Puffs-6-in1-1.webp",
+            "keywords": [
+              "200K",
+              "6 az 1-ben",
+              "Blaze"
+            ],
+            "articleSection": [
+              "Útmutatók"
+            ],
+            "inLanguage": "hu-HU",
+            "potentialAction": [
+              {
+                "@type": "CommentAction",
+                "name": "Comment",
+                "target": [
+                  "https://vapesio.com/bang-blaze-200k/#respond"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://vapesio.com/bang-blaze-200k/",
+            "url": "https://vapesio.com/bang-blaze-200k/",
+            "name": "Bang Blaze 200K 6 az 1-ben ｜ vapesio",
+            "isPartOf": {
+              "@id": "https://vapesio.com/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://vapesio.com/bang-blaze-200k/#primaryimage"
+            },
+            "image": {
+              "@id": "https://vapesio.com/bang-blaze-200k/#primaryimage"
+            },
+            "thumbnailUrl": "https://vapesio.com/wp-content/uploads/2026/08/BANG-BLAZE-200K-Puffs-6-in1-1.webp",
+            "datePublished": "2026-11-04T09:00:29+00:00",
+            "dateModified": "2026-11-04T09:07:03+00:00",
+            "description": "Bang Blaze 200K hat íz egy testben: mikor a nagy Blaze, mikor elég a 60K, Starry vagy Twins. Nem Stoll. Min. 2 db, 18+ — Ár a terméklapon.",
+            "breadcrumb": {
+              "@id": "https://vapesio.com/bang-blaze-200k/#breadcrumb"
+            },
+            "inLanguage": "hu-HU",
+            "potentialAction": [
+              {
+                "@type": "ReadAction",
+                "target": [
+                  "https://vapesio.com/bang-blaze-200k/"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "hu-HU",
+            "@id": "https://vapesio.com/bang-blaze-200k/#primaryimage",
+            "url": "https://vapesio.com/wp-content/uploads/2026/08/BANG-BLAZE-200K-Puffs-6-in1-1.webp",
+            "contentUrl": "https://vapesio.com/wp-content/uploads/2026/08/BANG-BLAZE-200K-Puffs-6-in1-1.webp",
+            "width": 512,
+            "height": 512
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://vapesio.com/bang-blaze-200k/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "首页",
+                "item": "https://vapesio.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Cikkek: eldobható vape útmutatók és összehasonlítások",
+                "item": "https://vapesio.com/cikkek/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Bang Blaze 200K 6 az 1-ben: mikor a nagy Blaze"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://vapesio.com/#website",
+            "url": "https://vapesio.com/",
+            "name": "Vapesio",
+            "description": "E-cigaretta webáruház | EU raktár · utánvét · 18+",
+            "publisher": {
+              "@id": "https://vapesio.com/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://vapesio.com/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "hu-HU"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://vapesio.com/#organization",
+            "name": "Vapesio",
+            "url": "https://vapesio.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "hu-HU",
+              "@id": "https://vapesio.com/#/schema/logo/image/",
+              "url": "https://vapesio.com/wp-content/uploads/2026/08/cropped-apple-touch-vapezio.png",
+              "contentUrl": "https://vapesio.com/wp-content/uploads/2026/08/cropped-apple-touch-vapezio.png",
+              "width": 180,
+              "height": 180,
+              "caption": "Vapesio"
+            },
+            "image": {
+              "@id": "https://vapesio.com/#/schema/logo/image/"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://vapesio.com/#/schema/person/557602d0e5c43c5b9f0f6053d57ead5a",
+            "name": "admin",
+            "image": {
+              "@type": "ImageObject",
+              "inLanguage": "hu-HU",
+              "@id": "https://secure.gravatar.com/avatar/332f27c2a7440696f1c9d4019baaa5e3fca688976563dec9b88d93ba36a58dd1?s=96&d=mm&r=g",
+              "url": "https://secure.gravatar.com/avatar/332f27c2a7440696f1c9d4019baaa5e3fca688976563dec9b88d93ba36a58dd1?s=96&d=mm&r=g",
+              "contentUrl": "https://secure.gravatar.com/avatar/332f27c2a7440696f1c9d4019baaa5e3fca688976563dec9b88d93ba36a58dd1?s=96&d=mm&r=g",
+              "caption": "admin"
+            },
+            "sameAs": [
+              "https://vapesio.com"
+            ],
+            "url": "https://vapesio.com/author/admin/"
+          }
+        ]
+      }
+    }
+  ]
+}

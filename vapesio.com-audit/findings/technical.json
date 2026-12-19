@@ -1,0 +1,273 @@
+{
+ "url": "https://vapesio.com",
+ "audit_date": "2026-12-15",
+ "technical_score": 62,
+ "categories": {
+  "crawlability": {
+   "status": "partial",
+   "notes": "robots.txt 200, sitemap_index 200 valid (384 unique URLs, 7 child sitemaps); 3 real 404 targets; sitemap includes 4 noindex URLs"
+  },
+  "indexability": {
+   "status": "fail",
+   "notes": "185 tag + 4 blog category archives indexable with Chinese '归档' in title and wrong H1; 21/40 product pages missing Product schema; canonical/noindex handling otherwise correct"
+  },
+  "security": {
+   "status": "partial",
+   "notes": "TLS 1.3 valid GTS WE1 exp 2027-02-08; HSTS present missing includeSubDomains; no CSP/X-Content-Type-Options/X-Frame-Options/Referrer-Policy; x-powered-by PHP/8.2.31"
+  },
+  "url_structure": {
+   "status": "pass",
+   "notes": "lowercase, hyphens, max 84 chars; trailing slash 301 normalized and canonical matches"
+  },
+  "redirects": {
+   "status": "fail",
+   "notes": "apex http->https 301 one hop OK; www HTTPS 525 SSL handshake failed; http://www returns 200 '404 Not Found' no redirect"
+  },
+  "robots_sitemap": {
+   "status": "partial",
+   "notes": "robots valid, sitemap_index valid; page-sitemap includes my-account/cart/checkout noindex/redirect; category-sitemap includes uncategorized noindex; shop duplicated in page+product sitemap"
+  },
+  "server_response": {
+   "status": "fail",
+   "notes": "direct TTFB 2.0-3.9s, cfOrigin 1381ms, cache-control no-cache, cf-cache-status DYNAMIC; gzip+HTTP/2 OK"
+  },
+  "cwv_foundations": {
+   "status": "fail",
+   "notes": "43/43 homepage imgs lazy incl first; duplicate render-blocking Google Fonts; main.css 307KB; 13/31 product imgs missing dimensions; tracking scripts non-deferred; high TTFB"
+  },
+  "structured_data": {
+   "status": "fail",
+   "notes": "21/40 crawled product pages lack Product node entirely; 19 with Product lack offers/image/description (validator High x2 Medium x4); BreadcrumbList 116/120, Organization/WebSite sitewide, Article 32"
+  },
+  "mobile": {
+   "status": "pass_source_only",
+   "notes": "viewport width=device-width viewport-fit=cover, hu-HU, 43 @media in main.css; no device emulation"
+  },
+  "js_rendering": {
+   "status": "pass",
+   "notes": "server-rendered, is_spa=false, content/canonical/JSON-LD in raw HTML"
+  }
+ },
+ "broken_links": {
+  "crawl_total": 145,
+  "cdn_cgi_false_positive": 116,
+  "real_broken_instances": 29,
+  "real_broken_targets": {
+   "https://vapesio.com/utanvetes-vape-a-futarnal": {
+    "count": 21,
+    "status": 404,
+    "suggested_redirect": "https://vapesio.com/utanvetes-vape-a-penz-a-futarnal-esedekes-nem-a-kosarnal/"
+   },
+   "https://vapesio.com/qq-bang-100-120-150-180": {
+    "count": 4,
+    "status": 404,
+    "suggested_redirect": "https://vapesio.com/qq-bang-100k-120k-150k-vagy-180k/"
+   },
+   "https://vapesio.com/bang-leader-stoll-120k-300k-350k": {
+    "count": 4,
+    "status": 404,
+    "suggested_redirect": "https://vapesio.com/bang-leader-stoll-120k-300k-vagy-350k/"
+   }
+  }
+ },
+ "host_checks": {
+  "http_apex": "301 -> https://vapesio.com/ (1 hop)",
+  "https_apex": "200",
+  "https_www": "525 Cloudflare SSL handshake failed",
+  "http_www": "200 body '404 Not Found', no redirect",
+  "trailing_slash": "301 to slash (/cikkek, /shop, /product/..., blog slug)",
+  "sitemap_xml": "301 -> sitemap_index.xml",
+  "email_protection_endpoint": "https://vapesio.com/cdn-cgi/l/email-protection -> 404 (Cloudflare Email Protection page); decode js 200"
+ },
+ "issues": [
+  {
+   "id": "H1",
+   "severity": "High",
+   "category": "structured_data",
+   "title": "21/40 crawled product pages have no Product JSON-LD",
+   "evidence": [
+    "https://vapesio.com/product/bang-leader-stoll-350k/",
+    "https://vapesio.com/product/qq-bang-150k/",
+    "raw/crawl-summary.json 19/40 with Product"
+   ],
+   "fix": "Emit unified Product/Offer JSON-LD for every product via WooCommerce/Yoast, not conditional on reviews"
+  },
+  {
+   "id": "H2",
+   "severity": "High",
+   "category": "structured_data",
+   "title": "Product JSON-LD on 19 pages missing offers/image/description",
+   "evidence": [
+    "https://vapesio.com/product/airmez-fox-120k-4-az-1/",
+    "schema_ecommerce_validate.py High x2 Medium x4"
+   ],
+   "fix": "Add image, description, brand, sku, offers (HUF price/availability), return policy, shipping details"
+  },
+  {
+   "id": "H3",
+   "severity": "High",
+   "category": "redirects",
+   "title": "www host broken: HTTPS 525, HTTP 200 404 no redirect",
+   "evidence": [
+    "https://www.vapesio.com/ -> 525",
+    "http://www.vapesio.com/ -> 200 '404 Not Found'",
+    "transport_check www-not-consolidated"
+   ],
+   "fix": "Fix Cloudflare origin TLS for www then 301 www -> apex (https, one hop)"
+  },
+  {
+   "id": "H4",
+   "severity": "High",
+   "category": "indexability",
+   "title": "185 tag + 4 category archives indexable with Chinese '归档' titles and wrong H1",
+   "evidence": [
+    "https://vapesio.com/tag/101/",
+    "https://vapesio.com/tag/100k/",
+    "https://vapesio.com/category/akciok/",
+    "https://vapesio.com/category/osszehasonlitas/",
+    "post_tag-sitemap.xml 185 locs"
+   ],
+   "fix": "Fix Yoast archive title + H1 templates; noindex thin tag archives and remove from sitemap; exclude uncategorized"
+  },
+  {
+   "id": "H5",
+   "severity": "High",
+   "category": "server_response",
+   "title": "High TTFB and uncached HTML",
+   "evidence": [
+    "direct TTFB 2.44-3.86s",
+    "cf-cache-status DYNAMIC",
+    "cache-control no-cache",
+    "server-timing cfOrigin;dur=1381"
+   ],
+   "fix": "Enable page cache (Cloudflare APO/cache rules or WP page cache) and optimize origin"
+  },
+  {
+   "id": "M1",
+   "severity": "Medium",
+   "category": "crawlability",
+   "title": "29 real broken internal links to 3 404 slugs",
+   "evidence": [
+    "/utanvetes-vape-a-futarnal x21",
+    "/qq-bang-100-120-150-180 x4",
+    "/bang-leader-stoll-120k-300k-350k x4"
+   ],
+   "fix": "301 old slugs to matching live articles; replace internal hrefs"
+  },
+  {
+   "id": "M2",
+   "severity": "Medium",
+   "category": "robots_sitemap",
+   "title": "Sitemap includes noindex/redirect URLs and duplicate shop",
+   "evidence": [
+    "page-sitemap.xml: /my-account/, /cart/, /checkout/",
+    "category-sitemap.xml: /category/uncategorized/",
+    "/shop/ in page+product sitemap"
+   ],
+   "fix": "Exclude noindex/functional pages from Yoast sitemaps; dedupe shop"
+  },
+  {
+   "id": "M3",
+   "severity": "Medium",
+   "category": "cwv_foundations",
+   "title": "LCP/CLS basics: lazy hero, duplicate render-blocking fonts, large CSS, missing dimensions",
+   "evidence": [
+    "raw/homepage.html 43/43 lazy, duplicate fonts link",
+    "main.css 307435B",
+    "product 13/31 imgs no dimensions"
+   ],
+   "fix": "fetchpriority=high on LCP image; remove duplicate font stylesheet; add width/height; defer tracking scripts"
+  },
+  {
+   "id": "M4",
+   "severity": "Medium",
+   "category": "crawlability",
+   "title": "Cloudflare email-protection endpoint returns 404 for 116 links",
+   "evidence": [
+    "https://vapesio.com/cdn-cgi/l/email-protection -> 404",
+    "116 source pages in crawl"
+   ],
+   "fix": "Disable Cloudflare Email Obfuscation or use mailto/contact form; or fix CF endpoint to 200"
+  },
+  {
+   "id": "M5",
+   "severity": "Medium",
+   "category": "on_page",
+   "title": "48/120 titles >60 chars, 8 <30; pagination duplicates",
+   "evidence": [
+    "raw/crawl-summary.json",
+    "homepage 71 chars",
+    "blog 72 chars"
+   ],
+   "fix": "Shorten Yoast title suffix; keep titles <=60; differentiate pagination"
+  },
+  {
+   "id": "M6",
+   "severity": "Medium",
+   "category": "on_page",
+   "title": "549/1330 images lack alt; homepage 43 alt=''",
+   "evidence": [
+    "raw/crawl-summary.json",
+    "raw/homepage.html",
+    "product 13 empty alt"
+   ],
+   "fix": "Auto-fill product thumbnail alts with product name; keep decorative alt=''"
+  },
+  {
+   "id": "L1",
+   "severity": "Low",
+   "category": "security",
+   "title": "Missing CSP/nosniff/XFO/Referrer-Policy; HSTS no includeSubDomains; PHP version exposed",
+   "evidence": [
+    "transport_check findings",
+    "x-powered-by PHP/8.2.31"
+   ],
+   "fix": "Add headers at Cloudflare/origin; add includeSubDomains after www fix; hide X-Powered-By"
+  },
+  {
+   "id": "L2",
+   "severity": "Low",
+   "category": "structured_data",
+   "title": "Homepage/shop missing og:image; product og:type=article",
+   "evidence": [
+    "https://vapesio.com/",
+    "https://vapesio.com/shop/",
+    "product og:type article"
+   ],
+   "fix": "Set default OG image; set product og:type"
+  },
+  {
+   "id": "L3",
+   "severity": "Low",
+   "category": "indexability",
+   "title": "Thin category archives (airmez/qqbang)",
+   "evidence": [
+    "/product-category/airmez/ 242 words crawl",
+    "/product-category/qqbang/ 233 words crawl"
+   ],
+   "fix": "Add unique category intro copy/FAQ"
+  },
+  {
+   "id": "L4",
+   "severity": "Low",
+   "category": "indexability",
+   "title": "/kedvencek duplicate H1 (noindex); robots.txt sends x-robots-tag (harmless)",
+   "evidence": [
+    "https://vapesio.com/kedvencek/ 2 H1",
+    "robots.txt header x-robots-tag: noindex, follow"
+   ],
+   "fix": "Remove duplicate H1 output; no action needed on robots header"
+  }
+ ],
+ "positives": [
+  "robots.txt 200 valid, sitemap declared",
+  "sitemap_index.xml 200 valid, 7 children, 384 unique URLs, no 404/query locs",
+  "TLS 1.3 valid, cert covers apex and *.vapesio.com",
+  "http apex -> https 301 one hop; trailing slash 301 consistent; canonicals self on core pages",
+  "account/cart/favorites/404 noindex; 404 returns real 404",
+  "BreadcrumbList 116/120, Organization/WebSite sitewide, Article 32",
+  "SSR: is_spa=false; content/meta/JSON-LD in raw HTML",
+  "viewport + viewport-fit=cover, hu-HU, 43 @media queries",
+  "HTTP/2 + gzip, 36/43 homepage images WebP, no jQuery"
+ ]
+}

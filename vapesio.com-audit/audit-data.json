@@ -1,0 +1,228 @@
+{
+  "meta": {
+    "domain": "vapesio.com",
+    "audit_date": "2026-12-15",
+    "business_type": "ecommerce",
+    "platform": "WordPress 7.2 + WooCommerce 11.0.1 (Yoast SEO, Cloudflare)",
+    "language": "hu-HU",
+    "catalog_size": "41 products / 27 product categories / 4 blog categories / 106 posts / 185 tags",
+    "crawl": "120/384 URLs crawled (cap), 37 thin pages, 29 real broken internal links",
+    "unavailable": [
+      "Google Search Console / Google API (no credentials)",
+      "CrUX / PageSpeed Insights field data (no API key, PSI rate-limited)",
+      "Moz / Bing Webmaster backlink data (no credentials)",
+      "DataForSEO (no credentials)",
+      "Matomo / PostHog / GA4 (not configured)",
+      "Live Google.hu PAA/SERP features (WebSearch proxy is US-localized)",
+      "Wayback Machine snapshots (network timeout)"
+    ]
+  },
+  "summary": {
+    "health_score": 50,
+    "verdict": "4 个月的新站，信任层与结构化数据缺失是主要短板；技术基础中等，速度与合规是拖累。"
+  },
+  "categories": [
+    { "name": "Technical SEO", "weight": "22%", "score": 62 },
+    { "name": "Content Quality", "weight": "23%", "score": 43 },
+    { "name": "On-Page SEO", "weight": "20%", "score": 52 },
+    { "name": "Schema / Structured Data", "weight": "10%", "score": 35 },
+    { "name": "Performance (CWV)", "weight": "10%", "score": 55 },
+    { "name": "AI Search Readiness", "weight": "10%", "score": 46 },
+    { "name": "Images", "weight": "5%", "score": 40 }
+  ],
+  "keyword_opportunities": {
+    "data_source": "unmeasured_discovery",
+    "items": [
+      { "keyword": "e-cigaretta bolt", "intent": "transactional", "source_type": "autocomplete_suggestion", "search_volume": null, "difficulty_score": null, "opportunity": "High", "note": "/shop H1 仅为 'Shop'，无本地化承接" },
+      { "keyword": "e-cigaretta webáruház", "intent": "transactional", "source_type": "autocomplete_suggestion", "search_volume": null, "difficulty_score": null, "opportunity": "High" },
+      { "keyword": "e-cigaretta rendelés", "intent": "transactional", "source_type": "autocomplete_suggestion", "search_volume": null, "difficulty_score": null, "opportunity": "High" },
+      { "keyword": "e-cigaretta bolt Budapest", "intent": "local+transactional", "source_type": "autocomplete_suggestion", "search_volume": null, "difficulty_score": null, "opportunity": "Med-High", "note": "仅一篇配送文章，无本地页" },
+      { "keyword": "e-cigaretta webshop", "intent": "transactional", "source_type": "autocomplete_suggestion", "search_volume": null, "difficulty_score": null, "opportunity": "Med-High", "note": "匈牙利语竞争偏薄（需 Google.hu 复核）" },
+      { "keyword": "melyik Stollt vedd", "intent": "informational+decision", "source_type": "on_site_gap", "search_volume": null, "difficulty_score": null, "opportunity": "Med", "note": "已有文章且长尾排名 #1-2，可升级为 pillar" },
+      { "keyword": "eldobható vape legális Magyarországon", "intent": "informational", "source_type": "question_mining_fallback", "search_volume": null, "difficulty_score": null, "opportunity": "High-risk", "note": "法规类内容需法务复核，NAV/SZTFH 来源与站点商业模式冲突" },
+      { "keyword": "mennyi ideig tart egy eldobható vape", "intent": "informational", "source_type": "question_mining_fallback", "search_volume": null, "difficulty_score": null, "opportunity": "Med", "note": "两篇 cannibalization 候选待 GSC 确认后合并" },
+      { "keyword": "utánvét vape", "intent": "transactional", "source_type": "question_mining_fallback", "search_volume": null, "difficulty_score": null, "opportunity": "Med", "note": "21 个内链指向已删除文章（404），需 301 修复" },
+      { "keyword": "nikotin mentes vape", "intent": "informational", "source_type": "on_site_gap", "search_volume": null, "difficulty_score": null, "opportunity": "Low", "note": "产品页无尼古丁含量信息，内容缺口大" }
+    ]
+  },
+  "paa_and_questions": {
+    "data_source": "question_mining_fallback",
+    "items": [
+      { "question": "Mennyire legális az eldobható vape Magyarországon 2026-ban?", "language": "hu", "source_type": "question_mining_fallback" },
+      { "question": "Hány éves kortól lehet e-cigarettát vásárolni?", "language": "hu", "source_type": "question_mining_fallback" },
+      { "question": "Melyik Stollt érdemes venni kezdőknek?", "language": "hu", "source_type": "question_mining_fallback" },
+      { "question": "Mennyi ideig tart egy eldobható vape?", "language": "hu", "source_type": "question_mining_fallback" },
+      { "question": "Lehet-e utánvéttel rendelni vape terméket?", "language": "hu", "source_type": "question_mining_fallback" },
+      { "question": "Mit jelent a nikotinmentes vape?", "language": "hu", "source_type": "question_mining_fallback" }
+    ]
+  },
+  "assistant_visibility": {
+    "data_source": "WebSearch proxy (US-localized, 2026-12-15; recheck 2027-01-14)",
+    "items": [
+      { "query": "Vapesio", "appeared": true, "domain_cited": true, "note": "站内页 + 近似域名噪声" },
+      { "query": "Vapesio vélemények vape webáruház", "appeared": true, "domain_cited": true, "note": "无独立评价；摘要暴露配送时效矛盾" },
+      { "query": "eldobható vape rendelés Magyarország utánvét", "appeared": true, "domain_cited": true, "note": "排在 pocohu/lukvape/vapzr 之后" },
+      { "query": "legjobb eldobható vape 2026 Magyarország", "appeared": false, "domain_cited": false },
+      { "query": "eldobható e-cigaretta vagy vape különbség", "appeared": false, "domain_cited": false, "note": "有同名文章却未出现" },
+      { "query": "disposable vape online shop Hungary EU warehouse cash on delivery", "appeared": true, "domain_cited": true, "note": "竞品 .md 页面排前" }
+    ]
+  },
+  "limitations": [
+    "WebSearch 代理为美国节点且非 google.hu，SERP 组成与排名位置需在 Google.hu + GSC 复核",
+    "无 Google API/Moz/Bing/DataForSEO 凭据：搜索量、难度、外链画像、CrUX 实地数据均未测量（已标注 unmeasured，未虚构）",
+    "爬虫截断于 120/384 URL；剩余 293 个 sitemap URL 只做了状态/robots/canonical 抽查",
+    "Cloudflare 拦截 AI 爬虫为 UA 字符串探测（非真实爬虫 IP），需 CF 控制台/WAF 日志复核",
+    "匈牙利法规结论（F02）来自 SERP 来源摘要，非法律意见，需本地律师确认",
+    "视觉审计移动端汉堡菜单未能展开，页脚隐藏是否被菜单补偿未确认"
+  ],
+  "fix_kit": {
+    "path": "vapesio.com-audit/fixes/",
+    "items": ["01-product-offers.jsonld", "04-titles-and-descriptions.csv"]
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "Critical",
+      "category": "Schema / Structured Data",
+      "title": "假评分 schema：JSON-LD aggregateRating 4.3-4.4 但页面可见 0 条评论",
+      "evidence": "seo-schema.md / seo-content.md / seo-geo.md 三处独立确认；例：bang-king-city 产品页 JSON-LD reviewCount=38 而页面显示 '0 vélemény'",
+      "fix": "移除伪造的 aggregateRating/Review 或实现真实评论 SSR；在评论真实存在前不得输出评分结构",
+      "risk": "Google review snippet 政策违规 + 误导 AI 抓取器"
+    },
+    {
+      "id": "F02",
+      "severity": "Critical",
+      "category": "Content Quality",
+      "title": "匈牙利线上销售合规冲突（需法务）",
+      "evidence": "seo-sxo.md / seo-cluster.md：NAV/SZTFH 等来源称调味一次性电子烟与线上销售受 Nemzeti Dohánybolt 专营限制，站点当前销售模式（调味一次性+线上+COD）与之冲突",
+      "fix": "本地律师复核商业模式；合规内容（Cluster D）须法务/医学审核，不得断言合法性",
+      "risk": "业务级风险，非技术修复；TO CONFIRM"
+    },
+    {
+      "id": "F03",
+      "severity": "Critical",
+      "category": "Content Quality",
+      "title": "实体信任缺失：无公司名/地址/税号，个人 Gmail 与 +86 WhatsApp",
+      "evidence": "seo-content.md：联系邮箱 hechunfang0329@gmail.com、WhatsApp +86、Instagram kelevape 与 Vapesio 品牌不符、Organization schema 无 sameAs/contactPoint",
+      "fix": "建立匈牙利法人实体信息并全站一致输出（页脚/联系页/Organization schema）",
+      "risk": "E-E-A-T 28/100 的主因，转化与反垃圾都受影响"
+    },
+    {
+      "id": "F04",
+      "severity": "High",
+      "category": "Schema / Structured Data",
+      "title": "产品页 Product schema 大面积缺失或残缺",
+      "evidence": "21/40 产品页无 Product schema；19 个有 schema 的全缺 offers（price/HUF/availability/image）；在售可加购品 0 schema；19 个有 schema 的全是缺货预售品",
+      "fix": "全量产品输出 Product+Offer（priceCurrency=HUF、availability、image、sku、brand），并确保与可见页面一致",
+      "risk": "Google Shopping / rich results 无法获得"
+    },
+    {
+      "id": "F05",
+      "severity": "High",
+      "category": "Performance (CWV)",
+      "title": "TTFB 1.7-3.8s 且 HTML 完全不缓存",
+      "evidence": "seo-performance.md / seo-technical.md：cache-control: no-cache、cf-cache-status: DYNAMIC；TTFB 占移动 LCP 约 77%",
+      "fix": "Cloudflare 对匿名 HTML 启用边缘/全页缓存（绕开购物车/登录 cookie），目标 TTFB <0.8s",
+      "risk": "LCP 直接受拖累"
+    },
+    {
+      "id": "F06",
+      "severity": "High",
+      "category": "Content Quality",
+      "title": "无 18+ 年龄门禁，仅静态文案；移动端页脚整体隐藏",
+      "evidence": "seo-visual.md：6 次加载无弹窗；产品页 11px 灰字且移动端首屏外；移动端 footer display:none 隐藏法律链接",
+      "fix": "至少实现年龄确认弹层（不拦爬虫的合规门），移动端恢复页脚",
+      "risk": "合规 + 信任 + 广告政策"
+    },
+    {
+      "id": "F07",
+      "severity": "High",
+      "category": "Technical SEO",
+      "title": "中文残留污染本地化质量信号",
+      "evidence": "seo-technical.md：面包屑首项中文「首页」、185 个标签页+分类页标题「…归档」、产品主图中文文件名、分类页 schema name 中文残留",
+      "fix": "修复 Yoast 面包屑标题、归档页标题模板、媒体文件名与 alt",
+      "risk": "匈牙利市场本地化质量直接受损"
+    },
+    {
+      "id": "F08",
+      "severity": "High",
+      "category": "Technical SEO",
+      "title": "29 处真实坏内链（3 个 404 目标）与 www 域名 525",
+      "evidence": "seo-technical.md：/utanvetes-vape-a-futarnal 21 处、/qq-bang-100-120-150-180、/bang-leader-stoll-120k-300k-350k；https://www.vapesio.com 返回 525",
+      "fix": "3 条 301 指向现存文章；Cloudflare 修复 www 域名 SSL/源站配置并 301 到裸域",
+      "risk": "爬虫预算浪费 + 品牌入口失效"
+    },
+    {
+      "id": "F09",
+      "severity": "High",
+      "category": "Technical SEO",
+      "title": "185 个 1-3 文章的薄标签归档全量可索引",
+      "evidence": "seo-sitemap.md：185 个 tag 在 post_tag-sitemap.xml，中位正文 22 词，178/185 <80 词",
+      "fix": "标签归档 noindex（或删除并 410），只保留有意图价值的标签",
+      "risk": "质量信号稀释与爬虫预算浪费"
+    },
+    {
+      "id": "F10",
+      "severity": "High",
+      "category": "Content Quality",
+      "title": "跨页事实矛盾：配送时效/含税/退货期限不一致",
+      "evidence": "seo-content.md：ÁSZF 1-3 工作日 vs 页面 5-10 天；'价格不含税' 与 ASZF 矛盾；7 天 vs 14 天退货",
+      "fix": "统一配送时效、含税说明与退货政策，全站单事实源",
+      "risk": "信任分与转化"
+    },
+    {
+      "id": "F11",
+      "severity": "High",
+      "category": "AI Search Readiness",
+      "title": "Cloudflare 边缘疑似拦截 PerplexityBot 等 AI 爬虫",
+      "evidence": "seo-geo.md：UA 探测显示 PerplexityBot/完整 UA GPTBot/ClaudeBot/CCBot 403，与 robots.txt 全放行矛盾（需 CF 控制台/WAF 日志复核）",
+      "fix": "Cloudflare 放行目标 AI 爬虫（或明确策略），与 robots.txt 保持一致",
+      "risk": "AI 引用机会流失；TO CONFIRM"
+    },
+    {
+      "id": "F12",
+      "severity": "Medium",
+      "category": "On-Page SEO",
+      "title": "Mystery Box 污染 24 个产品分类 + 39/40 长期划线假折扣",
+      "evidence": "seo-ecommerce.md：20 个 PUFF 分类每页仅 1 个 Mystery Box；39/40 产品含 0%-0.2% 假折扣；促销页无独立可索引入口",
+      "fix": "Mystery Box 移出品牌分类；真实折扣策略或移除划线价；建立独立促销落地页",
+      "risk": "分类页相关性差"
+    },
+    {
+      "id": "F13",
+      "severity": "Medium",
+      "category": "On-Page SEO",
+      "title": "移动端固定加购栏遮挡口味选择器，产品信息折叠线下",
+      "evidence": "seo-visual.md：固定栏 y682-746 遮挡选择器 49/64px；配送/COD 卡片被盖",
+      "fix": "固定栏预留高度或改为收缩样式；配送信息上移",
+      "risk": "移动转化"
+    },
+    {
+      "id": "F14",
+      "severity": "Medium",
+      "category": "Images",
+      "title": "图片 alt 大面积缺失且无 srcset 体系",
+      "evidence": "首页 43/43 图片无 alt；全站 549/1330 缺 alt；首页首屏图全懒加载；产品主图重复下载",
+      "fix": "补 alt（产品名+型号，非流水号）；首屏 eager+srcset；缩略图降尺寸",
+      "risk": "图片搜索与可访问性"
+    },
+    {
+      "id": "F15",
+      "severity": "Medium",
+      "category": "AI Search Readiness",
+      "title": "无 llms.txt / Markdown 交付 / Organization sameAs",
+      "evidence": "seo-agentic.md / seo-geo.md：llms.txt 404、Accept: text/markdown 返回 HTML、Organization 无 sameAs",
+      "fix": "发布 llms.txt；考虑 Markdown 协商（Vary: Accept）；补全 Organization schema 与社媒 sameAs",
+      "risk": "AI 引用就绪度低"
+    },
+    {
+      "id": "F16",
+      "severity": "Low",
+      "category": "Technical SEO",
+      "title": "安全响应头与 sitemap 卫生",
+      "evidence": "缺 CSP/X-Content-Type-Options/X-Frame-Options；x-powered-by 暴露 PHP 版本；sitemap 含 4 个 noindex 页与 /checkout 302",
+      "fix": "补安全头；sitemap 排除 noindex/跳转页；HSTS 加 includeSubDomains",
+      "risk": "低"
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "block_count": 1,
+  "processed_count": 1,
+  "total_bytes": 2791,
+  "truncated": false,
+  "blocks": [
+    {
+      "index": 1,
+      "size_bytes": 2791,
+      "valid": true,
+      "types": [
+        "BreadcrumbList",
+        "EntryPoint",
+        "ImageObject",
+        "ListItem",
+        "Organization",
+        "PropertyValueSpecification",
+        "ReadAction",
+        "SearchAction",
+        "WebPage",
+        "WebSite"
+      ],
+      "types_truncated": false,
+      "data": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://vapesio.com/product/qq-bang-150k/",
+            "url": "https://vapesio.com/product/qq-bang-150k/",
+            "name": "QQ Bang 150K eldobható vape - Vapesio",
+            "isPartOf": {
+              "@id": "https://vapesio.com/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://vapesio.com/product/qq-bang-150k/#primaryimage"
+            },
+            "image": {
+              "@id": "https://vapesio.com/product/qq-bang-150k/#primaryimage"
+            },
+            "thumbnailUrl": "https://vapesio.com/wp-content/uploads/2026/08/QQ-BANG-150K-Puff-11.jpg",
+            "datePublished": "2026-08-26T23:59:50+00:00",
+            "dateModified": "2026-12-14T03:00:30+00:00",
+            "description": "A QQ Bang 150K Puff 150 000 impulzusra képes, 650 mAh USB‑C töltés, és 1,0 Ω-os kétmagos csővel rendelkezik. Egyszerűen belélegzéssel aktiválható.",
+            "breadcrumb": {
+              "@id": "https://vapesio.com/product/qq-bang-150k/#breadcrumb"
+            },
+            "inLanguage": "hu-HU",
+            "potentialAction": [
+              {
+                "@type": "ReadAction",
+                "target": [
+                  "https://vapesio.com/product/qq-bang-150k/"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "hu-HU",
+            "@id": "https://vapesio.com/product/qq-bang-150k/#primaryimage",
+            "url": "https://vapesio.com/wp-content/uploads/2026/08/QQ-BANG-150K-Puff-11.jpg",
+            "contentUrl": "https://vapesio.com/wp-content/uploads/2026/08/QQ-BANG-150K-Puff-11.jpg",
+            "width": 1600,
+            "height": 1600,
+            "caption": "QQ Bang 150K Puffs Monkey Edition eldobható vape"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://vapesio.com/product/qq-bang-150k/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "首页",
+                "item": "https://vapesio.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Shop",
+                "item": "https://vapesio.com/shop/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "QQ Bang 150K eldobható vape"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://vapesio.com/#website",
+            "url": "https://vapesio.com/",
+            "name": "Vapesio",
+            "description": "E-cigaretta webáruház | EU raktár · utánvét · 18+",
+            "publisher": {
+              "@id": "https://vapesio.com/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://vapesio.com/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "hu-HU"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://vapesio.com/#organization",
+            "name": "Vapesio",
+            "url": "https://vapesio.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "hu-HU",
+              "@id": "https://vapesio.com/#/schema/logo/image/",
+              "url": "https://vapesio.com/wp-content/uploads/2026/08/cropped-apple-touch-vapezio.png",
+              "contentUrl": "https://vapesio.com/wp-content/uploads/2026/08/cropped-apple-touch-vapezio.png",
+              "width": 180,
+              "height": 180,
+              "caption": "Vapesio"
+            },
+            "image": {
+              "@id": "https://vapesio.com/#/schema/logo/image/"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

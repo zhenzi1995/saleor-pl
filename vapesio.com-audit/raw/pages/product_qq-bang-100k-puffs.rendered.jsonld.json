@@ -1,0 +1,233 @@
+{
+  "block_count": 1,
+  "processed_count": 1,
+  "total_bytes": 4355,
+  "truncated": false,
+  "blocks": [
+    {
+      "index": 1,
+      "size_bytes": 4355,
+      "valid": true,
+      "types": [
+        "AggregateRating",
+        "BreadcrumbList",
+        "EntryPoint",
+        "ImageObject",
+        "ListItem",
+        "Organization",
+        "Person",
+        "Product",
+        "PropertyValueSpecification",
+        "Rating",
+        "ReadAction",
+        "Review",
+        "SearchAction",
+        "WebPage",
+        "WebSite"
+      ],
+      "types_truncated": false,
+      "data": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://vapesio.com/product/qq-bang-100k-puffs/",
+            "url": "https://vapesio.com/product/qq-bang-100k-puffs/",
+            "name": "QQ Bang 100K eldobható vape | Vapesio",
+            "isPartOf": {
+              "@id": "https://vapesio.com/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://vapesio.com/product/qq-bang-100k-puffs/#primaryimage"
+            },
+            "image": {
+              "@id": "https://vapesio.com/product/qq-bang-100k-puffs/#primaryimage"
+            },
+            "thumbnailUrl": "https://vapesio.com/wp-content/uploads/2026/08/QQ-Bang-100K-Vape-Apple-Grape.webp",
+            "datePublished": "2026-08-16T08:57:05+00:00",
+            "dateModified": "2026-12-14T03:00:32+00:00",
+            "description": "QQ BANG 100K: akár 100 000 slukko, dupla hálós tekercs, 650mAh, C-típus töltés. Vásárold a Vapezio EU raktárból, 3 nap szállítás, utánvét lehetséges.",
+            "breadcrumb": {
+              "@id": "https://vapesio.com/product/qq-bang-100k-puffs/#breadcrumb"
+            },
+            "inLanguage": "hu-HU",
+            "potentialAction": [
+              {
+                "@type": "ReadAction",
+                "target": [
+                  "https://vapesio.com/product/qq-bang-100k-puffs/"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "hu-HU",
+            "@id": "https://vapesio.com/product/qq-bang-100k-puffs/#primaryimage",
+            "url": "https://vapesio.com/wp-content/uploads/2026/08/QQ-Bang-100K-Vape-Apple-Grape.webp",
+            "contentUrl": "https://vapesio.com/wp-content/uploads/2026/08/QQ-Bang-100K-Vape-Apple-Grape.webp",
+            "width": 800,
+            "height": 800
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://vapesio.com/product/qq-bang-100k-puffs/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "首页",
+                "item": "https://vapesio.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Shop",
+                "item": "https://vapesio.com/shop/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "QQ Bang 100K eldobható vape"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://vapesio.com/#website",
+            "url": "https://vapesio.com/",
+            "name": "Vapesio",
+            "description": "E-cigaretta webáruház | EU raktár · utánvét · 18+",
+            "publisher": {
+              "@id": "https://vapesio.com/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://vapesio.com/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "hu-HU"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://vapesio.com/#organization",
+            "name": "Vapesio",
+            "url": "https://vapesio.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "hu-HU",
+              "@id": "https://vapesio.com/#/schema/logo/image/",
+              "url": "https://vapesio.com/wp-content/uploads/2026/08/cropped-apple-touch-vapezio.png",
+              "contentUrl": "https://vapesio.com/wp-content/uploads/2026/08/cropped-apple-touch-vapezio.png",
+              "width": 180,
+              "height": 180,
+              "caption": "Vapesio"
+            },
+            "image": {
+              "@id": "https://vapesio.com/#/schema/logo/image/"
+            }
+          },
+          {
+            "@type": "Product",
+            "@id": "https://vapesio.com/product/qq-bang-100k-puffs/#product",
+            "name": "QQ Bang 100K eldobható vape",
+            "url": "https://vapesio.com/product/qq-bang-100k-puffs/",
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": 4.3,
+              "bestRating": 5,
+              "worstRating": 1,
+              "reviewCount": 26
+            },
+            "review": [
+              {
+                "@type": "Review",
+                "author": {
+                  "@type": "Person",
+                  "name": "j***@live.com"
+                },
+                "datePublished": "2026-12-13",
+                "reviewBody": "No leaks at all, which is honestly why I'll grab another.",
+                "reviewRating": {
+                  "@type": "Rating",
+                  "ratingValue": 5,
+                  "bestRating": 5,
+                  "worstRating": 1
+                }
+              },
+              {
+                "@type": "Review",
+                "author": {
+                  "@type": "Person",
+                  "name": "w***@rocketmail.com"
+                },
+                "datePublished": "2026-12-10",
+                "reviewBody": "Fits in that tiny pocket in my jeans no problem.",
+                "reviewRating": {
+                  "@type": "Rating",
+                  "ratingValue": 5,
+                  "bestRating": 5,
+                  "worstRating": 1
+                }
+              },
+              {
+                "@type": "Review",
+                "author": {
+                  "@type": "Person",
+                  "name": "s***@tutanota.com"
+                },
+                "datePublished": "2026-12-05",
+                "reviewBody": "Egész nap bírta, estére sem gyengült.",
+                "reviewRating": {
+                  "@type": "Rating",
+                  "ratingValue": 4,
+                  "bestRating": 5,
+                  "worstRating": 1
+                }
+              },
+              {
+                "@type": "Review",
+                "author": {
+                  "@type": "Person",
+                  "name": "i***@ymail.com"
+                },
+                "datePublished": "2026-12-04",
+                "reviewBody": "Kicsi, simán elfért a zsebemben.",
+                "reviewRating": {
+                  "@type": "Rating",
+                  "ratingValue": 5,
+                  "bestRating": 5,
+                  "worstRating": 1
+                }
+              },
+              {
+                "@type": "Review",
+                "author": {
+                  "@type": "Person",
+                  "name": "n***@yandex.com"
+                },
+                "datePublished": "2026-12-04",
+                "reviewBody": "Kicsit levegős a szívás, de összességében egész okés.",
+                "reviewRating": {
+                  "@type": "Rating",
+                  "ratingValue": 5,
+                  "bestRating": 5,
+                  "worstRating": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -26,14 +26,6 @@ CREATE TABLE IF NOT EXISTS comment_users (
   date_updated TIMESTAMPTZ DEFAULT NOW()
 );
 
-CREATE TABLE IF NOT EXISTS ai_summaries (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  product_id UUID NOT NULL UNIQUE REFERENCES products(id) ON DELETE CASCADE,
-  avg_score DOUBLE PRECISION NOT NULL DEFAULT 0,
-  summaries JSONB NOT NULL DEFAULT '[]',
-  date_updated TIMESTAMPTZ DEFAULT NOW()
-);
-
 CREATE TABLE IF NOT EXISTS media_files (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   url TEXT NOT NULL,
@@ -69,11 +61,6 @@ CREATE TABLE IF NOT EXISTS app_settings (
 INSERT INTO app_settings (id)
 VALUES ('default')
 ON CONFLICT (id) DO NOTHING;
-
--- 占位表：仅用于 Studio 侧边栏「评论」菜单，实际评论在 comments_{slug}
-CREATE TABLE IF NOT EXISTS comment_manager (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid()
-);
 
 -- ---------------------------------------------------------------------------
 -- 内容引擎（Phase 1）：站点 / 类型 / 字段 / 条目 / 内容位
@@ -124,9 +111,6 @@ CREATE TABLE IF NOT EXISTS content_fields (
   field_type VARCHAR(32) NOT NULL,
   required BOOLEAN NOT NULL DEFAULT FALSE,
   position INTEGER NOT NULL DEFAULT 0,
-  submit_enabled BOOLEAN NOT NULL DEFAULT FALSE,
-  read_enabled BOOLEAN NOT NULL DEFAULT TRUE,
-  login_required BOOLEAN NOT NULL DEFAULT FALSE,
   ai_enabled BOOLEAN NOT NULL DEFAULT FALSE,
   is_system BOOLEAN NOT NULL DEFAULT FALSE,
   enabled BOOLEAN NOT NULL DEFAULT TRUE,
@@ -135,6 +119,13 @@ CREATE TABLE IF NOT EXISTS content_fields (
   date_created TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   UNIQUE (type_id, key)
 );
+
+-- 旧评论字段鉴权标记已移除（数据库列在扩展启动时也会删除）
+ALTER TABLE content_fields
+  DROP COLUMN IF EXISTS submit_enabled,
+  DROP COLUMN IF EXISTS read_enabled,
+  DROP COLUMN IF EXISTS login_required,
+  DROP COLUMN IF EXISTS read_login_required;
 
 CREATE TABLE IF NOT EXISTS content_entries (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -251,15 +242,15 @@ CREATE INDEX IF NOT EXISTS media_files_folder_idx
 CREATE TABLE IF NOT EXISTS content_text_assets (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   site_key VARCHAR(64) REFERENCES sites(key) ON DELETE CASCADE,
-  folder VARCHAR(255) NOT NULL DEFAULT '/',
   title VARCHAR(255),
   body TEXT NOT NULL,
   enabled BOOLEAN NOT NULL DEFAULT TRUE,
   date_created TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   date_updated TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
-CREATE INDEX IF NOT EXISTS content_text_assets_folder_idx
-  ON content_text_assets (site_key, folder, enabled, date_updated DESC);
+-- 文本库已取消文件夹（老库升级：删除历史 folder 列和索引）
+DROP INDEX IF EXISTS content_text_assets_folder_idx;
+ALTER TABLE content_text_assets DROP COLUMN IF EXISTS folder;
 
 CREATE TABLE IF NOT EXISTS content_ai_jobs (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),

@@ -1,0 +1,93 @@
+{
+  "url": "https://vapesio.com/bang-blaze-200k/",
+  "status_code": 200,
+  "content": "<!DOCTYPE html>\n<html lang=\"hu-HU\" class=\"sk-theme\">\n<head>\n\t<meta charset=\"UTF-8\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n\t<meta name=\"format-detection\" content=\"telephone=no\">\n\t<script id=\"sk-b2b-pixel-stubs\">(function(w){if(typeof w.rdt!=='function'){var r=w.rdt=function(){r.callQueue.push(arguments)};r.callQueue=[]}if(typeof w.snaptr!=='function'){var s=w.snaptr=function(){s.queue.push(arguments)};s.queue=[]}})(window);</script>\n<meta name='",
+  "raw_content": null,
+  "is_spa": false,
+  "extracted_text": "A Bang Blaze 200K hat \u00edz egy testben, nagy Blaze. Mai \u00e1r k\u00f6r\u00fclbel\u00fcl 4 750 Ft. A k\u00e9rd\u00e9s: kell-e hat \u00edz, vagy el\u00e9g a Starry/60K/Shisha.\n18 \u00e9v alatt nem elad\u00f3. A nikotin f\u00fcgg\u0151s\u00e9get okoz. A f\u00fcgg\u0151s\u00e9gr\u0151l a WHO doh\u00e1nyoldala is \u00edr.\n1. Mi a Bang Blaze 200K\n6 az 1-ben Blaze, c\u00edmke ~200K. Nem Stoll 300K hatos \u2014 m\u00e1s csal\u00e1d. 200K lap \u00b7 Blaze sor \u00b7 4\u20138 \u00edz.\n2. Mikor ne ezt\nEgy \u00edz \u2192 QQ/Solaris. K\u00e9t\u2013h\u00e1rom \u00edz \u2192 Leader/King kisebb g\u00e9pek. Shisha-\u00e9rzet \u2192 Shisha. \u00dczemm\u00f3d \u2192 Starry. Nyolc kamra Leader oldalon \u2192 Stoll 3",
+  "publication_date": "2026-11-04",
+  "accessibility_tree": null,
+  "accessibility_error": null,
+  "accessibility_partial": false,
+  "headers": {
+    "Date": "Mon, 14 Dec 2026 18:21:43 GMT",
+    "Content-Type": "text/html; charset=UTF-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Server": "cloudflare",
+    "x-powered-by": "PHP/8.2.31",
+    "x-pingback": "https://vapesio.com/xmlrpc.php",
+    "permissions-policy": "private-state-token-redemption=(self \"https://www.google.com\" \"https://www.gstatic.com\" \"https://recaptcha.net\" \"https://challenges.cloudflare.com\" \"https://hcaptcha.com\"), private-state-token-issuance=(self \"https://www.google.com\" \"https://www.gstatic.com\" \"https://recaptcha.net\" \"https://challenges.cloudflare.com\" \"https://hcaptcha.com\")",
+    "link": "<https://vapesio.com/wp-json/>; rel=\"https://api.w.org/\", <https://vapesio.com/wp-json/wp/v2/posts/1631>; rel=\"alternate\"; title=\"JSON\"; type=\"application/json\", <https://vapesio.com/?p=1631>; rel=shortlink",
+    "vary": "Accept-Encoding",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "Cache-Control": "no-cache",
+    "strict-transport-security": "max-age=31536000",
+    "cf-cache-status": "DYNAMIC",
+    "Server-Timing": "cfCacheStatus;desc=\"DYNAMIC\", cfEdge;dur=11,cfOrigin;dur=1270",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=91rB0JQ7MKZE%2BQ95CkILntPDjc1U5v83L6%2BVxqweRZ%2F1PYy91WnwSIfKQXRVE%2FNZtNrMF2H4DyltjNqcrM%2BZFCSRvzk3EExUtjvlbqgVaphVhR7qqzHcu4ZbuR8Y8g%3D%3D\"}]}",
+    "Content-Encoding": "gzip",
+    "CF-RAY": "a69f3ad2bcfe197b-NRT",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "redirect_chain": [
+    {
+      "url": "https://vapesio.com/bang-blaze-200k",
+      "status_code": 301
+    }
+  ],
+  "console_errors": [],
+  "render_diagnostics": [],
+  "render_engine": null,
+  "render_ms": null,
+  "mode_used": "raw",
+  "too_large": false,
+  "js_gap": null,
+  "sandbox": null,
+  "error": null,
+  "structured_data": {
+    "block_count": 1,
+    "processed_count": 1,
+    "total_bytes": 4379,
+    "truncated": false,
+    "blocks": [
+      {
+        "index": 1,
+        "size_bytes": 4379,
+        "valid": true,
+        "types": [
+          "Article",
+          "BreadcrumbList",
+          "CommentAction",
+          "EntryPoint",
+          "ImageObject",
+          "ListItem",
+          "Organization",
+          "Person",
+          "PropertyValueSpecification",
+          "ReadAction",
+          "SearchAction",
+          "WebPage",
+          "WebSite"
+        ],
+        "types_truncated": false
+      }
+    ]
+  },
+  "truncation": {
+    "limit": 500,
+    "fields": {
+      "content": {
+        "original_chars": 61167,
+        "returned_chars": 500,
+        "truncated": true
+      },
+      "extracted_text": {
+        "original_chars": 1043,
+        "returned_chars": 500,
+        "truncated": true
+      }
+    }
+  },
+  "output_written": true
+}

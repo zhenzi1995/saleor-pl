@@ -1,0 +1,4981 @@
+{
+  "meta": {
+    "start_url": "https://vapesio.com/",
+    "canonical_host": "vapesio.com",
+    "pages_crawled": 120,
+    "max_pages": 120,
+    "robots_skipped": 0,
+    "robots_status": "ok",
+    "robots_http_status": 200,
+    "robots_error": null,
+    "crawl_blocked_reason": null,
+    "errors_count": 0,
+    "sitemap_urls_count": 384,
+    "depth_limited": false,
+    "rate_limited": false,
+    "truncated": true,
+    "crawl_complete": false
+  },
+  "summary": {
+    "status_counts": {
+      "200": 116,
+      "404": 4
+    },
+    "duplicate_titles": [
+      {
+        "title": "Bejelentkez\u00e9s | Vapesio \u2013 e-cigaretta web\u00e1ruh\u00e1z",
+        "urls": [
+          "https://vapesio.com/my-account",
+          "https://vapesio.com/my-account/lost-password",
+          "https://vapesio.com/my-account?action=register",
+          "https://vapesio.com/my-account?resz=adatvedelem",
+          "https://vapesio.com/my-account?resz=aszf",
+          "https://vapesio.com/my-account?resz=belepes",
+          "https://vapesio.com/my-account?resz=cimek",
+          "https://vapesio.com/my-account?resz=cookie-szabalyzat",
+          "https://vapesio.com/my-account?resz=gyik",
+          "https://vapesio.com/my-account?resz=rendeles-kovetes",
+          "https://vapesio.com/my-account?resz=rendelesek",
+          "https://vapesio.com/my-account?resz=rolunk",
+          "https://vapesio.com/my-account?resz=visszakuldes"
+        ]
+      },
+      {
+        "title": "Cikkek: vape \u00fatmutat\u00f3k \u00e9s \u00f6sszehasonl\u00edt\u00e1sok | Vapesio",
+        "urls": [
+          "https://vapesio.com/cikkek",
+          "https://vapesio.com/cikkek/page/2",
+          "https://vapesio.com/cikkek/page/5"
+        ]
+      },
+      {
+        "title": "E-cigaretta bolt | Vapesio \u2013 eldobhat\u00f3 vape web\u00e1ruh\u00e1z",
+        "urls": [
+          "https://vapesio.com/shop",
+          "https://vapesio.com/shop?on_sale=1"
+        ]
+      },
+      {
+        "title": "Egy\u00fcttm\u0171k\u00f6d\u00e9s | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+        "urls": [
+          "https://vapesio.com/egyuttmukodes",
+          "https://vapesio.com/egyuttmukodes?lap=adatvedelem",
+          "https://vapesio.com/egyuttmukodes?lap=aszf",
+          "https://vapesio.com/egyuttmukodes?lap=cookie-szabalyzat",
+          "https://vapesio.com/egyuttmukodes?lap=gyik",
+          "https://vapesio.com/egyuttmukodes?lap=kapcsolat",
+          "https://vapesio.com/egyuttmukodes?lap=partnereink",
+          "https://vapesio.com/egyuttmukodes?lap=rendeles-kovetes",
+          "https://vapesio.com/egyuttmukodes?lap=rolunk",
+          "https://vapesio.com/egyuttmukodes?lap=visszakuldes"
+        ]
+      }
+    ],
+    "duplicate_descriptions": [
+      {
+        "meta_description": "E-cigaretta bolt Vapesio \u2014 eldobhat\u00f3 vape katal\u00f3gus. Ut\u00e1nv\u00e9t (COD), EU rakt\u00e1r, 3 napos sz\u00e1ll\u00edt\u00e1s, garant\u00e1lt min\u0151s\u00e9g. 18+.",
+        "urls": [
+          "https://vapesio.com/shop",
+          "https://vapesio.com/shop?on_sale=1"
+        ]
+      },
+      {
+        "meta_description": "E-cigaretta web\u00e1ruh\u00e1z | EU rakt\u00e1r \u00b7 ut\u00e1nv\u00e9t \u00b7 18+",
+        "urls": [
+          "https://vapesio.com/cikkek",
+          "https://vapesio.com/cikkek/page/2",
+          "https://vapesio.com/cikkek/page/5"
+        ]
+      },
+      {
+        "meta_description": "Fi\u00f3k a Vapesio \u2014 rendel\u00e9sek \u00e9s c\u00edmek. Ut\u00e1nv\u00e9t (COD), EU rakt\u00e1r, 3 napos sz\u00e1ll\u00edt\u00e1s, garant\u00e1lt min\u0151s\u00e9g.",
+        "urls": [
+          "https://vapesio.com/my-account",
+          "https://vapesio.com/my-account/lost-password",
+          "https://vapesio.com/my-account?action=register",
+          "https://vapesio.com/my-account?resz=adatvedelem",
+          "https://vapesio.com/my-account?resz=aszf",
+          "https://vapesio.com/my-account?resz=belepes",
+          "https://vapesio.com/my-account?resz=cimek",
+          "https://vapesio.com/my-account?resz=cookie-szabalyzat",
+          "https://vapesio.com/my-account?resz=gyik",
+          "https://vapesio.com/my-account?resz=rendeles-kovetes",
+          "https://vapesio.com/my-account?resz=rendelesek",
+          "https://vapesio.com/my-account?resz=rolunk",
+          "https://vapesio.com/my-account?resz=visszakuldes"
+        ]
+      },
+      {
+        "meta_description": "Viszontelad\u00f3knak \u00e9s boltoknak is sz\u00e1ll\u00edtunk. Kezdhetsz [\u2026] \u2014 Vapesio",
+        "urls": [
+          "https://vapesio.com/egyuttmukodes",
+          "https://vapesio.com/egyuttmukodes?lap=adatvedelem",
+          "https://vapesio.com/egyuttmukodes?lap=aszf",
+          "https://vapesio.com/egyuttmukodes?lap=cookie-szabalyzat",
+          "https://vapesio.com/egyuttmukodes?lap=gyik",
+          "https://vapesio.com/egyuttmukodes?lap=kapcsolat",
+          "https://vapesio.com/egyuttmukodes?lap=partnereink",
+          "https://vapesio.com/egyuttmukodes?lap=rendeles-kovetes",
+          "https://vapesio.com/egyuttmukodes?lap=rolunk",
+          "https://vapesio.com/egyuttmukodes?lap=visszakuldes"
+        ]
+      }
+    ],
+    "duplicate_h1s": [
+      {
+        "h1": "Cikkek: eldobhat\u00f3 vape \u00fatmutat\u00f3k \u00e9s \u00f6sszehasonl\u00edt\u00e1sok",
+        "urls": [
+          "https://vapesio.com/cikkek",
+          "https://vapesio.com/cikkek/page/2",
+          "https://vapesio.com/cikkek/page/5"
+        ]
+      },
+      {
+        "h1": "Rendel\u00e9s k\u00f6vet\u00e9se",
+        "urls": [
+          "https://vapesio.com/egyuttmukodes?lap=rendeles-kovetes",
+          "https://vapesio.com/my-account?resz=rendeles-kovetes",
+          "https://vapesio.com/rendeles-kovetes"
+        ]
+      },
+      {
+        "h1": "Shop",
+        "urls": [
+          "https://vapesio.com/shop",
+          "https://vapesio.com/shop?on_sale=1"
+        ]
+      }
+    ],
+    "missing_titles": [],
+    "missing_descriptions": [],
+    "thin_pages_under_300w": [
+      "https://vapesio.com/adatvedelem",
+      "https://vapesio.com/aszf",
+      "https://vapesio.com/cart",
+      "https://vapesio.com/cikkek/page/5",
+      "https://vapesio.com/cookie-szabalyzat",
+      "https://vapesio.com/egyuttmukodes",
+      "https://vapesio.com/egyuttmukodes?lap=adatvedelem",
+      "https://vapesio.com/egyuttmukodes?lap=aszf",
+      "https://vapesio.com/egyuttmukodes?lap=cookie-szabalyzat",
+      "https://vapesio.com/egyuttmukodes?lap=gyik",
+      "https://vapesio.com/egyuttmukodes?lap=kapcsolat",
+      "https://vapesio.com/egyuttmukodes?lap=partnereink",
+      "https://vapesio.com/egyuttmukodes?lap=rendeles-kovetes",
+      "https://vapesio.com/egyuttmukodes?lap=rolunk",
+      "https://vapesio.com/egyuttmukodes?lap=visszakuldes",
+      "https://vapesio.com/gyik",
+      "https://vapesio.com/kapcsolat",
+      "https://vapesio.com/kedvencek",
+      "https://vapesio.com/my-account",
+      "https://vapesio.com/my-account/lost-password",
+      "https://vapesio.com/my-account?action=register",
+      "https://vapesio.com/my-account?resz=adatvedelem",
+      "https://vapesio.com/my-account?resz=aszf",
+      "https://vapesio.com/my-account?resz=belepes",
+      "https://vapesio.com/my-account?resz=cimek",
+      "https://vapesio.com/my-account?resz=cookie-szabalyzat",
+      "https://vapesio.com/my-account?resz=gyik",
+      "https://vapesio.com/my-account?resz=rendeles-kovetes",
+      "https://vapesio.com/my-account?resz=rendelesek",
+      "https://vapesio.com/my-account?resz=rolunk",
+      "https://vapesio.com/my-account?resz=visszakuldes",
+      "https://vapesio.com/partnereink",
+      "https://vapesio.com/product-category/airmez",
+      "https://vapesio.com/product-category/qqbang",
+      "https://vapesio.com/rendeles-kovetes",
+      "https://vapesio.com/rolunk",
+      "https://vapesio.com/visszakuldes"
+    ],
+    "redirect_chains": [],
+    "broken_internal_links": [
+      {
+        "source_url": "https://vapesio.com/",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/10-1-ajandek-szallitas-44000",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/12-000-20-000-ft-harom-negy-darab-tipp",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/12-000-20-000-ft-harom-negy-darab-tipp",
+        "target_url": "https://vapesio.com/qq-bang-100-120-150-180",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/12-000-20-000-ft-harom-negy-darab-tipp",
+        "target_url": "https://vapesio.com/utanvetes-vape-a-futarnal",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/2-6-vagy-8-kamra-melyik-stollt-vedd",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/adatvedelem",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/aszf",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/athuzott-ar-vape",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/athuzott-ar-vape",
+        "target_url": "https://vapesio.com/utanvetes-vape-a-futarnal",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/bang-blaze-200k",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/bang-blaze-shisha-40k",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/bang-king-city-50k",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/bang-king-melyik-modell-a-listan",
+        "target_url": "https://vapesio.com/bang-leader-stoll-120k-300k-350k",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/bang-king-melyik-modell-a-listan",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/bang-king-melyik-modell-a-listan",
+        "target_url": "https://vapesio.com/utanvetes-vape-a-futarnal",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/bang-king-switch-duo-35k",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/bang-king-triple-85k",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/bang-king-twins-50k",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/bang-leader-stoll-300k-melyiket",
+        "target_url": "https://vapesio.com/bang-leader-stoll-120k-300k-350k",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/bang-leader-stoll-300k-melyiket",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/cart",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/cikkek",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/cikkek/page/2",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/cikkek/page/5",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/cookie-szabalyzat",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/egyuttmukodes",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/egyuttmukodes?lap=adatvedelem",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/egyuttmukodes?lap=aszf",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/egyuttmukodes?lap=cookie-szabalyzat",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/egyuttmukodes?lap=gyik",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/egyuttmukodes?lap=kapcsolat",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/egyuttmukodes?lap=partnereink",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/egyuttmukodes?lap=rendeles-kovetes",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/egyuttmukodes?lap=rolunk",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/egyuttmukodes?lap=visszakuldes",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/eldobhato-e-cigaretta-vagy-vape",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/eldobhato-vape-ar-slukk-ar-ertek-rangsor",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/eldobhato-vape-debrecen",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/eldobhato-vape-debrecen",
+        "target_url": "https://vapesio.com/utanvetes-vape-a-futarnal",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/eldobhato-vape-nem-ad-gozt",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/eldobhato-vape-rendeles-budapestre",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/eldobhato-vape-rendeles-budapestre",
+        "target_url": "https://vapesio.com/utanvetes-vape-a-futarnal",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/eldobhato-vape-szeged",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/elfogyott-vape-kovetkezo-rendeles",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/gyik",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/kapcsolat",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/kedvencek",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/ket-darab-ugyanaz-az-iz-vagy-ketfele",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/kosar-letra-hany-darabot",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/my-account",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/my-account/lost-password",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/my-account?action=register",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/my-account?resz=adatvedelem",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/my-account?resz=aszf",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/my-account?resz=belepes",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/my-account?resz=cimek",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/my-account?resz=cookie-szabalyzat",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/my-account?resz=gyik",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/my-account?resz=rendeles-kovetes",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/my-account?resz=rendelesek",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/my-account?resz=rolunk",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/my-account?resz=visszakuldes",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/negy-uj-gep-a-polcon",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/nikotin-2-20-mg-ml-mit-jelent-a-cimken",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/olcso-eldobhato-vape-mi-van-4000-ft-alatt",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/partnereink",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product-category/airmez",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product-category/bang",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product-category/eldobhato",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product-category/qqbang",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/airmez-exclusive-12-in-1-300k-puffs",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/airmez-fox-120k-4-az-1",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/airmez-fox-120k-4-az-1",
+        "target_url": "https://vapesio.com/utanvetes-vape-a-futarnal",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/airmez-fox-6-in-1-140000-puffs",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/airmez-fox-8-in-1-160000-puffs",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/airmez-lux-100000-puffs",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/airmez-xbeats-40k-eldobhato-vape",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/airmez-xbeats-40k-eldobhato-vape",
+        "target_url": "https://vapesio.com/utanvetes-vape-a-futarnal",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-blaze-140k",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-blaze-140k",
+        "target_url": "https://vapesio.com/utanvetes-vape-a-futarnal",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-blaze-200000-fujas-6-az-1",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-blaze-60000-puffs-4-az-1-ben-e-cigaretta-amakia",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-blaze-60000-puffs-4-az-1-ben-e-cigaretta-amakia",
+        "target_url": "https://vapesio.com/utanvetes-vape-a-futarnal",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-blaze-shisha-40k",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-blaze-starry-50k-eldobhato-e-cigaretta-3-uzemmoddal",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-blaze-starry-50k-eldobhato-e-cigaretta-3-uzemmoddal",
+        "target_url": "https://vapesio.com/utanvetes-vape-a-futarnal",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-king-200k-8-az-1-ben-e-cigaretta-akar-200-000-slukk",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-king-35k-switch-duo-ket-izben",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-king-35k-switch-duo-ket-izben",
+        "target_url": "https://vapesio.com/utanvetes-vape-a-futarnal",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-king-city-50000-puffs-ketizu-e-cigaretta",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-king-city-50000-puffs-ketizu-e-cigaretta",
+        "target_url": "https://vapesio.com/utanvetes-vape-a-futarnal",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-king-dual-flavor-50k",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-king-dual-flavor-50k",
+        "target_url": "https://vapesio.com/utanvetes-vape-a-futarnal",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-king-ice-cool-50000-puffs",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-king-ice-cool-50000-puffs",
+        "target_url": "https://vapesio.com/utanvetes-vape-a-futarnal",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-king-triple-85000-3-az-1",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-king-twins-50k",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-leader-450k",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-leader-6-in-1-110000-puffs",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-leader-80k-puffs",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-leader-85k-puffs",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-leader-stoll-120k",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-leader-stoll-300k-6-az-1",
+        "target_url": "https://vapesio.com/bang-leader-stoll-120k-300k-350k",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-leader-stoll-300k-6-az-1",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-leader-stoll-300k-6-az-1",
+        "target_url": "https://vapesio.com/utanvetes-vape-a-futarnal",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-leader-stoll-350k",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-leader-stoll-520k-puffs",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-legend-120k",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/bang-legend-6-in-1-150000-puffs",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/hiphop-e-hookan-80k",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/merry-mi-kitty-s-40000-puffs",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/merrymi-blade-30k",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/mystery-box-vape",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/qq-bang-100k-puffs",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/qq-bang-100k-puffs",
+        "target_url": "https://vapesio.com/qq-bang-100-120-150-180",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/qq-bang-100k-puffs",
+        "target_url": "https://vapesio.com/utanvetes-vape-a-futarnal",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/qq-bang-120k-puffs-disposable-vape",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/qq-bang-120k-puffs-disposable-vape",
+        "target_url": "https://vapesio.com/qq-bang-100-120-150-180",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/qq-bang-120k-puffs-disposable-vape",
+        "target_url": "https://vapesio.com/utanvetes-vape-a-futarnal",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/qq-bang-150k",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/qq-bang-180k",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/qq-bang-180k",
+        "target_url": "https://vapesio.com/qq-bang-100-120-150-180",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/qq-bang-180k",
+        "target_url": "https://vapesio.com/utanvetes-vape-a-futarnal",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/qq-bang-200k-puffs",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/qq-bang-500k-dsk093",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/solaris-champagne-vape-30000",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/solaris-champagne-vape-30000",
+        "target_url": "https://vapesio.com/utanvetes-vape-a-futarnal",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/solaris-tequila-don-leon-1942-30k",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/product/solaris-tequila-don-leon-1942-30k",
+        "target_url": "https://vapesio.com/utanvetes-vape-a-futarnal",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/puff-slukk-k-dobozon",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/rendeles-kovetes",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/rendeleskovetes-hol-nezed-a-statuszt",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/rendeleskovetes-hol-nezed-a-statuszt",
+        "target_url": "https://vapesio.com/utanvetes-vape-a-futarnal",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/rolunk",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/shop",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/shop?on_sale=1",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/switch-duo-vs-twins-35k-vagy-50k-vapesio",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/telep-vagy-liquid-fogy-el-eldobhato-vape-vapesio",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/type-c-toltes-eldobhato-vape",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/vape-izvaltas-gombbal",
+        "target_url": "https://vapesio.com/bang-leader-stoll-120k-300k-350k",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/vape-izvaltas-gombbal",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/vape-tarolas-fagyvedelem",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/visszakuldes",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      },
+      {
+        "source_url": "https://vapesio.com/viszontelado-nagyker-mit-kerj-elobb",
+        "target_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "status": 404
+      }
+    ],
+    "orphan_urls": [],
+    "orphans_verified": false,
+    "unverified_orphan_candidates": [
+      "https://vapesio.com/0-nikotin-eldobhato-vape-hol-van-a-lapon-vapesio",
+      "https://vapesio.com/airmez-fox-120k-vagy-xbeats-40k",
+      "https://vapesio.com/bang-leader-450k-15-iz-450-000-slukk-kinek-erdemes",
+      "https://vapesio.com/bang-leader-85k-kinek-erdemes-es-miben-mas-mint-a-80k",
+      "https://vapesio.com/category/akciok",
+      "https://vapesio.com/category/osszehasonlitas",
+      "https://vapesio.com/category/uncategorized",
+      "https://vapesio.com/category/utmutatok",
+      "https://vapesio.com/checkout",
+      "https://vapesio.com/dual-vs-ice-cool-850-mah-50-ml-vagy-jeg-vapesio",
+      "https://vapesio.com/eldobhato-vape-tarolasa-meddig-marad-jo",
+      "https://vapesio.com/fox-120k-vs-blaze-60k-4-az-1-ben",
+      "https://vapesio.com/fox-vs-xbeats-kamra-vagy-fulhallgato-vapesio",
+      "https://vapesio.com/iz-csaladok-eldobhato-vape",
+      "https://vapesio.com/izvaltas-keveredes-nelkul-elso-tiz-perc-vapesio",
+      "https://vapesio.com/jeges-iz-nem-hutes-ice-a-listan-vapesio",
+      "https://vapesio.com/ket-legend-ot-tartaly-vagy-56-ml-vapesio",
+      "https://vapesio.com/kontakt",
+      "https://vapesio.com/leader-450k-vs-stoll-350k-15-iz-vagy-8-kamra-vapesio",
+      "https://vapesio.com/marka/airmez",
+      "https://vapesio.com/marka/bang",
+      "https://vapesio.com/marka/bang-king",
+      "https://vapesio.com/marka/merry-mi",
+      "https://vapesio.com/marka/merrymi",
+      "https://vapesio.com/marka/qq-bang",
+      "https://vapesio.com/melyik-eldobhato-vape-illik-a-napodhoz-vapesio",
+      "https://vapesio.com/product-category/hiphop",
+      "https://vapesio.com/product-category/merry-mi",
+      "https://vapesio.com/product-category/puff-20-40",
+      "https://vapesio.com/product-category/puff-20-40/puff-25k",
+      "https://vapesio.com/product-category/puff-20-40/puff-30k",
+      "https://vapesio.com/product-category/puff-20-40/puff-35k",
+      "https://vapesio.com/product-category/puff-20-40/puff-40k",
+      "https://vapesio.com/product-category/puff-40-80",
+      "https://vapesio.com/product-category/puff-40-80/puff-45k",
+      "https://vapesio.com/product-category/puff-40-80/puff-50k",
+      "https://vapesio.com/product-category/puff-40-80/puff-60k",
+      "https://vapesio.com/product-category/puff-40-80/puff-80k",
+      "https://vapesio.com/product-category/puff-80",
+      "https://vapesio.com/product-category/puff-80/puff-100k",
+      "https://vapesio.com/product-category/puff-80/puff-120k",
+      "https://vapesio.com/product-category/puff-80/puff-150k",
+      "https://vapesio.com/product-category/puff-80/vakdoboz",
+      "https://vapesio.com/product-category/puff-9-20",
+      "https://vapesio.com/product-category/puff-9-20/puff-12k",
+      "https://vapesio.com/product-category/puff-9-20/puff-15k",
+      "https://vapesio.com/product-category/puff-9-20/puff-20k",
+      "https://vapesio.com/product-category/puff-9-20/puff-9k",
+      "https://vapesio.com/qq-bang-100k-vagy-150k-melyiket-valaszd",
+      "https://vapesio.com/solaris-champagne-vagy-tequila-don-leon-1942",
+      "https://vapesio.com/stoll-300k-vs-blaze-200k-kabel-vagy-forgo-vapesio",
+      "https://vapesio.com/tag/10000",
+      "https://vapesio.com/tag/100k",
+      "https://vapesio.com/tag/101",
+      "https://vapesio.com/tag/12000",
+      "https://vapesio.com/tag/120k",
+      "https://vapesio.com/tag/140k",
+      "https://vapesio.com/tag/15-iz",
+      "https://vapesio.com/tag/150k",
+      "https://vapesio.com/tag/18",
+      "https://vapesio.com/tag/180k",
+      "https://vapesio.com/tag/2",
+      "https://vapesio.com/tag/2-az-1-ben",
+      "https://vapesio.com/tag/20-mg-ml",
+      "https://vapesio.com/tag/20000",
+      "https://vapesio.com/tag/200k",
+      "https://vapesio.com/tag/203",
+      "https://vapesio.com/tag/3-az-1-ben",
+      "https://vapesio.com/tag/300k",
+      "https://vapesio.com/tag/30k",
+      "https://vapesio.com/tag/3300",
+      "https://vapesio.com/tag/350k",
+      "https://vapesio.com/tag/35k",
+      "https://vapesio.com/tag/4-az-1-ben",
+      "https://vapesio.com/tag/4-iz",
+      "https://vapesio.com/tag/4000",
+      "https://vapesio.com/tag/40k",
+      "https://vapesio.com/tag/44000",
+      "https://vapesio.com/tag/450k",
+      "https://vapesio.com/tag/450k-vape",
+      "https://vapesio.com/tag/48-ora",
+      "https://vapesio.com/tag/50k",
+      "https://vapesio.com/tag/6-az-1-ben",
+      "https://vapesio.com/tag/60k",
+      "https://vapesio.com/tag/8-az-1-ben",
+      "https://vapesio.com/tag/8-iz",
+      "https://vapesio.com/tag/8000",
+      "https://vapesio.com/tag/80k",
+      "https://vapesio.com/tag/85k",
+      "https://vapesio.com/tag/afa",
+      "https://vapesio.com/tag/airmez",
+      "https://vapesio.com/tag/ajandek",
+      "https://vapesio.com/tag/akcio",
+      "https://vapesio.com/tag/akkumulator",
+      "https://vapesio.com/tag/ar",
+      "https://vapesio.com/tag/ar-ertek",
+      "https://vapesio.com/tag/aszf",
+      "https://vapesio.com/tag/athuzott-ar",
+      "https://vapesio.com/tag/b2b",
+      "https://vapesio.com/tag/bang",
+      "https://vapesio.com/tag/bang-blaze",
+      "https://vapesio.com/tag/bang-king",
+      "https://vapesio.com/tag/bang-king-switch-duo",
+      "https://vapesio.com/tag/bang-leader",
+      "https://vapesio.com/tag/bang-leader-450k",
+      "https://vapesio.com/tag/bang-leader-stoll",
+      "https://vapesio.com/tag/blaze",
+      "https://vapesio.com/tag/bluetooth",
+      "https://vapesio.com/tag/budapest",
+      "https://vapesio.com/tag/champagne",
+      "https://vapesio.com/tag/cimke",
+      "https://vapesio.com/tag/city",
+      "https://vapesio.com/tag/cod",
+      "https://vapesio.com/tag/csomagolas",
+      "https://vapesio.com/tag/darabszam",
+      "https://vapesio.com/tag/debrecen",
+      "https://vapesio.com/tag/diszkret",
+      "https://vapesio.com/tag/don-leon-1942",
+      "https://vapesio.com/tag/dontes",
+      "https://vapesio.com/tag/dual-flavor",
+      "https://vapesio.com/tag/e-cigaretta",
+      "https://vapesio.com/tag/edes",
+      "https://vapesio.com/tag/egyizu",
+      "https://vapesio.com/tag/eldobhato",
+      "https://vapesio.com/tag/eldobhato-vape",
+      "https://vapesio.com/tag/eldobhato-vape-ar",
+      "https://vapesio.com/tag/eldobhato-vape-csomag",
+      "https://vapesio.com/tag/eldobhato-vape-iz",
+      "https://vapesio.com/tag/eldobhato-vape-vasarlas-magyarorszagon",
+      "https://vapesio.com/tag/elorendeles",
+      "https://vapesio.com/tag/elso-hasznalat",
+      "https://vapesio.com/tag/eltarthatosag",
+      "https://vapesio.com/tag/ertekeles",
+      "https://vapesio.com/tag/eu-raktar",
+      "https://vapesio.com/tag/fagy",
+      "https://vapesio.com/tag/fagyvedelem",
+      "https://vapesio.com/tag/fizetes",
+      "https://vapesio.com/tag/fox",
+      "https://vapesio.com/tag/fox-120k",
+      "https://vapesio.com/tag/futar",
+      "https://vapesio.com/tag/gomb",
+      "https://vapesio.com/tag/gyik",
+      "https://vapesio.com/tag/gyumolcs",
+      "https://vapesio.com/tag/hardver",
+      "https://vapesio.com/tag/harom-iz",
+      "https://vapesio.com/tag/hazhozszallitas",
+      "https://vapesio.com/tag/hiany",
+      "https://vapesio.com/tag/hutes",
+      "https://vapesio.com/tag/ice-cool",
+      "https://vapesio.com/tag/iz",
+      "https://vapesio.com/tag/izcsalad",
+      "https://vapesio.com/tag/izek",
+      "https://vapesio.com/tag/izvaltas",
+      "https://vapesio.com/tag/jeges",
+      "https://vapesio.com/tag/k",
+      "https://vapesio.com/tag/keszlet",
+      "https://vapesio.com/tag/ket-darab",
+      "https://vapesio.com/tag/ketizu",
+      "https://vapesio.com/tag/king",
+      "https://vapesio.com/tag/koltsegvetes",
+      "https://vapesio.com/tag/kosar",
+      "https://vapesio.com/tag/kovetes",
+      "https://vapesio.com/tag/kovetkezo-vape",
+      "https://vapesio.com/tag/leader",
+      "https://vapesio.com/tag/legend",
+      "https://vapesio.com/tag/lemondas",
+      "https://vapesio.com/tag/lengyelorszag",
+      "https://vapesio.com/tag/liquid",
+      "https://vapesio.com/tag/magyarorszag",
+      "https://vapesio.com/tag/mah",
+      "https://vapesio.com/tag/meddig-tart",
+      "https://vapesio.com/tag/megeri-e",
+      "https://vapesio.com/tag/melyik-vape",
+      "https://vapesio.com/tag/mentol",
+      "https://vapesio.com/tag/merry-mi",
+      "https://vapesio.com/tag/mesh",
+      "https://vapesio.com/tag/mindennapi-hasznalat",
+      "https://vapesio.com/tag/minimum-2-db",
+      "https://vapesio.com/tag/ml",
+      "https://vapesio.com/tag/modellnev",
+      "https://vapesio.com/tag/modellvalasztas",
+      "https://vapesio.com/tag/multi",
+      "https://vapesio.com/tag/multi-flavor",
+      "https://vapesio.com/tag/mystery-box",
+      "https://vapesio.com/tag/nagyker",
+      "https://vapesio.com/tag/naptar",
+      "https://vapesio.com/tag/nem-ad-gozt",
+      "https://vapesio.com/tag/nikotin",
+      "https://vapesio.com/tag/olcso",
+      "https://vapesio.com/tag/osszehasonlitas",
+      "https://vapesio.com/tag/paros-ajanlat",
+      "https://vapesio.com/tag/puff",
+      "https://vapesio.com/tag/qq-bang",
+      "https://vapesio.com/tag/reklamacio",
+      "https://vapesio.com/tag/rendeles",
+      "https://vapesio.com/tag/serult",
+      "https://vapesio.com/tag/shisha",
+      "https://vapesio.com/tag/slukk",
+      "https://vapesio.com/tag/slukkszam",
+      "https://vapesio.com/tag/solaris",
+      "https://vapesio.com/tag/starry",
+      "https://vapesio.com/tag/statusz",
+      "https://vapesio.com/tag/stoll",
+      "https://vapesio.com/tag/stoll-300k",
+      "https://vapesio.com/tag/szallitas",
+      "https://vapesio.com/tag/szamla",
+      "https://vapesio.com/tag/szeged",
+      "https://vapesio.com/tag/szivargas",
+      "https://vapesio.com/tag/tarolas",
+      "https://vapesio.com/tag/tartam",
+      "https://vapesio.com/tag/tequila",
+      "https://vapesio.com/tag/terkep",
+      "https://vapesio.com/tag/termeklap",
+      "https://vapesio.com/tag/toltes",
+      "https://vapesio.com/tag/triple",
+      "https://vapesio.com/tag/triple-85k",
+      "https://vapesio.com/tag/twins",
+      "https://vapesio.com/tag/type-c",
+      "https://vapesio.com/tag/uj-termek",
+      "https://vapesio.com/tag/utanvet",
+      "https://vapesio.com/tag/utmutato",
+      "https://vapesio.com/tag/uzemmod",
+      "https://vapesio.com/tag/vakdoboz",
+      "https://vapesio.com/tag/valasztas",
+      "https://vapesio.com/tag/vape",
+      "https://vapesio.com/tag/vape-rendeles",
+      "https://vapesio.com/tag/vape-tarolas",
+      "https://vapesio.com/tag/vape-ujrarendeles",
+      "https://vapesio.com/tag/vapesio",
+      "https://vapesio.com/tag/vasarlas",
+      "https://vapesio.com/tag/velemeny",
+      "https://vapesio.com/tag/villog",
+      "https://vapesio.com/tag/visszakuldes",
+      "https://vapesio.com/tag/visszautasitas",
+      "https://vapesio.com/tag/viszontelado",
+      "https://vapesio.com/tag/xbeats",
+      "https://vapesio.com/tizenket-iz-ice-cool-vagy-switch-duo-vapesio"
+    ],
+    "uncrawled_sitemap_urls": [
+      "https://vapesio.com/0-nikotin-eldobhato-vape-hol-van-a-lapon-vapesio",
+      "https://vapesio.com/101-es-203-hogyan-szamolj-a-kosarban",
+      "https://vapesio.com/18-szamla-es-afa-mit-kerdeznek-a-kuszobon",
+      "https://vapesio.com/4-8-iz-egy-gepben-fox-stoll-vagy-king",
+      "https://vapesio.com/450k-megeri-e-mikor-a-bang-leader-450k",
+      "https://vapesio.com/450k-vape-bang-leader",
+      "https://vapesio.com/60k-nem-darabszam-kosar-nem-slukk-vapesio",
+      "https://vapesio.com/8-000-10-000-ft-mit-vegyel-ket-darabbal",
+      "https://vapesio.com/80k-150k-vagy-350k-harom-gep-majdnem-ugyanaz-az-ar",
+      "https://vapesio.com/airmez-fox-120k-vagy-xbeats-40k",
+      "https://vapesio.com/airmez-fox-vs-legend-120k-4-kamra-vagy-5-halo",
+      "https://vapesio.com/allithato-legaramlas-fox-city-shisha-vapesio",
+      "https://vapesio.com/athuzott-6799-fox-es-stoll",
+      "https://vapesio.com/bang-blaze-60k-200k-starry-vagy-shisha",
+      "https://vapesio.com/bang-blaze-starry-50k-3-uzemmod",
+      "https://vapesio.com/bang-king-ice-cool-50k-allithato-hutes",
+      "https://vapesio.com/bang-leader-450k-15-iz-450-000-slukk-kinek-erdemes",
+      "https://vapesio.com/bang-leader-80k-ar-harom-iz-es-mikor-ne-az-85k-t-vedd",
+      "https://vapesio.com/bang-leader-85k-kinek-erdemes-es-miben-mas-mint-a-80k",
+      "https://vapesio.com/bang-leader-stoll-120k-300k-vagy-350k",
+      "https://vapesio.com/bang-leader-vagy-king-legend-blaze-vapesio",
+      "https://vapesio.com/bang-legend-120k-vagy-140k-melyiket",
+      "https://vapesio.com/bang-terkep-leader-blaze-king-stoll",
+      "https://vapesio.com/category/akciok",
+      "https://vapesio.com/category/osszehasonlitas",
+      "https://vapesio.com/category/uncategorized",
+      "https://vapesio.com/category/utmutatok",
+      "https://vapesio.com/checkout",
+      "https://vapesio.com/diszkret-csomagolas-mit-lat-a-futar",
+      "https://vapesio.com/dual-vs-ice-cool-850-mah-50-ml-vagy-jeg-vapesio",
+      "https://vapesio.com/egett-iz-eldobhato-vape-olaj-halo-ho-vapesio",
+      "https://vapesio.com/egy-nev-tobb-gep",
+      "https://vapesio.com/egyizu-vape-qq-bang-vagy-solaris",
+      "https://vapesio.com/eldobhato-vape-csomag-ket-darab-paros",
+      "https://vapesio.com/eldobhato-vape-szivarog",
+      "https://vapesio.com/eldobhato-vape-tarolasa-meddig-marad-jo",
+      "https://vapesio.com/eldobhato-vape-vasarlas-magyarorszagon-hol-kezdd",
+      "https://vapesio.com/elorendeles-mennyi-ido-es-lehet-e-lemondani",
+      "https://vapesio.com/elorendeles-nincs-raktaron",
+      "https://vapesio.com/elorendeles-vagy-keszlet-melyiket-pipald",
+      "https://vapesio.com/elso-nap-eldobhato-vape",
+      "https://vapesio.com/eu-raktarbol-magyarorszagra-mennyi-ido-mennyi-a-szallitas",
+      "https://vapesio.com/fox-120k-vs-blaze-60k-4-az-1-ben",
+      "https://vapesio.com/fox-vs-xbeats-kamra-vagy-fulhallgato-vapesio",
+      "https://vapesio.com/gyik-fizetes-szallitas-18-reklamacio-a-vapesion",
+      "https://vapesio.com/hogyan-valassz-king-50k-t-a-vapesional",
+      "https://vapesio.com/ice-cool-vs-starry-50k-5-jeg-vagy-3-mod-vapesio",
+      "https://vapesio.com/iz-csaladok-eldobhato-vape",
+      "https://vapesio.com/iztipusok-jeges-gyumolcs-edes-hogyan-valassz",
+      "https://vapesio.com/izvaltas-keveredes-nelkul-elso-tiz-perc-vapesio",
+      "https://vapesio.com/jeges-iz-nem-hutes-ice-a-listan-vapesio",
+      "https://vapesio.com/ket-legend-ot-tartaly-vagy-56-ml-vapesio",
+      "https://vapesio.com/ket-reteg-hardver-liquid",
+      "https://vapesio.com/kontakt",
+      "https://vapesio.com/leader-450k-vs-stoll-350k-15-iz-vagy-8-kamra-vapesio",
+      "https://vapesio.com/marka/airmez",
+      "https://vapesio.com/marka/bang",
+      "https://vapesio.com/marka/bang-king",
+      "https://vapesio.com/marka/merry-mi",
+      "https://vapesio.com/marka/merrymi",
+      "https://vapesio.com/marka/qq-bang",
+      "https://vapesio.com/meddig-tart-az-eldobhato-vape",
+      "https://vapesio.com/meddig-tart-az-eldobhato-vape-a-cimke-k-ja-utan",
+      "https://vapesio.com/mekkora-eldobhato-vape-kell",
+      "https://vapesio.com/melyik-eldobhato-vape-dontesi-terkep-a-vapesion",
+      "https://vapesio.com/melyik-eldobhato-vape-illik-a-napodhoz-vapesio",
+      "https://vapesio.com/minimum-2-db-miert-nem-zar-egy-darabbal-a-kosar",
+      "https://vapesio.com/nyolc-igeny-nyolc-nyertes",
+      "https://vapesio.com/ot-csillag-nulla-velemeny",
+      "https://vapesio.com/product-category/hiphop",
+      "https://vapesio.com/product-category/merry-mi",
+      "https://vapesio.com/product-category/puff-20-40",
+      "https://vapesio.com/product-category/puff-20-40/puff-25k",
+      "https://vapesio.com/product-category/puff-20-40/puff-30k",
+      "https://vapesio.com/product-category/puff-20-40/puff-35k",
+      "https://vapesio.com/product-category/puff-20-40/puff-40k",
+      "https://vapesio.com/product-category/puff-40-80",
+      "https://vapesio.com/product-category/puff-40-80/puff-45k",
+      "https://vapesio.com/product-category/puff-40-80/puff-50k",
+      "https://vapesio.com/product-category/puff-40-80/puff-60k",
+      "https://vapesio.com/product-category/puff-40-80/puff-80k",
+      "https://vapesio.com/product-category/puff-80",
+      "https://vapesio.com/product-category/puff-80/puff-100k",
+      "https://vapesio.com/product-category/puff-80/puff-120k",
+      "https://vapesio.com/product-category/puff-80/puff-150k",
+      "https://vapesio.com/product-category/puff-80/vakdoboz",
+      "https://vapesio.com/product-category/puff-9-20",
+      "https://vapesio.com/product-category/puff-9-20/puff-12k",
+      "https://vapesio.com/product-category/puff-9-20/puff-15k",
+      "https://vapesio.com/product-category/puff-9-20/puff-20k",
+      "https://vapesio.com/product-category/puff-9-20/puff-9k",
+      "https://vapesio.com/product-category/solaris-vape",
+      "https://vapesio.com/qq-bang-100k-120k-150k-vagy-180k",
+      "https://vapesio.com/qq-bang-100k-vagy-150k-melyiket-valaszd",
+      "https://vapesio.com/qq-bang-120k-nagy-kapacitas-friss-izek-es-ujratoltheto-kenyelem",
+      "https://vapesio.com/qqbang-a-vapesional-100k-tol-180k-ig",
+      "https://vapesio.com/reklamacio-48-ora-serult-vagy-hianyos-csomag",
+      "https://vapesio.com/solaris-champagne-vagy-tequila-don-leon-1942",
+      "https://vapesio.com/stoll-300k-vs-blaze-200k-kabel-vagy-forgo-vapesio",
+      "https://vapesio.com/szallitas-3-300-ft-vagy-ingyen-a-44-000-ft-kuszob",
+      "https://vapesio.com/tag/10000",
+      "https://vapesio.com/tag/100k",
+      "https://vapesio.com/tag/101",
+      "https://vapesio.com/tag/12000",
+      "https://vapesio.com/tag/120k",
+      "https://vapesio.com/tag/140k",
+      "https://vapesio.com/tag/15-iz",
+      "https://vapesio.com/tag/150k",
+      "https://vapesio.com/tag/18",
+      "https://vapesio.com/tag/180k",
+      "https://vapesio.com/tag/2",
+      "https://vapesio.com/tag/2-az-1-ben",
+      "https://vapesio.com/tag/20-mg-ml",
+      "https://vapesio.com/tag/20000",
+      "https://vapesio.com/tag/200k",
+      "https://vapesio.com/tag/203",
+      "https://vapesio.com/tag/3-az-1-ben",
+      "https://vapesio.com/tag/300k",
+      "https://vapesio.com/tag/30k",
+      "https://vapesio.com/tag/3300",
+      "https://vapesio.com/tag/350k",
+      "https://vapesio.com/tag/35k",
+      "https://vapesio.com/tag/4-az-1-ben",
+      "https://vapesio.com/tag/4-iz",
+      "https://vapesio.com/tag/4000",
+      "https://vapesio.com/tag/40k",
+      "https://vapesio.com/tag/44000",
+      "https://vapesio.com/tag/450k",
+      "https://vapesio.com/tag/450k-vape",
+      "https://vapesio.com/tag/48-ora",
+      "https://vapesio.com/tag/50k",
+      "https://vapesio.com/tag/6-az-1-ben",
+      "https://vapesio.com/tag/60k",
+      "https://vapesio.com/tag/8-az-1-ben",
+      "https://vapesio.com/tag/8-iz",
+      "https://vapesio.com/tag/8000",
+      "https://vapesio.com/tag/80k",
+      "https://vapesio.com/tag/85k",
+      "https://vapesio.com/tag/afa",
+      "https://vapesio.com/tag/airmez",
+      "https://vapesio.com/tag/ajandek",
+      "https://vapesio.com/tag/akcio",
+      "https://vapesio.com/tag/akkumulator",
+      "https://vapesio.com/tag/ar",
+      "https://vapesio.com/tag/ar-ertek",
+      "https://vapesio.com/tag/aszf",
+      "https://vapesio.com/tag/athuzott-ar",
+      "https://vapesio.com/tag/b2b",
+      "https://vapesio.com/tag/bang",
+      "https://vapesio.com/tag/bang-blaze",
+      "https://vapesio.com/tag/bang-king",
+      "https://vapesio.com/tag/bang-king-switch-duo",
+      "https://vapesio.com/tag/bang-leader",
+      "https://vapesio.com/tag/bang-leader-450k",
+      "https://vapesio.com/tag/bang-leader-stoll",
+      "https://vapesio.com/tag/blaze",
+      "https://vapesio.com/tag/bluetooth",
+      "https://vapesio.com/tag/budapest",
+      "https://vapesio.com/tag/champagne",
+      "https://vapesio.com/tag/cimke",
+      "https://vapesio.com/tag/city",
+      "https://vapesio.com/tag/cod",
+      "https://vapesio.com/tag/csomagolas",
+      "https://vapesio.com/tag/darabszam",
+      "https://vapesio.com/tag/debrecen",
+      "https://vapesio.com/tag/diszkret",
+      "https://vapesio.com/tag/don-leon-1942",
+      "https://vapesio.com/tag/dontes",
+      "https://vapesio.com/tag/dual-flavor",
+      "https://vapesio.com/tag/e-cigaretta",
+      "https://vapesio.com/tag/edes",
+      "https://vapesio.com/tag/egyizu",
+      "https://vapesio.com/tag/eldobhato",
+      "https://vapesio.com/tag/eldobhato-vape",
+      "https://vapesio.com/tag/eldobhato-vape-ar",
+      "https://vapesio.com/tag/eldobhato-vape-csomag",
+      "https://vapesio.com/tag/eldobhato-vape-iz",
+      "https://vapesio.com/tag/eldobhato-vape-vasarlas-magyarorszagon",
+      "https://vapesio.com/tag/elorendeles",
+      "https://vapesio.com/tag/elso-hasznalat",
+      "https://vapesio.com/tag/eltarthatosag",
+      "https://vapesio.com/tag/ertekeles",
+      "https://vapesio.com/tag/eu-raktar",
+      "https://vapesio.com/tag/fagy",
+      "https://vapesio.com/tag/fagyvedelem",
+      "https://vapesio.com/tag/fizetes",
+      "https://vapesio.com/tag/fox",
+      "https://vapesio.com/tag/fox-120k",
+      "https://vapesio.com/tag/futar",
+      "https://vapesio.com/tag/gomb",
+      "https://vapesio.com/tag/gyik",
+      "https://vapesio.com/tag/gyumolcs",
+      "https://vapesio.com/tag/hardver",
+      "https://vapesio.com/tag/harom-iz",
+      "https://vapesio.com/tag/hazhozszallitas",
+      "https://vapesio.com/tag/hiany",
+      "https://vapesio.com/tag/hutes",
+      "https://vapesio.com/tag/ice-cool",
+      "https://vapesio.com/tag/iz",
+      "https://vapesio.com/tag/izcsalad",
+      "https://vapesio.com/tag/izek",
+      "https://vapesio.com/tag/izvaltas",
+      "https://vapesio.com/tag/jeges",
+      "https://vapesio.com/tag/k",
+      "https://vapesio.com/tag/keszlet",
+      "https://vapesio.com/tag/ket-darab",
+      "https://vapesio.com/tag/ketizu",
+      "https://vapesio.com/tag/king",
+      "https://vapesio.com/tag/koltsegvetes",
+      "https://vapesio.com/tag/kosar",
+      "https://vapesio.com/tag/kovetes",
+      "https://vapesio.com/tag/kovetkezo-vape",
+      "https://vapesio.com/tag/leader",
+      "https://vapesio.com/tag/legend",
+      "https://vapesio.com/tag/lemondas",
+      "https://vapesio.com/tag/lengyelorszag",
+      "https://vapesio.com/tag/liquid",
+      "https://vapesio.com/tag/magyarorszag",
+      "https://vapesio.com/tag/mah",
+      "https://vapesio.com/tag/meddig-tart",
+      "https://vapesio.com/tag/megeri-e",
+      "https://vapesio.com/tag/melyik-vape",
+      "https://vapesio.com/tag/mentol",
+      "https://vapesio.com/tag/merry-mi",
+      "https://vapesio.com/tag/mesh",
+      "https://vapesio.com/tag/mindennapi-hasznalat",
+      "https://vapesio.com/tag/minimum-2-db",
+      "https://vapesio.com/tag/ml",
+      "https://vapesio.com/tag/modellnev",
+      "https://vapesio.com/tag/modellvalasztas",
+      "https://vapesio.com/tag/multi",
+      "https://vapesio.com/tag/multi-flavor",
+      "https://vapesio.com/tag/mystery-box",
+      "https://vapesio.com/tag/nagyker",
+      "https://vapesio.com/tag/naptar",
+      "https://vapesio.com/tag/nem-ad-gozt",
+      "https://vapesio.com/tag/nikotin",
+      "https://vapesio.com/tag/olcso",
+      "https://vapesio.com/tag/osszehasonlitas",
+      "https://vapesio.com/tag/paros-ajanlat",
+      "https://vapesio.com/tag/puff",
+      "https://vapesio.com/tag/qq-bang",
+      "https://vapesio.com/tag/reklamacio",
+      "https://vapesio.com/tag/rendeles",
+      "https://vapesio.com/tag/serult",
+      "https://vapesio.com/tag/shisha",
+      "https://vapesio.com/tag/slukk",
+      "https://vapesio.com/tag/slukkszam",
+      "https://vapesio.com/tag/solaris",
+      "https://vapesio.com/tag/starry",
+      "https://vapesio.com/tag/statusz",
+      "https://vapesio.com/tag/stoll",
+      "https://vapesio.com/tag/stoll-300k",
+      "https://vapesio.com/tag/szallitas",
+      "https://vapesio.com/tag/szamla",
+      "https://vapesio.com/tag/szeged",
+      "https://vapesio.com/tag/szivargas",
+      "https://vapesio.com/tag/tarolas",
+      "https://vapesio.com/tag/tartam",
+      "https://vapesio.com/tag/tequila",
+      "https://vapesio.com/tag/terkep",
+      "https://vapesio.com/tag/termeklap",
+      "https://vapesio.com/tag/toltes",
+      "https://vapesio.com/tag/triple",
+      "https://vapesio.com/tag/triple-85k",
+      "https://vapesio.com/tag/twins",
+      "https://vapesio.com/tag/type-c",
+      "https://vapesio.com/tag/uj-termek",
+      "https://vapesio.com/tag/utanvet",
+      "https://vapesio.com/tag/utmutato",
+      "https://vapesio.com/tag/uzemmod",
+      "https://vapesio.com/tag/vakdoboz",
+      "https://vapesio.com/tag/valasztas",
+      "https://vapesio.com/tag/vape",
+      "https://vapesio.com/tag/vape-rendeles",
+      "https://vapesio.com/tag/vape-tarolas",
+      "https://vapesio.com/tag/vape-ujrarendeles",
+      "https://vapesio.com/tag/vapesio",
+      "https://vapesio.com/tag/vasarlas",
+      "https://vapesio.com/tag/velemeny",
+      "https://vapesio.com/tag/villog",
+      "https://vapesio.com/tag/visszakuldes",
+      "https://vapesio.com/tag/visszautasitas",
+      "https://vapesio.com/tag/viszontelado",
+      "https://vapesio.com/tag/xbeats",
+      "https://vapesio.com/termeklap-szotar-mah-ml-ohm-mesh-vapesio",
+      "https://vapesio.com/tizenket-iz-ice-cool-vagy-switch-duo-vapesio",
+      "https://vapesio.com/utanvet-visszautasitas-mi-tortenik-ha-nem-veszed-at",
+      "https://vapesio.com/utanvetes-vape-a-penz-a-futarnal-esedekes-nem-a-kosarnal",
+      "https://vapesio.com/vakdoboz-3800-ft",
+      "https://vapesio.com/vakdoboz-vagy-sajat-iz-mikor-melyiket",
+      "https://vapesio.com/vape-rendeles-magyarorszag",
+      "https://vapesio.com/zsebben-eldobhato-vape-116-g-palack-stoll"
+    ],
+    "ai_directive_pages": [],
+    "top_linked_pages": [
+      {
+        "url": "https://vapesio.com/cdn-cgi/l/email-protection",
+        "inlinks": 116
+      },
+      {
+        "url": "https://vapesio.com/",
+        "inlinks": 115
+      },
+      {
+        "url": "https://vapesio.com/adatvedelem",
+        "inlinks": 115
+      },
+      {
+        "url": "https://vapesio.com/aszf",
+        "inlinks": 115
+      },
+      {
+        "url": "https://vapesio.com/cart",
+        "inlinks": 115
+      },
+      {
+        "url": "https://vapesio.com/cikkek",
+        "inlinks": 115
+      },
+      {
+        "url": "https://vapesio.com/egyuttmukodes",
+        "inlinks": 115
+      },
+      {
+        "url": "https://vapesio.com/egyuttmukodes?lap=rolunk",
+        "inlinks": 115
+      },
+      {
+        "url": "https://vapesio.com/gyik",
+        "inlinks": 115
+      },
+      {
+        "url": "https://vapesio.com/kapcsolat",
+        "inlinks": 115
+      }
+    ],
+    "least_linked_pages": [
+      {
+        "url": "https://vapesio.com/bang-king-melyik-modell-a-listan",
+        "inlinks": 1
+      },
+      {
+        "url": "https://vapesio.com/cikkek/page/2",
+        "inlinks": 1
+      },
+      {
+        "url": "https://vapesio.com/switch-duo-vs-twins-35k-vagy-50k-vapesio",
+        "inlinks": 1
+      },
+      {
+        "url": "https://vapesio.com/bang-leader-stoll-300k-melyiket",
+        "inlinks": 2
+      },
+      {
+        "url": "https://vapesio.com/cikkek/page/5",
+        "inlinks": 2
+      },
+      {
+        "url": "https://vapesio.com/10-1-ajandek-szallitas-44000",
+        "inlinks": 3
+      },
+      {
+        "url": "https://vapesio.com/12-000-20-000-ft-harom-negy-darab-tipp",
+        "inlinks": 3
+      },
+      {
+        "url": "https://vapesio.com/athuzott-ar-vape",
+        "inlinks": 3
+      },
+      {
+        "url": "https://vapesio.com/bang-blaze-200k",
+        "inlinks": 3
+      },
+      {
+        "url": "https://vapesio.com/bang-blaze-shisha-40k",
+        "inlinks": 3
+      }
+    ]
+  },
+  "pages": [
+    {
+      "url": "https://vapesio.com/",
+      "final_url": "https://vapesio.com/",
+      "status": 200,
+      "depth": 0,
+      "redirect_hops": 0,
+      "title": "Vapesio | Magyar e-cigaretta web\u00e1ruh\u00e1z \u2013 gyors h\u00e1zhozsz\u00e1ll\u00edt\u00e1s, ut\u00e1nv\u00e9t",
+      "title_len": 71,
+      "meta_description": "Vapesio \u2014 Magyar e-cigaretta web\u00e1ruh\u00e1z. Gyors h\u00e1zhozsz\u00e1ll\u00edt\u00e1s, ut\u00e1nv\u00e9t (COD), EU rakt\u00e1r, garant\u00e1lt min\u0151s\u00e9g. Csak 18+.",
+      "desc_len": 117,
+      "h1": [
+        "Eredeti vape eg\u00e9sz Magyarorsz\u00e1gon"
+      ],
+      "h1_count": 1,
+      "word_count": 1386,
+      "canonical": "https://vapesio.com/",
+      "inlinks": 115,
+      "outlinks": 47,
+      "images_total": 43,
+      "images_missing_alt": 43,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/10-1-ajandek-szallitas-44000",
+      "final_url": "https://vapesio.com/10-1-ajandek-szallitas-44000",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "10 + 1 aj\u00e1nd\u00e9k, sz\u00e1ll\u00edt\u00e1s 44 000 Ft fel\u2026 | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 72,
+      "meta_description": "10 darabn\u00e1l 1 aj\u00e1nd\u00e9k, 20-n\u00e1l 3. A sz\u00e1ll\u00edt\u00e1s 3 300 Ft, 44 000 Ft felett ingyen. Fi\u00f3k n\u00e9lk\u00fcl is rendelhetsz, ut\u00e1nv\u00e9ttel. 18+. \u2014 Vapesio",
+      "desc_len": 134,
+      "h1": [
+        "10 + 1 aj\u00e1nd\u00e9k, sz\u00e1ll\u00edt\u00e1s 44 000 Ft felett ingyen"
+      ],
+      "h1_count": 1,
+      "word_count": 442,
+      "canonical": "https://vapesio.com/10-1-ajandek-szallitas-44000/",
+      "inlinks": 3,
+      "outlinks": 52,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/12-000-20-000-ft-harom-negy-darab-tipp",
+      "final_url": "https://vapesio.com/12-000-20-000-ft-harom-negy-darab-tipp",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "12 000\u201320 000 Ft: h\u00e1rom\u2013n\u00e9gy darab tipp | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 71,
+      "meta_description": "A 12-20 ezer Ft vape keret tipikusan h\u00e1rom\u2013n\u00e9gy darab k [\u2026] \u2014 Vapesio",
+      "desc_len": 69,
+      "h1": [
+        "12 000\u201320 000 Ft: h\u00e1rom\u2013n\u00e9gy darab tipp"
+      ],
+      "h1_count": 1,
+      "word_count": 394,
+      "canonical": "https://vapesio.com/12-000-20-000-ft-harom-negy-darab-tipp/",
+      "inlinks": 3,
+      "outlinks": 54,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/2-6-vagy-8-kamra-melyik-stollt-vedd",
+      "final_url": "https://vapesio.com/2-6-vagy-8-kamra-melyik-stollt-vedd",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "2, 6 vagy 8 kamra: melyik Stollt vedd | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 69,
+      "meta_description": "Nem \u201eegy Stoll\u201d van. A Vapesi\u00f3n\u00e1l h\u00e1rom: k\u00e9t\u00edz\u0171 120K, h [\u2026] \u2014 Vapesio",
+      "desc_len": 69,
+      "h1": [
+        "2, 6 vagy 8 kamra: melyik Stollt vedd"
+      ],
+      "h1_count": 1,
+      "word_count": 575,
+      "canonical": "https://vapesio.com/2-6-vagy-8-kamra-melyik-stollt-vedd/",
+      "inlinks": 32,
+      "outlinks": 49,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/adatvedelem",
+      "final_url": "https://vapesio.com/adatvedelem",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Adatv\u00e9delmi ir\u00e1nyelvek | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 54,
+      "meta_description": "Ez az Adatv\u00e9delmi ir\u00e1nyelvek ismerteti, hogyan kezelj\u00fck [\u2026] \u2014 Vapesio",
+      "desc_len": 69,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 140,
+      "canonical": "https://vapesio.com/adatvedelem/",
+      "inlinks": 115,
+      "outlinks": 36,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/aszf",
+      "final_url": "https://vapesio.com/aszf",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Web\u00e1ruh\u00e1z \u00c1SZF | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 46,
+      "meta_description": "A Vapesio web\u00e1ruh\u00e1z \u00c1ltal\u00e1nos Szerz\u0151d\u00e9si Felt\u00e9telei. 1. [\u2026] \u2014 Vapesio",
+      "desc_len": 69,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 136,
+      "canonical": "https://vapesio.com/aszf/",
+      "inlinks": 115,
+      "outlinks": 35,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/athuzott-ar-vape",
+      "final_url": "https://vapesio.com/athuzott-ar-vape",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "\u00c1th\u00fazott \u00e1r: mit fizetsz val\u00f3j\u00e1ban | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 66,
+      "meta_description": "Az \u00e1th\u00fazott \u00e1r vape a k\u00e1rty\u00e1n a lista\u00e1r; a fizetend\u0151 a [\u2026] \u2014 Vapesio",
+      "desc_len": 68,
+      "h1": [
+        "\u00c1th\u00fazott \u00e1r: mit fizetsz val\u00f3j\u00e1ban"
+      ],
+      "h1_count": 1,
+      "word_count": 349,
+      "canonical": "https://vapesio.com/athuzott-ar-vape/",
+      "inlinks": 3,
+      "outlinks": 48,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/bang-blaze-200k",
+      "final_url": "https://vapesio.com/bang-blaze-200k",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bang Blaze 200K 6 az 1-ben: mikor a nag\u2026 | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 72,
+      "meta_description": "A Bang Blaze 200K hat \u00edz egy testben, nagy Blaze. Mai \u00e1 [\u2026] \u2014 Vapesio",
+      "desc_len": 69,
+      "h1": [
+        "Bang Blaze 200K 6 az 1-ben: mikor a nagy Blaze"
+      ],
+      "h1_count": 1,
+      "word_count": 353,
+      "canonical": "https://vapesio.com/bang-blaze-200k/",
+      "inlinks": 3,
+      "outlinks": 50,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/bang-blaze-shisha-40k",
+      "final_url": "https://vapesio.com/bang-blaze-shisha-40k",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bang Blaze Shisha 40K: shisha-st\u00edlus\u00fa h\u2026 | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 72,
+      "meta_description": "A Blaze Shisha 40K nem a 200K hatos Blaze. Shisha-st\u00edlu [\u2026] \u2014 Vapesio",
+      "desc_len": 69,
+      "h1": [
+        "Bang Blaze Shisha 40K: shisha-st\u00edlus\u00fa h\u00faz\u00e1s"
+      ],
+      "h1_count": 1,
+      "word_count": 374,
+      "canonical": "https://vapesio.com/bang-blaze-shisha-40k/",
+      "inlinks": 3,
+      "outlinks": 48,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/bang-king-city-50k",
+      "final_url": "https://vapesio.com/bang-king-city-50k",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bang King City 50K: miben m\u00e1s, mint a T\u2026 | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 72,
+      "meta_description": "A Bang King City 50K is k\u00e9t\u00edz\u0171, ~50K s\u00e1v \u2014 ez\u00e9rt keveri [\u2026] \u2014 Vapesio",
+      "desc_len": 69,
+      "h1": [
+        "Bang King City 50K: miben m\u00e1s, mint a Twins"
+      ],
+      "h1_count": 1,
+      "word_count": 400,
+      "canonical": "https://vapesio.com/bang-king-city-50k/",
+      "inlinks": 4,
+      "outlinks": 49,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/bang-king-melyik-modell-a-listan",
+      "final_url": "https://vapesio.com/bang-king-melyik-modell-a-listan",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bang King: melyik modell a list\u00e1n | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 65,
+      "meta_description": "Friss\u00edtve 2026. okt\u00f3ber 18+ EU rakt\u00e1r Ut\u00e1nv\u00e9t A \u201eBang K [\u2026] \u2014 Vapesio",
+      "desc_len": 69,
+      "h1": [
+        "Bang King: melyik modell a list\u00e1n"
+      ],
+      "h1_count": 1,
+      "word_count": 728,
+      "canonical": "https://vapesio.com/bang-king-melyik-modell-a-listan/",
+      "inlinks": 1,
+      "outlinks": 57,
+      "images_total": 2,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/bang-king-switch-duo-35k",
+      "final_url": "https://vapesio.com/bang-king-switch-duo-35k",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Switch Duo: a c\u00edm \u00e9s a v\u00e1laszt\u00f3 | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 63,
+      "meta_description": "A Bang King Switch Duo H1-je 0/2/5% nikotint \u00edr; a v\u00e1laszt\u00f3 12 \u00edzp\u00e1r. 35K, 650 mAh, Type-C, 4 200 Ft. 18+. \u2014 Vapesio",
+      "desc_len": 116,
+      "h1": [
+        "Switch Duo: a c\u00edm \u00e9s a v\u00e1laszt\u00f3"
+      ],
+      "h1_count": 1,
+      "word_count": 598,
+      "canonical": "https://vapesio.com/bang-king-switch-duo-35k/",
+      "inlinks": 33,
+      "outlinks": 50,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/bang-king-triple-85k",
+      "final_url": "https://vapesio.com/bang-king-triple-85k",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bang King Triple 85K: h\u00e1rom \u00edz King old\u2026 | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 72,
+      "meta_description": "A Bang King Triple 85K h\u00e1rom \u00edz a King sorban. Nem Bang [\u2026] \u2014 Vapesio",
+      "desc_len": 69,
+      "h1": [
+        "Bang King Triple 85K: h\u00e1rom \u00edz King oldalon"
+      ],
+      "h1_count": 1,
+      "word_count": 342,
+      "canonical": "https://vapesio.com/bang-king-triple-85k/",
+      "inlinks": 3,
+      "outlinks": 50,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/bang-king-twins-50k",
+      "final_url": "https://vapesio.com/bang-king-twins-50k",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bang King Twins 50K: k\u00e9t\u00edz\u0171 alap | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 64,
+      "meta_description": "A Bang King Twins 50K a Vapesi\u00f3n k\u00e9t\u00edz\u0171 King alap: nem [\u2026] \u2014 Vapesio",
+      "desc_len": 68,
+      "h1": [
+        "Bang King Twins 50K: k\u00e9t\u00edz\u0171 alap"
+      ],
+      "h1_count": 1,
+      "word_count": 427,
+      "canonical": "https://vapesio.com/bang-king-twins-50k/",
+      "inlinks": 5,
+      "outlinks": 50,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/bang-leader-stoll-120k-300k-350k",
+      "final_url": "https://vapesio.com/bang-leader-stoll-120k-300k-350k",
+      "status": 404,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": null,
+      "title_len": 0,
+      "meta_description": null,
+      "desc_len": 0,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 0,
+      "canonical": null,
+      "inlinks": 4,
+      "outlinks": 0,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/bang-leader-stoll-300k-melyiket",
+      "final_url": "https://vapesio.com/bang-leader-stoll-300k-melyiket",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bang Leader Stoll 300K: t\u00e9nyleg 350 000? | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 72,
+      "meta_description": "A Stoll 300K lapja \u201eak\u00e1r 350 000 slukkot\u201d is eml\u00edt \u2013 az a 350K adata. A h\u00e1rom Stoll k\u00f6zt a kamrasz\u00e1m d\u00f6nt: 2 / 6 / 8. V\u00e9gigvessz\u00fck, melyiket vedd. 18+. \u2014 Vapesi\u2026",
+      "desc_len": 161,
+      "h1": [
+        "Bang Leader Stoll 300K: t\u00e9nyleg 350 000?"
+      ],
+      "h1_count": 1,
+      "word_count": 851,
+      "canonical": "https://vapesio.com/bang-leader-stoll-300k-melyiket/",
+      "inlinks": 2,
+      "outlinks": 50,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/cart",
+      "final_url": "https://vapesio.com/cart",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Kos\u00e1r | Vapesio",
+      "title_len": 15,
+      "meta_description": "[woocommerce_cart] \u2014 Vapesio",
+      "desc_len": 28,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 35,
+      "canonical": null,
+      "inlinks": 115,
+      "outlinks": 35,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/cdn-cgi/l/email-protection",
+      "final_url": "https://vapesio.com/cdn-cgi/l/email-protection",
+      "status": 404,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": null,
+      "title_len": 0,
+      "meta_description": null,
+      "desc_len": 0,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 0,
+      "canonical": null,
+      "inlinks": 116,
+      "outlinks": 0,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/cikkek",
+      "final_url": "https://vapesio.com/cikkek",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Cikkek: vape \u00fatmutat\u00f3k \u00e9s \u00f6sszehasonl\u00edt\u00e1sok | Vapesio",
+      "title_len": 53,
+      "meta_description": "E-cigaretta web\u00e1ruh\u00e1z | EU rakt\u00e1r \u00b7 ut\u00e1nv\u00e9t \u00b7 18+",
+      "desc_len": 49,
+      "h1": [
+        "Cikkek: eldobhat\u00f3 vape \u00fatmutat\u00f3k \u00e9s \u00f6sszehasonl\u00edt\u00e1sok"
+      ],
+      "h1_count": 1,
+      "word_count": 370,
+      "canonical": "https://vapesio.com/cikkek/",
+      "inlinks": 115,
+      "outlinks": 61,
+      "images_total": 24,
+      "images_missing_alt": 24,
+      "schema_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/cikkek/page/2",
+      "final_url": "https://vapesio.com/cikkek/page/2",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Cikkek: vape \u00fatmutat\u00f3k \u00e9s \u00f6sszehasonl\u00edt\u00e1sok | Vapesio",
+      "title_len": 53,
+      "meta_description": "E-cigaretta web\u00e1ruh\u00e1z | EU rakt\u00e1r \u00b7 ut\u00e1nv\u00e9t \u00b7 18+",
+      "desc_len": 49,
+      "h1": [
+        "Cikkek: eldobhat\u00f3 vape \u00fatmutat\u00f3k \u00e9s \u00f6sszehasonl\u00edt\u00e1sok"
+      ],
+      "h1_count": 1,
+      "word_count": 372,
+      "canonical": "https://vapesio.com/cikkek/page/2/",
+      "inlinks": 1,
+      "outlinks": 62,
+      "images_total": 24,
+      "images_missing_alt": 24,
+      "schema_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/cikkek/page/5",
+      "final_url": "https://vapesio.com/cikkek/page/5",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Cikkek: vape \u00fatmutat\u00f3k \u00e9s \u00f6sszehasonl\u00edt\u00e1sok | Vapesio",
+      "title_len": 53,
+      "meta_description": "E-cigaretta web\u00e1ruh\u00e1z | EU rakt\u00e1r \u00b7 ut\u00e1nv\u00e9t \u00b7 18+",
+      "desc_len": 49,
+      "h1": [
+        "Cikkek: eldobhat\u00f3 vape \u00fatmutat\u00f3k \u00e9s \u00f6sszehasonl\u00edt\u00e1sok"
+      ],
+      "h1_count": 1,
+      "word_count": 159,
+      "canonical": "https://vapesio.com/cikkek/page/5/",
+      "inlinks": 2,
+      "outlinks": 46,
+      "images_total": 7,
+      "images_missing_alt": 7,
+      "schema_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/cookie-szabalyzat",
+      "final_url": "https://vapesio.com/cookie-szabalyzat",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Cookie szab\u00e1lyzat | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 49,
+      "meta_description": "Ez a szab\u00e1lyzat a web\u00e1ruh\u00e1zban haszn\u00e1lt cookie-kra \u00e9s h [\u2026] \u2014 Vapesio",
+      "desc_len": 69,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 91,
+      "canonical": "https://vapesio.com/cookie-szabalyzat/",
+      "inlinks": 3,
+      "outlinks": 36,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/egyuttmukodes",
+      "final_url": "https://vapesio.com/egyuttmukodes",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Egy\u00fcttm\u0171k\u00f6d\u00e9s | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 45,
+      "meta_description": "Viszontelad\u00f3knak \u00e9s boltoknak is sz\u00e1ll\u00edtunk. Kezdhetsz [\u2026] \u2014 Vapesio",
+      "desc_len": 68,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 66,
+      "canonical": "https://vapesio.com/egyuttmukodes/",
+      "inlinks": 115,
+      "outlinks": 43,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/egyuttmukodes?lap=adatvedelem",
+      "final_url": "https://vapesio.com/egyuttmukodes?lap=adatvedelem",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Egy\u00fcttm\u0171k\u00f6d\u00e9s | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 45,
+      "meta_description": "Viszontelad\u00f3knak \u00e9s boltoknak is sz\u00e1ll\u00edtunk. Kezdhetsz [\u2026] \u2014 Vapesio",
+      "desc_len": 68,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 152,
+      "canonical": "https://vapesio.com/egyuttmukodes/",
+      "inlinks": 9,
+      "outlinks": 44,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/egyuttmukodes?lap=aszf",
+      "final_url": "https://vapesio.com/egyuttmukodes?lap=aszf",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Egy\u00fcttm\u0171k\u00f6d\u00e9s | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 45,
+      "meta_description": "Viszontelad\u00f3knak \u00e9s boltoknak is sz\u00e1ll\u00edtunk. Kezdhetsz [\u2026] \u2014 Vapesio",
+      "desc_len": 68,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 147,
+      "canonical": "https://vapesio.com/egyuttmukodes/",
+      "inlinks": 9,
+      "outlinks": 43,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/egyuttmukodes?lap=cookie-szabalyzat",
+      "final_url": "https://vapesio.com/egyuttmukodes?lap=cookie-szabalyzat",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Egy\u00fcttm\u0171k\u00f6d\u00e9s | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 45,
+      "meta_description": "Viszontelad\u00f3knak \u00e9s boltoknak is sz\u00e1ll\u00edtunk. Kezdhetsz [\u2026] \u2014 Vapesio",
+      "desc_len": 68,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 103,
+      "canonical": "https://vapesio.com/egyuttmukodes/",
+      "inlinks": 9,
+      "outlinks": 43,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/egyuttmukodes?lap=gyik",
+      "final_url": "https://vapesio.com/egyuttmukodes?lap=gyik",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Egy\u00fcttm\u0171k\u00f6d\u00e9s | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 45,
+      "meta_description": "Viszontelad\u00f3knak \u00e9s boltoknak is sz\u00e1ll\u00edtunk. Kezdhetsz [\u2026] \u2014 Vapesio",
+      "desc_len": 68,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 221,
+      "canonical": "https://vapesio.com/egyuttmukodes/",
+      "inlinks": 9,
+      "outlinks": 43,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/egyuttmukodes?lap=kapcsolat",
+      "final_url": "https://vapesio.com/egyuttmukodes?lap=kapcsolat",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Egy\u00fcttm\u0171k\u00f6d\u00e9s | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 45,
+      "meta_description": "Viszontelad\u00f3knak \u00e9s boltoknak is sz\u00e1ll\u00edtunk. Kezdhetsz [\u2026] \u2014 Vapesio",
+      "desc_len": 68,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 65,
+      "canonical": "https://vapesio.com/egyuttmukodes/",
+      "inlinks": 9,
+      "outlinks": 43,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/egyuttmukodes?lap=partnereink",
+      "final_url": "https://vapesio.com/egyuttmukodes?lap=partnereink",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Egy\u00fcttm\u0171k\u00f6d\u00e9s | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 45,
+      "meta_description": "Viszontelad\u00f3knak \u00e9s boltoknak is sz\u00e1ll\u00edtunk. Kezdhetsz [\u2026] \u2014 Vapesio",
+      "desc_len": 68,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 129,
+      "canonical": "https://vapesio.com/egyuttmukodes/",
+      "inlinks": 9,
+      "outlinks": 43,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/egyuttmukodes?lap=rendeles-kovetes",
+      "final_url": "https://vapesio.com/egyuttmukodes?lap=rendeles-kovetes",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Egy\u00fcttm\u0171k\u00f6d\u00e9s | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 45,
+      "meta_description": "Viszontelad\u00f3knak \u00e9s boltoknak is sz\u00e1ll\u00edtunk. Kezdhetsz [\u2026] \u2014 Vapesio",
+      "desc_len": 68,
+      "h1": [
+        "Rendel\u00e9s k\u00f6vet\u00e9se"
+      ],
+      "h1_count": 1,
+      "word_count": 41,
+      "canonical": "https://vapesio.com/egyuttmukodes/",
+      "inlinks": 9,
+      "outlinks": 43,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/egyuttmukodes?lap=rolunk",
+      "final_url": "https://vapesio.com/egyuttmukodes?lap=rolunk",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Egy\u00fcttm\u0171k\u00f6d\u00e9s | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 45,
+      "meta_description": "Viszontelad\u00f3knak \u00e9s boltoknak is sz\u00e1ll\u00edtunk. Kezdhetsz [\u2026] \u2014 Vapesio",
+      "desc_len": 68,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 224,
+      "canonical": "https://vapesio.com/egyuttmukodes/",
+      "inlinks": 115,
+      "outlinks": 43,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/egyuttmukodes?lap=visszakuldes",
+      "final_url": "https://vapesio.com/egyuttmukodes?lap=visszakuldes",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Egy\u00fcttm\u0171k\u00f6d\u00e9s | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 45,
+      "meta_description": "Viszontelad\u00f3knak \u00e9s boltoknak is sz\u00e1ll\u00edtunk. Kezdhetsz [\u2026] \u2014 Vapesio",
+      "desc_len": 68,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 97,
+      "canonical": "https://vapesio.com/egyuttmukodes/",
+      "inlinks": 9,
+      "outlinks": 43,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/eldobhato-e-cigaretta-vagy-vape",
+      "final_url": "https://vapesio.com/eldobhato-e-cigaretta-vagy-vape",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Eldobhat\u00f3 e-cigaretta vagy vape? | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 64,
+      "meta_description": "Az eldobhat\u00f3 e-cigaretta \u00e9s a vape ugyanaz a term\u00e9kk\u00f6r. Mit jelentenek a K, ml, mAh \u00e9s 2% feliratok, melyik t\u00edpust v\u00e1laszd, \u00e9s mire figyelj a magyar rendel\u00e9sn\u00e9l\u2026",
+      "desc_len": 161,
+      "h1": [
+        "Eldobhat\u00f3 e-cigaretta vagy vape?"
+      ],
+      "h1_count": 1,
+      "word_count": 1118,
+      "canonical": "https://vapesio.com/eldobhato-e-cigaretta-vagy-vape/",
+      "inlinks": 3,
+      "outlinks": 63,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/eldobhato-vape-ar-slukk-ar-ertek-rangsor",
+      "final_url": "https://vapesio.com/eldobhato-vape-ar-slukk-ar-ertek-rangsor",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Eldobhat\u00f3 vape \u00e1r: mennyi egy slukk? | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 68,
+      "meta_description": "27 k\u00e9sz\u00fcl\u00e9k val\u00f3di akci\u00f3s \u00e1r\u00e1b\u00f3l kisz\u00e1moltuk, mennyibe ker\u00fcl 1 000 slukk. A rangsor 11,3 Ft-t\u00f3l indul, a lista v\u00e9ge 130 Ft. 2 db minimum, ut\u00e1nv\u00e9t, 18+. \u2014 Vapesi\u2026",
+      "desc_len": 161,
+      "h1": [
+        "Eldobhat\u00f3 vape \u00e1r: mennyi egy slukk?"
+      ],
+      "h1_count": 1,
+      "word_count": 1409,
+      "canonical": "https://vapesio.com/eldobhato-vape-ar-slukk-ar-ertek-rangsor/",
+      "inlinks": 3,
+      "outlinks": 55,
+      "images_total": 6,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/eldobhato-vape-debrecen",
+      "final_url": "https://vapesio.com/eldobhato-vape-debrecen",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Eldobhat\u00f3 vape rendel\u00e9s Debrecenbe | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 66,
+      "meta_description": "Az eldobhat\u00f3 vape Debrecen ugyanaz a boltlogika, mint o [\u2026] \u2014 Vapesio",
+      "desc_len": 69,
+      "h1": [
+        "Eldobhat\u00f3 vape rendel\u00e9s Debrecenbe"
+      ],
+      "h1_count": 1,
+      "word_count": 361,
+      "canonical": "https://vapesio.com/eldobhato-vape-debrecen/",
+      "inlinks": 4,
+      "outlinks": 50,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/eldobhato-vape-nem-ad-gozt",
+      "final_url": "https://vapesio.com/eldobhato-vape-nem-ad-gozt",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Eldobhat\u00f3 vape nem ad g\u0151zt: villog, n\u00e9m\u2026 | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 72,
+      "meta_description": "Villog, n\u00e9mul vagy h\u00f6r\u00f6g: a g\u0151z hi\u00e1nya h\u00e1rom k\u00fcl\u00f6n teend\u0151. Ne tedd rizsbe, ne bontsd, nedves portra ne tegy\u00e9l k\u00e1belt. \u00daj kartonn\u00e1l fot\u00f3, 48 \u00f3ra. 18+. \u2014 Vapesio",
+      "desc_len": 159,
+      "h1": [
+        "Eldobhat\u00f3 vape nem ad g\u0151zt: villog, n\u00e9mul, h\u00f6r\u00f6g"
+      ],
+      "h1_count": 1,
+      "word_count": 1038,
+      "canonical": "https://vapesio.com/eldobhato-vape-nem-ad-gozt/",
+      "inlinks": 32,
+      "outlinks": 48,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/eldobhato-vape-rendeles-budapestre",
+      "final_url": "https://vapesio.com/eldobhato-vape-rendeles-budapestre",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Eldobhat\u00f3 vape rendel\u00e9s Budapestre | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 66,
+      "meta_description": "Az eldobhat\u00f3 vape Budapest rendel\u00e9s a Vapesi\u00f3n webshopb [\u2026] \u2014 Vapesio",
+      "desc_len": 69,
+      "h1": [
+        "Eldobhat\u00f3 vape rendel\u00e9s Budapestre"
+      ],
+      "h1_count": 1,
+      "word_count": 351,
+      "canonical": "https://vapesio.com/eldobhato-vape-rendeles-budapestre/",
+      "inlinks": 4,
+      "outlinks": 49,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/eldobhato-vape-szeged",
+      "final_url": "https://vapesio.com/eldobhato-vape-szeged",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Eldobhat\u00f3 vape Szegedre: nincs helyi \u00e1r | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 71,
+      "meta_description": "Eldobhat\u00f3 vape Szegedre: nincs helyi \u00e1rlista, ugyanaz a magyar szab\u00e1lyk\u00e9szlet. Min. 2 db, ut\u00e1nv\u00e9t, 18+, EU rakt\u00e1r. \u2014 Vapesio",
+      "desc_len": 124,
+      "h1": [
+        "Eldobhat\u00f3 vape Szegedre: nincs helyi \u00e1r"
+      ],
+      "h1_count": 1,
+      "word_count": 386,
+      "canonical": "https://vapesio.com/eldobhato-vape-szeged/",
+      "inlinks": 3,
+      "outlinks": 51,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/elfogyott-vape-kovetkezo-rendeles",
+      "final_url": "https://vapesio.com/elfogyott-vape-kovetkezo-rendeles",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Elfogyott a vape? \u00d6t jel az \u00faj rendel\u00e9s\u2026 | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 72,
+      "meta_description": "Az els\u0151 k\u00e9sz\u00fcl\u00e9k kifogyott, \u00e9s ott \u00e1llsz a m\u00e1sodik rendel\u00e9s el\u0151tt. \u00d6t jel \u2013 \u00edz, kapacit\u00e1s, t\u00f6lt\u00e9s, forma, k\u00f6lts\u00e9g \u2013, amit a saj\u00e1t haszn\u00e1latodon ellen\u0151rizhetsz,\u2026",
+      "desc_len": 160,
+      "h1": [
+        "Elfogyott a vape? \u00d6t jel az \u00faj rendel\u00e9shez"
+      ],
+      "h1_count": 1,
+      "word_count": 1672,
+      "canonical": "https://vapesio.com/elfogyott-vape-kovetkezo-rendeles/",
+      "inlinks": 7,
+      "outlinks": 54,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/gyik",
+      "final_url": "https://vapesio.com/gyik",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "GYIK | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 36,
+      "meta_description": "Eredeti a term\u00e9k? Igen. Gy\u00e1ri kiszerel\u00e9sben, EU rakt\u00e1rb [\u2026] \u2014 Vapesio",
+      "desc_len": 69,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 207,
+      "canonical": "https://vapesio.com/gyik/",
+      "inlinks": 115,
+      "outlinks": 35,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/kapcsolat",
+      "final_url": "https://vapesio.com/kapcsolat",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Kapcsolat | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 41,
+      "meta_description": "Rendel\u00e9ssel, sz\u00e1ll\u00edt\u00e1ssal vagy egy\u00fcttm\u0171k\u00f6d\u00e9ssel kapcsol [\u2026] \u2014 Vapesio",
+      "desc_len": 69,
+      "h1": [
+        "Kapcsolat"
+      ],
+      "h1_count": 1,
+      "word_count": 61,
+      "canonical": "https://vapesio.com/kapcsolat/",
+      "inlinks": 115,
+      "outlinks": 35,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/kedvencek",
+      "final_url": "https://vapesio.com/kedvencek",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Kedvencek | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 41,
+      "meta_description": "[sk_b2b_wishlist] \u2014 Vapesio",
+      "desc_len": 27,
+      "h1": [
+        "Kedvencek",
+        "Kedvencek"
+      ],
+      "h1_count": 2,
+      "word_count": 29,
+      "canonical": null,
+      "inlinks": 12,
+      "outlinks": 36,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/ket-darab-ugyanaz-az-iz-vagy-ketfele",
+      "final_url": "https://vapesio.com/ket-darab-ugyanaz-az-iz-vagy-ketfele",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "K\u00e9t darab: ugyanaz az \u00edz vagy k\u00e9tf\u00e9le | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 69,
+      "meta_description": "A k\u00e9t darab vape rendel\u00e9s k\u00f6telez\u0151 minimum: egy g\u00e9ppel [\u2026] \u2014 Vapesio",
+      "desc_len": 68,
+      "h1": [
+        "K\u00e9t darab: ugyanaz az \u00edz vagy k\u00e9tf\u00e9le"
+      ],
+      "h1_count": 1,
+      "word_count": 406,
+      "canonical": "https://vapesio.com/ket-darab-ugyanaz-az-iz-vagy-ketfele/",
+      "inlinks": 5,
+      "outlinks": 48,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/kosar-letra-hany-darabot",
+      "final_url": "https://vapesio.com/kosar-letra-hany-darabot",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Ingyenes sz\u00e1ll\u00edt\u00e1s: 8 g\u00e9pn\u00e9l m\u00e1r megvan | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 71,
+      "meta_description": "8 \u00d7 5 480 = 43 840 Ft, ami 160 Ft-tal kevesebb a 44 000-n\u00e9l \u2013 \u00edgy a sz\u00e1ll\u00edt\u00e1s bent marad. K\u00e9t g\u00e9p cser\u00e9je 200 Ft, \u00e9s 3 300 Ft-ot sp\u00f3rol. A teljes l\u00e9tra 2-t\u0151l 9\u2026",
+      "desc_len": 160,
+      "h1": [
+        "Ingyenes sz\u00e1ll\u00edt\u00e1s: 8 g\u00e9pn\u00e9l m\u00e1r megvan"
+      ],
+      "h1_count": 1,
+      "word_count": 1060,
+      "canonical": "https://vapesio.com/kosar-letra-hany-darabot/",
+      "inlinks": 33,
+      "outlinks": 45,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/my-account",
+      "final_url": "https://vapesio.com/my-account",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Bejelentkez\u00e9s | Vapesio \u2013 e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 47,
+      "meta_description": "Fi\u00f3k a Vapesio \u2014 rendel\u00e9sek \u00e9s c\u00edmek. Ut\u00e1nv\u00e9t (COD), EU rakt\u00e1r, 3 napos sz\u00e1ll\u00edt\u00e1s, garant\u00e1lt min\u0151s\u00e9g.",
+      "desc_len": 101,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 83,
+      "canonical": null,
+      "inlinks": 115,
+      "outlinks": 48,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/my-account/lost-password",
+      "final_url": "https://vapesio.com/my-account/lost-password",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bejelentkez\u00e9s | Vapesio \u2013 e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 47,
+      "meta_description": "Fi\u00f3k a Vapesio \u2014 rendel\u00e9sek \u00e9s c\u00edmek. Ut\u00e1nv\u00e9t (COD), EU rakt\u00e1r, 3 napos sz\u00e1ll\u00edt\u00e1s, garant\u00e1lt min\u0151s\u00e9g.",
+      "desc_len": 101,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 52,
+      "canonical": null,
+      "inlinks": 4,
+      "outlinks": 36,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/my-account?action=register",
+      "final_url": "https://vapesio.com/my-account?action=register",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bejelentkez\u00e9s | Vapesio \u2013 e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 47,
+      "meta_description": "Fi\u00f3k a Vapesio \u2014 rendel\u00e9sek \u00e9s c\u00edmek. Ut\u00e1nv\u00e9t (COD), EU rakt\u00e1r, 3 napos sz\u00e1ll\u00edt\u00e1s, garant\u00e1lt min\u0151s\u00e9g.",
+      "desc_len": 101,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 72,
+      "canonical": null,
+      "inlinks": 4,
+      "outlinks": 47,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/my-account?resz=adatvedelem",
+      "final_url": "https://vapesio.com/my-account?resz=adatvedelem",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bejelentkez\u00e9s | Vapesio \u2013 e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 47,
+      "meta_description": "Fi\u00f3k a Vapesio \u2014 rendel\u00e9sek \u00e9s c\u00edmek. Ut\u00e1nv\u00e9t (COD), EU rakt\u00e1r, 3 napos sz\u00e1ll\u00edt\u00e1s, garant\u00e1lt min\u0151s\u00e9g.",
+      "desc_len": 101,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 171,
+      "canonical": null,
+      "inlinks": 11,
+      "outlinks": 47,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/my-account?resz=aszf",
+      "final_url": "https://vapesio.com/my-account?resz=aszf",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bejelentkez\u00e9s | Vapesio \u2013 e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 47,
+      "meta_description": "Fi\u00f3k a Vapesio \u2014 rendel\u00e9sek \u00e9s c\u00edmek. Ut\u00e1nv\u00e9t (COD), EU rakt\u00e1r, 3 napos sz\u00e1ll\u00edt\u00e1s, garant\u00e1lt min\u0151s\u00e9g.",
+      "desc_len": 101,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 166,
+      "canonical": null,
+      "inlinks": 11,
+      "outlinks": 46,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/my-account?resz=belepes",
+      "final_url": "https://vapesio.com/my-account?resz=belepes",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bejelentkez\u00e9s | Vapesio \u2013 e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 47,
+      "meta_description": "Fi\u00f3k a Vapesio \u2014 rendel\u00e9sek \u00e9s c\u00edmek. Ut\u00e1nv\u00e9t (COD), EU rakt\u00e1r, 3 napos sz\u00e1ll\u00edt\u00e1s, garant\u00e1lt min\u0151s\u00e9g.",
+      "desc_len": 101,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 83,
+      "canonical": null,
+      "inlinks": 11,
+      "outlinks": 48,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/my-account?resz=cimek",
+      "final_url": "https://vapesio.com/my-account?resz=cimek",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bejelentkez\u00e9s | Vapesio \u2013 e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 47,
+      "meta_description": "Fi\u00f3k a Vapesio \u2014 rendel\u00e9sek \u00e9s c\u00edmek. Ut\u00e1nv\u00e9t (COD), EU rakt\u00e1r, 3 napos sz\u00e1ll\u00edt\u00e1s, garant\u00e1lt min\u0151s\u00e9g.",
+      "desc_len": 101,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 83,
+      "canonical": null,
+      "inlinks": 11,
+      "outlinks": 48,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/my-account?resz=cookie-szabalyzat",
+      "final_url": "https://vapesio.com/my-account?resz=cookie-szabalyzat",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bejelentkez\u00e9s | Vapesio \u2013 e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 47,
+      "meta_description": "Fi\u00f3k a Vapesio \u2014 rendel\u00e9sek \u00e9s c\u00edmek. Ut\u00e1nv\u00e9t (COD), EU rakt\u00e1r, 3 napos sz\u00e1ll\u00edt\u00e1s, garant\u00e1lt min\u0151s\u00e9g.",
+      "desc_len": 101,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 122,
+      "canonical": null,
+      "inlinks": 11,
+      "outlinks": 46,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/my-account?resz=gyik",
+      "final_url": "https://vapesio.com/my-account?resz=gyik",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bejelentkez\u00e9s | Vapesio \u2013 e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 47,
+      "meta_description": "Fi\u00f3k a Vapesio \u2014 rendel\u00e9sek \u00e9s c\u00edmek. Ut\u00e1nv\u00e9t (COD), EU rakt\u00e1r, 3 napos sz\u00e1ll\u00edt\u00e1s, garant\u00e1lt min\u0151s\u00e9g.",
+      "desc_len": 101,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 240,
+      "canonical": null,
+      "inlinks": 11,
+      "outlinks": 46,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/my-account?resz=rendeles-kovetes",
+      "final_url": "https://vapesio.com/my-account?resz=rendeles-kovetes",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bejelentkez\u00e9s | Vapesio \u2013 e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 47,
+      "meta_description": "Fi\u00f3k a Vapesio \u2014 rendel\u00e9sek \u00e9s c\u00edmek. Ut\u00e1nv\u00e9t (COD), EU rakt\u00e1r, 3 napos sz\u00e1ll\u00edt\u00e1s, garant\u00e1lt min\u0151s\u00e9g.",
+      "desc_len": 101,
+      "h1": [
+        "Rendel\u00e9s k\u00f6vet\u00e9se"
+      ],
+      "h1_count": 1,
+      "word_count": 60,
+      "canonical": null,
+      "inlinks": 11,
+      "outlinks": 46,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/my-account?resz=rendelesek",
+      "final_url": "https://vapesio.com/my-account?resz=rendelesek",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bejelentkez\u00e9s | Vapesio \u2013 e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 47,
+      "meta_description": "Fi\u00f3k a Vapesio \u2014 rendel\u00e9sek \u00e9s c\u00edmek. Ut\u00e1nv\u00e9t (COD), EU rakt\u00e1r, 3 napos sz\u00e1ll\u00edt\u00e1s, garant\u00e1lt min\u0151s\u00e9g.",
+      "desc_len": 101,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 83,
+      "canonical": null,
+      "inlinks": 11,
+      "outlinks": 48,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/my-account?resz=rolunk",
+      "final_url": "https://vapesio.com/my-account?resz=rolunk",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bejelentkez\u00e9s | Vapesio \u2013 e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 47,
+      "meta_description": "Fi\u00f3k a Vapesio \u2014 rendel\u00e9sek \u00e9s c\u00edmek. Ut\u00e1nv\u00e9t (COD), EU rakt\u00e1r, 3 napos sz\u00e1ll\u00edt\u00e1s, garant\u00e1lt min\u0151s\u00e9g.",
+      "desc_len": 101,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 243,
+      "canonical": null,
+      "inlinks": 11,
+      "outlinks": 46,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/my-account?resz=visszakuldes",
+      "final_url": "https://vapesio.com/my-account?resz=visszakuldes",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bejelentkez\u00e9s | Vapesio \u2013 e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 47,
+      "meta_description": "Fi\u00f3k a Vapesio \u2014 rendel\u00e9sek \u00e9s c\u00edmek. Ut\u00e1nv\u00e9t (COD), EU rakt\u00e1r, 3 napos sz\u00e1ll\u00edt\u00e1s, garant\u00e1lt min\u0151s\u00e9g.",
+      "desc_len": 101,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 116,
+      "canonical": null,
+      "inlinks": 11,
+      "outlinks": 46,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/negy-uj-gep-a-polcon",
+      "final_url": "https://vapesio.com/negy-uj-gep-a-polcon",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "N\u00e9gy \u00faj g\u00e9p a polcon: mit hoznak? | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 65,
+      "meta_description": "2026. december 10-\u00e9n n\u00e9gy \u00faj g\u00e9p: Bang Leader 6-in-1 110K, Airmez Fox 6-in-1 140K, Airmez Lux 100K, Merry Mi Kitty S 40K. 5 480\u20135 800 Ft, Type-C, LED-kijelz\u0151. 1\u2026",
+      "desc_len": 161,
+      "h1": [
+        "N\u00e9gy \u00faj g\u00e9p a polcon: mit hoznak?"
+      ],
+      "h1_count": 1,
+      "word_count": 939,
+      "canonical": "https://vapesio.com/negy-uj-gep-a-polcon/",
+      "inlinks": 33,
+      "outlinks": 44,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/nikotin-2-20-mg-ml-mit-jelent-a-cimken",
+      "final_url": "https://vapesio.com/nikotin-2-20-mg-ml-mit-jelent-a-cimken",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Nikotin 2% / 20 mg/ml: mit jelent a c\u00edm\u2026 | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 72,
+      "meta_description": "A vape nikotin 2% / 20 mg/ml a c\u00edmke nikotins\u0171r\u0171s\u00e9ge. N [\u2026] \u2014 Vapesio",
+      "desc_len": 69,
+      "h1": [
+        "Nikotin 2% / 20 mg/ml: mit jelent a c\u00edmk\u00e9n"
+      ],
+      "h1_count": 1,
+      "word_count": 400,
+      "canonical": "https://vapesio.com/nikotin-2-20-mg-ml-mit-jelent-a-cimken/",
+      "inlinks": 7,
+      "outlinks": 47,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/olcso-eldobhato-vape-mi-van-4000-ft-alatt",
+      "final_url": "https://vapesio.com/olcso-eldobhato-vape-mi-van-4000-ft-alatt",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Olcs\u00f3 eldobhat\u00f3 vape: mi van 4000 Ft al\u2026 | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 72,
+      "meta_description": "Az olcs\u00f3 eldobhat\u00f3 vape 4000 Ft alatt a Vapesi\u00f3n tipiku [\u2026] \u2014 Vapesio",
+      "desc_len": 69,
+      "h1": [
+        "Olcs\u00f3 eldobhat\u00f3 vape: mi van 4000 Ft alatt"
+      ],
+      "h1_count": 1,
+      "word_count": 372,
+      "canonical": "https://vapesio.com/olcso-eldobhato-vape-mi-van-4000-ft-alatt/",
+      "inlinks": 3,
+      "outlinks": 52,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/partnereink",
+      "final_url": "https://vapesio.com/partnereink",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Partnereink | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 43,
+      "meta_description": "A partnerek k\u00f6z\u00f6s \u00e9rt\u00e9ket jelentenek A Vapesio m\u00e1rk\u00e1kka [\u2026] \u2014 Vapesio",
+      "desc_len": 69,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 115,
+      "canonical": "https://vapesio.com/partnereink/",
+      "inlinks": 115,
+      "outlinks": 35,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product-category/airmez",
+      "final_url": "https://vapesio.com/product-category/airmez",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Airmez e-cigaretta | Vapesio",
+      "title_len": 28,
+      "meta_description": "Airmez e-cigaretta a Vapesio boltban \u2014 gyors sz\u00e1ll\u00edt\u00e1s, ut\u00e1nv\u00e9t. Ut\u00e1nv\u00e9t (COD), EU rakt\u00e1r, 3 napos sz\u00e1ll\u00edt\u00e1s, garant\u00e1lt min\u0151s\u00e9g. 18+.",
+      "desc_len": 133,
+      "h1": [
+        "Airmez"
+      ],
+      "h1_count": 1,
+      "word_count": 242,
+      "canonical": "https://vapesio.com/product-category/airmez/",
+      "inlinks": 115,
+      "outlinks": 37,
+      "images_total": 7,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product-category/bang",
+      "final_url": "https://vapesio.com/product-category/bang",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Bang e-cigaretta | Vapesio",
+      "title_len": 26,
+      "meta_description": "Bang e-cigaretta a Vapesio boltban \u2014 gyors sz\u00e1ll\u00edt\u00e1s, ut\u00e1nv\u00e9t. Ut\u00e1nv\u00e9t (COD), EU rakt\u00e1r, 3 napos sz\u00e1ll\u00edt\u00e1s, garant\u00e1lt min\u0151s\u00e9g. 18+.",
+      "desc_len": 131,
+      "h1": [
+        "Bang"
+      ],
+      "h1_count": 1,
+      "word_count": 777,
+      "canonical": "https://vapesio.com/product-category/bang/",
+      "inlinks": 115,
+      "outlinks": 50,
+      "images_total": 23,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product-category/eldobhato",
+      "final_url": "https://vapesio.com/product-category/eldobhato",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Eldobhat\u00f3 e-cigaretta | Vapesio",
+      "title_len": 31,
+      "meta_description": "Eldobhat\u00f3 e-cigaretta a Vapesio boltban \u2014 gyors sz\u00e1ll\u00edt\u00e1s, ut\u00e1nv\u00e9t. Ut\u00e1nv\u00e9t (COD), EU rakt\u00e1r, 3 napos sz\u00e1ll\u00edt\u00e1s, garant\u00e1lt min\u0151s\u00e9g. 18+.",
+      "desc_len": 136,
+      "h1": [
+        "Eldobhat\u00f3"
+      ],
+      "h1_count": 1,
+      "word_count": 466,
+      "canonical": "https://vapesio.com/product-category/eldobhato/",
+      "inlinks": 115,
+      "outlinks": 44,
+      "images_total": 13,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product-category/qqbang",
+      "final_url": "https://vapesio.com/product-category/qqbang",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "QQBANG e-cigaretta | Vapesio",
+      "title_len": 28,
+      "meta_description": "QQBANG e-cigaretta a Vapesio boltban \u2014 gyors sz\u00e1ll\u00edt\u00e1s, ut\u00e1nv\u00e9t. Ut\u00e1nv\u00e9t (COD), EU rakt\u00e1r, 3 napos sz\u00e1ll\u00edt\u00e1s, garant\u00e1lt min\u0151s\u00e9g. 18+.",
+      "desc_len": 133,
+      "h1": [
+        "QQBANG"
+      ],
+      "h1_count": 1,
+      "word_count": 233,
+      "canonical": "https://vapesio.com/product-category/qqbang/",
+      "inlinks": 115,
+      "outlinks": 38,
+      "images_total": 7,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/airmez-exclusive-12-in-1-300k-puffs",
+      "final_url": "https://vapesio.com/product/airmez-exclusive-12-in-1-300k-puffs",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Airmez Exclusive 12 IN 1 300K Puffs \u2013 eldobhat\u00f3 | vapesio - Magyarorsz\u00e1g",
+      "title_len": 72,
+      "meta_description": "Airmez Exclusive 12 IN 1 300K Puffs 90 ml kapacit\u00e1ssal, 12 az 1-ben \u00edzv\u00e1laszt\u00f3val, 650 mAh t\u00f6lthet\u0151 akkuval, h\u00e1l\u00f3s porlaszt\u00f3val \u00e9s LED kijelz\u0151vel.",
+      "desc_len": 146,
+      "h1": [
+        "Airmez Exclusive 12 IN 1 300K Puffs, 300k slukk, Type-C \u00fajrat\u00f6lthet\u0151, LED kijelz\u0151"
+      ],
+      "h1_count": 1,
+      "word_count": 1799,
+      "canonical": "https://vapesio.com/product/airmez-exclusive-12-in-1-300k-puffs/",
+      "inlinks": 115,
+      "outlinks": 37,
+      "images_total": 27,
+      "images_missing_alt": 11,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/airmez-fox-120k-4-az-1",
+      "final_url": "https://vapesio.com/product/airmez-fox-120k-4-az-1",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Airmez Fox 120K 4 az 1-ben | Vapesio - Magyarorsz\u00e1g",
+      "title_len": 51,
+      "meta_description": "Airmez Fox 120K: kb. 120 000 slukk, 4 \u00edz, 4\u00d715 ml, 650 mAh Type-C, h\u00e1l\u00f3, \u00e1ll\u00edthat\u00f3 l\u00e9g\u00e1raml\u00e1s. Ut\u00e1nv\u00e9t, EU rakt\u00e1r, min. 2 db.",
+      "desc_len": 125,
+      "h1": [
+        "Airmez Fox 120K 4 az 1-ben vape, kb. 120 000 slukk, 4 az 1-ben, 60 ml, 650 mAh, Type-C"
+      ],
+      "h1_count": 1,
+      "word_count": 811,
+      "canonical": "https://vapesio.com/product/airmez-fox-120k-4-az-1/",
+      "inlinks": 12,
+      "outlinks": 40,
+      "images_total": 16,
+      "images_missing_alt": 6,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Product",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/airmez-fox-6-in-1-140000-puffs",
+      "final_url": "https://vapesio.com/product/airmez-fox-6-in-1-140000-puffs",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Airmez Fox 6-in-1 140000 slukk Type-C 45 ml | vapesio - Magyarorsz\u00e1g",
+      "title_len": 68,
+      "meta_description": "Airmez Fox 6-in-1 140000 slukk 45 ml e-liquid \u00e9s Type-C t\u00f6lt\u00e9s: \u00e9lvezze a hossz\u00fa \u00fczemid\u0151t. Nagy intelligens kijelz\u0151 mutatja az \u00e1llapotot. Fedezze fel most!",
+      "desc_len": 155,
+      "h1": [
+        "Airmez Fox 6-in-1 140000 Puffs, 140000 slukk, 6 az 1-ben, Type-C \u00fajrat\u00f6lthet\u0151"
+      ],
+      "h1_count": 1,
+      "word_count": 1415,
+      "canonical": "https://vapesio.com/product/airmez-fox-6-in-1-140000-puffs/",
+      "inlinks": 115,
+      "outlinks": 36,
+      "images_total": 27,
+      "images_missing_alt": 11,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/airmez-fox-8-in-1-160000-puffs",
+      "final_url": "https://vapesio.com/product/airmez-fox-8-in-1-160000-puffs",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Airmez Fox 8-in-1 160000 slukkos e-cigaretta | vapesio - Magyarorsz\u00e1g",
+      "title_len": 69,
+      "meta_description": "Airmez Fox 8-in-1 160000 slukkos k\u00e9sz\u00fcl\u00e9k 60 ml e-liquid kapacit\u00e1ssal \u00e9s h\u00e1l\u00f3s tekercsel, intelligens kijelz\u0151vel. Type-C t\u00f6lthet\u0151, hossz\u00fa haszn\u00e1lat. Pr\u00f3b\u00e1ld.",
+      "desc_len": 157,
+      "h1": [
+        "Airmez Fox 8-in-1 160000 Puffs, 160 000 slukk, 8 az 1-ben, Type-C \u00fajrat\u00f6lthet\u0151"
+      ],
+      "h1_count": 1,
+      "word_count": 1394,
+      "canonical": "https://vapesio.com/product/airmez-fox-8-in-1-160000-puffs/",
+      "inlinks": 115,
+      "outlinks": 36,
+      "images_total": 27,
+      "images_missing_alt": 11,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/airmez-lux-100000-puffs",
+      "final_url": "https://vapesio.com/product/airmez-lux-100000-puffs",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Airmez Lux 100000 slukkos, 30ml-es, \u00fajrat\u00f6lthet\u0151 | vapesio - Magyarorsz\u00e1g",
+      "title_len": 73,
+      "meta_description": "Airmez Lux 100000 slukkos e-cigaretta 30ml-es tart\u00e1llyal \u00e9s 650mAh-es akkumul\u00e1torral: \u00e9lvezze a LED-kijelz\u0151t \u00e9s a turb\u00f3 m\u00f3dot. USB Type-C gyors t\u00f6lt\u00e9s.",
+      "desc_len": 151,
+      "h1": [
+        "Airmez Lux 100000 Puffs, 100000 slukk, USB Type-C gyorst\u00f6lt\u00e9s, LED kijelz\u0151"
+      ],
+      "h1_count": 1,
+      "word_count": 1097,
+      "canonical": "https://vapesio.com/product/airmez-lux-100000-puffs/",
+      "inlinks": 115,
+      "outlinks": 36,
+      "images_total": 27,
+      "images_missing_alt": 11,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/airmez-xbeats-40k-eldobhato-vape",
+      "final_url": "https://vapesio.com/product/airmez-xbeats-40k-eldobhato-vape",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Airmez XBeats 40K Bluetooth | Vapesio - Magyarorsz\u00e1g",
+      "title_len": 52,
+      "meta_description": "Airmez XBeats 40K, ak\u00e1r 40 000 slukk, be\u00e9p\u00edtett Bluetooth fejhallgat\u00f3, C t\u00edpus\u00fa gyorst\u00f6lt\u00e9s. T\u00f6k\u00e9letes a modern vape rajong\u00f3k sz\u00e1m\u00e1ra.",
+      "desc_len": 134,
+      "h1": [
+        "Airmez XBeats 40K eldobhat\u00f3 vape, Be\u00e9p\u00edtett Bluetooth fejhallgat\u00f3, 40 000 portos t\u00f6lt\u00e9si lehet\u0151s\u00e9g"
+      ],
+      "h1_count": 1,
+      "word_count": 696,
+      "canonical": "https://vapesio.com/product/airmez-xbeats-40k-eldobhato-vape/",
+      "inlinks": 10,
+      "outlinks": 42,
+      "images_total": 24,
+      "images_missing_alt": 10,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Product",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/bang-blaze-140k",
+      "final_url": "https://vapesio.com/product/bang-blaze-140k",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bang Blaze 140K 3 az 1-ben | Vapesio - Magyarorsz\u00e1g",
+      "title_len": 51,
+      "meta_description": "Bang Blaze 140K \u00fajrat\u00f6lthet\u0151 3 az 1-ben eldobhat\u00f3 e-cigaretta. Dupla h\u00e1l\u00f3s tekercs, ak\u00e1r 140 000 slukk, Type-C. Nagyker aj\u00e1nlat viszontelad\u00f3knak.",
+      "desc_len": 145,
+      "h1": [
+        "Bang Blaze 140K 3 az 1-ben vape, nagy teljes\u00edtm\u00e9ny\u0171 akkumul\u00e1tor, C t\u00edpus\u00fa, nagy folyad\u00e9kkapacit\u00e1s\u00fa, nagykereskedelmi forgalomban kaphat\u00f3"
+      ],
+      "h1_count": 1,
+      "word_count": 809,
+      "canonical": "https://vapesio.com/product/bang-blaze-140k/",
+      "inlinks": 11,
+      "outlinks": 41,
+      "images_total": 18,
+      "images_missing_alt": 7,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Product",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/bang-blaze-200000-fujas-6-az-1",
+      "final_url": "https://vapesio.com/product/bang-blaze-200000-fujas-6-az-1",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bang Blaze 200K 6 az 1-ben | Vapesio - Magyarorsz\u00e1g",
+      "title_len": 51,
+      "meta_description": "Bang Blaze 6 az 1-ben eldobhat\u00f3 e-cigaretta. \u00cdzv\u00e1lt\u00e1s, USB-C t\u00f6lt\u00e9s, t\u00f6bbsz\u00f6ri szippant\u00e1s, k\u00fcl\u00f6nb\u00f6z\u0151 nikotiner\u0151ss\u00e9gek - Vapesio",
+      "desc_len": 127,
+      "h1": [
+        "Bang Blaze 200K 6 az 1-ben vape, LCD kijelz\u0151vel, C t\u00edpus\u00fa t\u00f6lt\u00e9ssel, nagy folyad\u00e9kkapacit\u00e1ssal felszerelt."
+      ],
+      "h1_count": 1,
+      "word_count": 1637,
+      "canonical": "https://vapesio.com/product/bang-blaze-200000-fujas-6-az-1/",
+      "inlinks": 11,
+      "outlinks": 40,
+      "images_total": 23,
+      "images_missing_alt": 9,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/bang-blaze-60000-puffs-4-az-1-ben-e-cigaretta-amakia",
+      "final_url": "https://vapesio.com/product/bang-blaze-60000-puffs-4-az-1-ben-e-cigaretta-amakia",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bang Blaze 60K 4 \u00edz \u2013 eldobhat\u00f3 vape | Vapesio - Magyarorsz\u00e1g",
+      "title_len": 61,
+      "meta_description": "Bang Blaze 60K eldobhat\u00f3 vape: kb. 60 000 slukk, 4 \u00edz egy k\u00e9sz\u00fcl\u00e9kben, 56 ml e-liquid, 650 mAh Type-C. Ut\u00e1nv\u00e9t, EU rakt\u00e1r, min. 2 db. Az \u00e1r a lapon.",
+      "desc_len": 148,
+      "h1": [
+        "Bang Blaze 60000 4 az 1-ben eldobhat\u00f3 vape, 56 ml, 650 mAh, Type-C, 0\u20135% nikotin"
+      ],
+      "h1_count": 1,
+      "word_count": 872,
+      "canonical": "https://vapesio.com/product/bang-blaze-60000-puffs-4-az-1-ben-e-cigaretta-amakia/",
+      "inlinks": 6,
+      "outlinks": 43,
+      "images_total": 34,
+      "images_missing_alt": 15,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Product",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/bang-blaze-shisha-40k",
+      "final_url": "https://vapesio.com/product/bang-blaze-shisha-40k",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bang Blaze Shisha 40K eldobhat\u00f3 vape - Vapesio - Magyarorsz\u00e1g",
+      "title_len": 61,
+      "meta_description": "A Bang Blaze Shisha 40K Puffs luxus eldobhat\u00f3 e-cigaretta, ak\u00e1r 40 000 slukk. Hosszan tart\u00f3 g\u0151z\u00f6l\u00e9s, ritka ut\u00e1nt\u00f6lt\u00e9ssel.",
+      "desc_len": 121,
+      "h1": [
+        "Bang Blaze Shisha 40K eldobhat\u00f3 vape, V\u00edzipipa \u00edz\u0171, eldobhat\u00f3 Bang Blaze palackban - 40 ml, 1000 mAh. EU rakt\u00e1rb\u00f3l 3 nap ut\u00e1nv\u00e9t."
+      ],
+      "h1_count": 1,
+      "word_count": 703,
+      "canonical": "https://vapesio.com/product/bang-blaze-shisha-40k/",
+      "inlinks": 12,
+      "outlinks": 39,
+      "images_total": 34,
+      "images_missing_alt": 15,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Product",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/bang-blaze-starry-50k-eldobhato-e-cigaretta-3-uzemmoddal",
+      "final_url": "https://vapesio.com/product/bang-blaze-starry-50k-eldobhato-e-cigaretta-3-uzemmoddal",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bang Blaze Starry 50K | Vapesio - Magyarorsz\u00e1g",
+      "title_len": 46,
+      "meta_description": "Bang Blaze Starry 50K: kb. 50 000 slukk, 3 m\u00f3d, 550 mAh Type-C, sz\u00ednes LED, duplah\u00e1l\u00f3. Ut\u00e1nv\u00e9t, EU rakt\u00e1r, min. 2 db. Az \u00e1r a lapon.",
+      "desc_len": 132,
+      "h1": [
+        "Bang Blaze Starry 50K 3 \u00fczemm\u00f3d\u00fa vape, kb. 50 000 slukk, 3 \u00fczemm\u00f3d, 550 mAh, Type-C, LED, dupla mesh"
+      ],
+      "h1_count": 1,
+      "word_count": 694,
+      "canonical": "https://vapesio.com/product/bang-blaze-starry-50k-eldobhato-e-cigaretta-3-uzemmoddal/",
+      "inlinks": 15,
+      "outlinks": 42,
+      "images_total": 28,
+      "images_missing_alt": 12,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Product",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/bang-king-200k-8-az-1-ben-e-cigaretta-akar-200-000-slukk",
+      "final_url": "https://vapesio.com/product/bang-king-200k-8-az-1-ben-e-cigaretta-akar-200-000-slukk",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bang King 200K 8 az 1-ben | Vapesio - Magyarorsz\u00e1g",
+      "title_len": 50,
+      "meta_description": "Bang King 200K 8 az 1-ben vape toll nagykereskedelemben. 8 \u00edz, 200 000 f\u00faj\u00e1s, h\u00e1l\u00f3s tekercs, LED kijelz\u0151, USB-C t\u00f6lt\u00e9s. Gyors sz\u00e1ll\u00edt\u00e1s.",
+      "desc_len": 136,
+      "h1": [
+        "Bang King 200K 8 az 1-ben eldobhat\u00f3 vape, 64 ml, 4\u00d71,0 \u03a9 mesh, LED, 650 mAh, Type-C"
+      ],
+      "h1_count": 1,
+      "word_count": 889,
+      "canonical": "https://vapesio.com/product/bang-king-200k-8-az-1-ben-e-cigaretta-akar-200-000-slukk/",
+      "inlinks": 10,
+      "outlinks": 40,
+      "images_total": 32,
+      "images_missing_alt": 14,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Product",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/bang-king-35k-switch-duo-ket-izben",
+      "final_url": "https://vapesio.com/product/bang-king-35k-switch-duo-ket-izben",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bang King Switch Duo 35K k\u00e9t \u00edz | Vapesio - Magyarorsz\u00e1g",
+      "title_len": 56,
+      "meta_description": "Bang King Switch Duo 35000 nagy kapacit\u00e1s\u00fa eldobhat\u00f3 e-cigaretta, ak\u00e1r 35 000 slukk. K\u00e9t \u00edz, 1000 mAh akku, Type-C gyorst\u00f6lt\u00e9s.",
+      "desc_len": 127,
+      "h1": [
+        "Bang King 35K Switch Duo k\u00e9t \u00edz\u0171 vape, 2 az 1-ben, 650 mAh, Type-C, 0/2/5% nikotin"
+      ],
+      "h1_count": 1,
+      "word_count": 734,
+      "canonical": "https://vapesio.com/product/bang-king-35k-switch-duo-ket-izben/",
+      "inlinks": 14,
+      "outlinks": 42,
+      "images_total": 22,
+      "images_missing_alt": 9,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Product",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/bang-king-city-50000-puffs-ketizu-e-cigaretta",
+      "final_url": "https://vapesio.com/product/bang-king-city-50000-puffs-ketizu-e-cigaretta",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bang King City 50K | Vapesio - Magyarorsz\u00e1g",
+      "title_len": 43,
+      "meta_description": "Bang King City 50000 Puffs dupla \u00edz\u0171 eldobhat\u00f3 e-cigaretta kijelz\u0151vel, 650mAh akkuval \u00e9s 12 \u00edzben. T\u00f6k\u00e9letes a g\u0151z\u00f6l\u00e9s szerelmeseinek.",
+      "desc_len": 134,
+      "h1": [
+        "Bang King City 50K k\u00e9t\u00edz\u0171 e-cigaretta, kb. 50 000 slukk, 45 ml, 650 mAh, 1,0 \u03a9 mesh, kijelz\u0151, Type-C, \u00e1ll\u00edthat\u00f3 l\u00e9g\u00e1ram"
+      ],
+      "h1_count": 1,
+      "word_count": 708,
+      "canonical": "https://vapesio.com/product/bang-king-city-50000-puffs-ketizu-e-cigaretta/",
+      "inlinks": 11,
+      "outlinks": 43,
+      "images_total": 28,
+      "images_missing_alt": 12,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Product",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/bang-king-dual-flavor-50k",
+      "final_url": "https://vapesio.com/product/bang-king-dual-flavor-50k",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bang King Dual Flavor 50K k\u00e9t \u00edz | Vapesio - Magyarorsz\u00e1g",
+      "title_len": 57,
+      "meta_description": "Bang King Dual Flavor: eldobhat\u00f3 vape, 850 mAh USB-C, 50 ml e-liquid, kb. 50 000 slukk. H\u00e1l\u00f3 tekercs, stabil g\u0151z, intenz\u00edv \u00edz.",
+      "desc_len": 126,
+      "h1": [
+        "Bang King Dual Flavor 50K k\u00e9t\u00edz\u0171 vape, kb. 50 000 slukk, 2 az 1-ben, 50 ml, 850 mAh, USB-C, mesh"
+      ],
+      "h1_count": 1,
+      "word_count": 760,
+      "canonical": "https://vapesio.com/product/bang-king-dual-flavor-50k/",
+      "inlinks": 12,
+      "outlinks": 41,
+      "images_total": 34,
+      "images_missing_alt": 15,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Product",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/bang-king-ice-cool-50000-puffs",
+      "final_url": "https://vapesio.com/product/bang-king-ice-cool-50000-puffs",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bang King Ice Cool 50K \u00e1ll\u00edthat\u00f3 h\u0171t\u00e9s | Vapesio - Magyarorsz\u00e1g",
+      "title_len": 63,
+      "meta_description": "Bang King Ice Cool: \u00fajrat\u00f6lthet\u0151 e-cigaretta, kb. 50 000 slukk. 5 fokozat\u00fa h\u0171t\u00e9s, LED, 850 mAh USB-C, nagy kapacit\u00e1s. Ut\u00e1nv\u00e9t, EU rakt\u00e1r, min. 2 db.",
+      "desc_len": 148,
+      "h1": [
+        "Bang King Ice Cool 50K \u00e1ll\u00edthat\u00f3 h\u0171t\u00e9s\u0171 vape, kb. 50 000 slukk, 25 ml, 850 mAh, 5 szint\u0171 h\u0171t\u00e9s, LED, Type-C, 1,0 \u03a9 mesh"
+      ],
+      "h1_count": 1,
+      "word_count": 709,
+      "canonical": "https://vapesio.com/product/bang-king-ice-cool-50000-puffs/",
+      "inlinks": 11,
+      "outlinks": 43,
+      "images_total": 36,
+      "images_missing_alt": 16,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Product",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/bang-king-triple-85000-3-az-1",
+      "final_url": "https://vapesio.com/product/bang-king-triple-85000-3-az-1",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bang King Triple 85K 3 az 1-ben vape - Vapesio - Magyarorsz\u00e1g",
+      "title_len": 61,
+      "meta_description": "Bang King Triple 85000, 3 az 1-ben eldobhat\u00f3 e-cigaretta LED kijelz\u0151vel, nagy e-liquid kapacit\u00e1ssal. K\u00f6nnyen v\u00e1lthat \u00edzek k\u00f6z\u00f6tt, sima vaping \u00e9lm\u00e9nyt ny\u00fajt.",
+      "desc_len": 156,
+      "h1": [
+        "Bang King Triple 85K 3 az 1-ben vape, LED kijelz\u0151 \u00e9s nagy kapacit\u00e1s\u00fa e-folyad\u00e9k (3 x 21ml)"
+      ],
+      "h1_count": 1,
+      "word_count": 887,
+      "canonical": "https://vapesio.com/product/bang-king-triple-85000-3-az-1/",
+      "inlinks": 10,
+      "outlinks": 40,
+      "images_total": 42,
+      "images_missing_alt": 19,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Product",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/bang-king-twins-50k",
+      "final_url": "https://vapesio.com/product/bang-king-twins-50k",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Bang King Twins 50K 2 \u00edz | Vapesio - Magyarorsz\u00e1g",
+      "title_len": 49,
+      "meta_description": "Bang King Twins 50K eldobhat\u00f3 2 az 1-ben e-cigaretta. Ak\u00e1r 50 000 slukk, 56 ml folyad\u00e9k, 1,0 \u03a9 tekercs, 650 mAh Type-C akku. OEM nagyker.",
+      "desc_len": 137,
+      "h1": [
+        "Bang King Twins 50K k\u00e9t\u00edz\u0171 vape, 650mAh, 1.0\u03a9 tekercs, k\u00e9t \u00edz, 56ml folyad\u00e9k, eldobhat\u00f3 e-cigaretta nagykereskedelmi rendel\u00e9sre"
+      ],
+      "h1_count": 1,
+      "word_count": 1244,
+      "canonical": "https://vapesio.com/product/bang-king-twins-50k/",
+      "inlinks": 13,
+      "outlinks": 39,
+      "images_total": 17,
+      "images_missing_alt": 6,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/bang-leader-450k",
+      "final_url": "https://vapesio.com/product/bang-leader-450k",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Bang Leader 450K 15 \u00edz | Vapesio - Magyarorsz\u00e1g",
+      "title_len": 47,
+      "meta_description": "Bang Leader 450K: kb. 450 000 slukk, 15 az 1-ben, fagyv\u00e9delem, LED, MTL/DTL, v\u00e1laszthat\u00f3 nikotin. Ut\u00e1nv\u00e9t, EU rakt\u00e1r, min. 2 db. 18+.",
+      "desc_len": 133,
+      "h1": [
+        "Bang Leader 450K eldobhat\u00f3 vape, eldobhat\u00f3 e-cigaretta, \u00fajrat\u00f6lthet\u0151, fagyv\u00e9delemmel, LED kijelz\u0151vel"
+      ],
+      "h1_count": 1,
+      "word_count": 1407,
+      "canonical": "https://vapesio.com/product/bang-leader-450k/",
+      "inlinks": 12,
+      "outlinks": 38,
+      "images_total": 21,
+      "images_missing_alt": 8,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/bang-leader-6-in-1-110000-puffs",
+      "final_url": "https://vapesio.com/product/bang-leader-6-in-1-110000-puffs",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Bang Leader 6-in-1 110000 slukk intelligens | vapesio - Magyarorsz\u00e1g",
+      "title_len": 68,
+      "meta_description": "Bang Leader 6-in-1 110000 slukk: 3 k\u00fcl\u00f6n tart\u00e1lyos, 6 \u00edz\u00e9lm\u00e9ny. 850mAh akkumul\u00e1tor, Type-C \u00e9s intelligens LED kijelz\u0151. Fedezd fel most!",
+      "desc_len": 135,
+      "h1": [
+        "Bang Leader 6-in-1 110000 Puffs, 110000 slukk, 6 az 1-ben, Type-C \u00fajrat\u00f6lthet\u0151"
+      ],
+      "h1_count": 1,
+      "word_count": 2033,
+      "canonical": "https://vapesio.com/product/bang-leader-6-in-1-110000-puffs/",
+      "inlinks": 115,
+      "outlinks": 39,
+      "images_total": 37,
+      "images_missing_alt": 16,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/bang-leader-80k-puffs",
+      "final_url": "https://vapesio.com/product/bang-leader-80k-puffs",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Bang Leader 80K eldobhat\u00f3 vape | Vapesio - Magyarorsz\u00e1g",
+      "title_len": 55,
+      "meta_description": "Bang Leader 80K Puffs eldobhat\u00f3 vape, 80000 slukkot, 3 \u00edzv\u00e1lt\u00e1s, 850mAh USB\u2011C, \u00e1ll\u00edthat\u00f3 l\u00e9g\u00e1raml\u00e1s, 1.0\u03a9 dupla h\u00e1l\u00f3s tekercs, sima g\u0151z\u00f6l\u00e9si \u00e9lm\u00e9ny.",
+      "desc_len": 148,
+      "h1": [
+        "Bang Leader 80K eldobhat\u00f3 vape, 80 000 \u00edz kapacit\u00e1s\u00e1val \u00e9s be\u00e9p\u00edtett \u00edzsz\u00e1ml\u00e1l\u00f3val h\u00e1rom \u00edzb\u0151l lehet v\u00e1lasztani. A 850mAh, az USB-C akkumul\u00e1tor \u00e9s a kett\u0151s 1,0 \u03a9 t\u00e1pegys\u00e9gi tekercs z\u00f6kken\u0151mentes g\u0151zt \u00e9s gazdag \u00edzt biztos\u00edt."
+      ],
+      "h1_count": 1,
+      "word_count": 1315,
+      "canonical": "https://vapesio.com/product/bang-leader-80k-puffs/",
+      "inlinks": 6,
+      "outlinks": 39,
+      "images_total": 35,
+      "images_missing_alt": 15,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/bang-leader-85k-puffs",
+      "final_url": "https://vapesio.com/product/bang-leader-85k-puffs",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Bang Leader 85K 3 az 1-ben eldobhat\u00f3 vape | Vapesio - Magyarorsz\u00e1g",
+      "title_len": 66,
+      "meta_description": "Bang Leader 85K Puffs disposable vape,85000 puffs,3\u2011flavor,1.0\u03a9 mesh coil,smart display,850mAh USB\u2011C,multiple nicotine strengths.",
+      "desc_len": 129,
+      "h1": [
+        "Bang Leader 85K 3 az 1-ben eldobhat\u00f3 vape, kb. 85 000 slukk, 3 az 1-ben, 850 mAh, Type-C, 1,0 \u03a9 mesh, okos kijelz\u0151"
+      ],
+      "h1_count": 1,
+      "word_count": 1344,
+      "canonical": "https://vapesio.com/product/bang-leader-85k-puffs/",
+      "inlinks": 10,
+      "outlinks": 39,
+      "images_total": 41,
+      "images_missing_alt": 18,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/bang-leader-stoll-120k",
+      "final_url": "https://vapesio.com/product/bang-leader-stoll-120k",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Bang Leader Stoll 120K 2 az 1-ben vape - Vapesio - Magyarorsz\u00e1g",
+      "title_len": 63,
+      "meta_description": "Bang Leader Stoll 120K k\u00e9t\u00edz\u0171 eldobhat\u00f3 e-cigaretta. 1.0\u03a9 h\u00e1l\u00f3s tekercs, 650mAh Type-C akku, ak\u00e1r 120 000 slukk, hosszan tart\u00f3 \u00e9lm\u00e9ny.",
+      "desc_len": 134,
+      "h1": [
+        "Bang Leader Stoll 120K 2 az 1-ben vape, kb. 120 000 slukk, 2 az 1-ben, 650 mAh, Type-C, 1,0 \u03a9 mesh, LCD"
+      ],
+      "h1_count": 1,
+      "word_count": 793,
+      "canonical": "https://vapesio.com/product/bang-leader-stoll-120k/",
+      "inlinks": 115,
+      "outlinks": 40,
+      "images_total": 20,
+      "images_missing_alt": 8,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Product",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/bang-leader-stoll-300k-6-az-1",
+      "final_url": "https://vapesio.com/product/bang-leader-stoll-300k-6-az-1",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Bang Leader Stoll 300K 6 az 1-ben vape - Vapesio - Magyarorsz\u00e1g",
+      "title_len": 63,
+      "meta_description": "Stoll 300K: Bang Leader eldobhat\u00f3 vape. Hat \u00edz, LCD kijelz\u0151, Type-C, 92 ml, 2% nikotin. Ak\u00e1r 350 000 slukk a lista szerint.",
+      "desc_len": 123,
+      "h1": [
+        "Bang Leader Stoll 300K 6 az 1-ben vape, Az intelligens kijelz\u0151, a gyors t\u00f6lt\u00e9s Type-C porton kereszt\u00fcl \u00e9s a dupla f\u0171t\u0151sz\u00e1las h\u00e1l\u00f3s kialak\u00edt\u00e1s z\u00f6kken\u0151mentes \u00e9s k\u00e9nyelmes haszn\u00e1latot biztos\u00edt."
+      ],
+      "h1_count": 1,
+      "word_count": 1026,
+      "canonical": "https://vapesio.com/product/bang-leader-stoll-300k-6-az-1/",
+      "inlinks": 115,
+      "outlinks": 42,
+      "images_total": 12,
+      "images_missing_alt": 4,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/bang-leader-stoll-350k",
+      "final_url": "https://vapesio.com/product/bang-leader-stoll-350k",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Stoll 350K 8 az 1-ben \u2013 Bang Leader | Vapesio - Magyarorsz\u00e1g",
+      "title_len": 60,
+      "meta_description": "Bang Leader Stoll 350K eldobhat\u00f3 vape, 8 az 1-ben \u00edz, 350 000 slukk, h\u00e1l\u00f3s tekercs, LED kijelz\u0151 \u00e9s C t\u00edpus\u00fa gyorst\u00f6lt\u00e9s a gazdag, vegyes g\u0151z\u00f6l\u00e9si \u00e9lm\u00e9ny\u00e9rt.",
+      "desc_len": 156,
+      "h1": [
+        "Bang Leader Stoll 350K 8 az 1-ben vape, 1.0\u03a9 h\u00e1l\u00f3s tekercs, 8 az 1-ben rendszer t\u00f6bbf\u00e9le \u00edzzel"
+      ],
+      "h1_count": 1,
+      "word_count": 1417,
+      "canonical": "https://vapesio.com/product/bang-leader-stoll-350k/",
+      "inlinks": 115,
+      "outlinks": 39,
+      "images_total": 32,
+      "images_missing_alt": 14,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/bang-leader-stoll-520k-puffs",
+      "final_url": "https://vapesio.com/product/bang-leader-stoll-520k-puffs",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Bang Leader Stoll 520K Puffs \u2013 eldobhat\u00f3 | vapesio - Magyarorsz\u00e1g",
+      "title_len": 65,
+      "meta_description": "Bang Leader Stoll 520K Puffs 42 ml kapacit\u00e1ssal, 1000 mAh t\u00f6lthet\u0151 akkuval, 0,4 \u03a9-os sub-ohm h\u00e1l\u00f3s porlaszt\u00f3val, \u00e1ll\u00edthat\u00f3 l\u00e9g\u00e1raml\u00e1ssal \u00e9s digit\u00e1lis kijelz\u0151vel",
+      "desc_len": 160,
+      "h1": [
+        "Bang Leader Stoll 520K Puffs, 520K slukk, 42 ml, Type-C \u00fajrat\u00f6lthet\u0151"
+      ],
+      "h1_count": 1,
+      "word_count": 1075,
+      "canonical": "https://vapesio.com/product/bang-leader-stoll-520k-puffs/",
+      "inlinks": 115,
+      "outlinks": 38,
+      "images_total": 17,
+      "images_missing_alt": 6,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/bang-legend-120k",
+      "final_url": "https://vapesio.com/product/bang-legend-120k",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Bang Legend 120K 5 az 1-ben vape - Vapesio - Magyarorsz\u00e1g",
+      "title_len": 57,
+      "meta_description": "Bang Legend 120K eldobhat\u00f3 5 az 1-ben e-cigaretta. Ak\u00e1r 120 000 slukkot b\u00edr ki, 5 \u00edz\u0171 rendszer, LED kijelz\u0151, C t\u00edpus\u00fa t\u00f6lt\u00e9s. Nagykereskedelmi aj\u00e1nlat.",
+      "desc_len": 151,
+      "h1": [
+        "Bang Legend 120K 5 az 1-ben vape, Bang Legend 120K Eldobhat\u00f3 5 az 1-ben E-cigaretta | 850mAh, LED kijelz\u0151, 5 kapcsolhat\u00f3 \u00edz, nagykereskedelmi szippant\u00e1sok"
+      ],
+      "h1_count": 1,
+      "word_count": 925,
+      "canonical": "https://vapesio.com/product/bang-legend-120k/",
+      "inlinks": 115,
+      "outlinks": 40,
+      "images_total": 28,
+      "images_missing_alt": 12,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Product",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/bang-legend-6-in-1-150000-puffs",
+      "final_url": "https://vapesio.com/product/bang-legend-6-in-1-150000-puffs",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Bang Legend 150 6-in-1 Vape | vapesio - Magyarorsz\u00e1g",
+      "title_len": 52,
+      "meta_description": "Rendeld meg a Bang Legend 150 (6-in-1 150000 Puffs) eldobhat\u00f3 vape-et! 6 \u00edz egy k\u00e9sz\u00fcl\u00e9kben, Type-C gyors t\u00f6lt\u00e9s \u00e9s sz\u00e1ll\u00edt\u00e1s. V\u00e1s\u00e1rolj most!",
+      "desc_len": 141,
+      "h1": [
+        "Bang Legend 6-in-1 150000 Puffs, kb. 150 000 slukk, 6 az 1-ben, 60 ml (6x10 ml), 650 mAh, Type-C"
+      ],
+      "h1_count": 1,
+      "word_count": 1091,
+      "canonical": "https://vapesio.com/product/bang-legend-6-in-1-150000-puffs/",
+      "inlinks": 115,
+      "outlinks": 39,
+      "images_total": 30,
+      "images_missing_alt": 13,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/hiphop-e-hookan-80k",
+      "final_url": "https://vapesio.com/product/hiphop-e-hookan-80k",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "HIPHOP E-HOOKAH 80K \uff5c vapesio - Magyarorsz\u00e1g",
+      "title_len": 44,
+      "meta_description": "V\u00e1s\u00e1rold meg a HIPHOP E-HOOKAH 80K eldobhat\u00f3 vape-et! Ak\u00e1r 80 000 slukk, hosszan tart\u00f3 akkumul\u00e1tor \u00e9s pr\u00e9mium \u00edzek. Rendelj most gyors sz\u00e1ll\u00edt\u00e1ssal!",
+      "desc_len": 148,
+      "h1": [
+        "HIPHOP E-HOOKAN 80K, kb. 80 000 slukk, Type-C \u00fajrat\u00f6lthet\u0151"
+      ],
+      "h1_count": 1,
+      "word_count": 642,
+      "canonical": "https://vapesio.com/product/hiphop-e-hookan-80k/",
+      "inlinks": 3,
+      "outlinks": 36,
+      "images_total": 15,
+      "images_missing_alt": 8,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/merry-mi-kitty-s-40000-puffs",
+      "final_url": "https://vapesio.com/product/merry-mi-kitty-s-40000-puffs",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Merry Mi Kitty S 40000 Puffs \u2013 eldobhat\u00f3 | vapesio - Magyarorsz\u00e1g",
+      "title_len": 65,
+      "meta_description": "Merry Mi Kitty S 40000 Puffs \u2013 eldobhat\u00f3. Citrom-lime / Cseresznye-citrom / Feh\u00e9r barack oolong tea. Eredeti term\u00e9k, EU rakt\u00e1rr\u00f3l, 7 napos t\u00e1mogat\u00e1s.",
+      "desc_len": 149,
+      "h1": [
+        "Merry Mi Kitty S 40000 Puffs, 40000 slukk, 24 ml, Type-C \u00fajrat\u00f6lthet\u0151"
+      ],
+      "h1_count": 1,
+      "word_count": 1037,
+      "canonical": "https://vapesio.com/product/merry-mi-kitty-s-40000-puffs/",
+      "inlinks": 5,
+      "outlinks": 37,
+      "images_total": 25,
+      "images_missing_alt": 12,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/merrymi-blade-30k",
+      "final_url": "https://vapesio.com/product/merrymi-blade-30k",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "MERRYMI Blade 30K 3 az 1-ben e-cigaretta 30K slukk | vapesio - Magyarorsz\u00e1g",
+      "title_len": 75,
+      "meta_description": "MERRYMI Blade 30K 26 ml kapacit\u00e1ssal, 10\u201326 W \u00e1ll\u00edthat\u00f3 teljes\u00edtm\u00e9nnyel (9 fokozat), dupla h\u00e1l\u00f3s porlaszt\u00f3val, \u00e1ll\u00edthat\u00f3 l\u00e9g\u00e1raml\u00e1ssal \u00e9s LED kijelz\u0151vel.",
+      "desc_len": 153,
+      "h1": [
+        "MERRYMI Blade 30K, 30K slukk, Type-C \u00fajrat\u00f6lthet\u0151, kijelz\u0151"
+      ],
+      "h1_count": 1,
+      "word_count": 1153,
+      "canonical": "https://vapesio.com/product/merrymi-blade-30k/",
+      "inlinks": 4,
+      "outlinks": 37,
+      "images_total": 43,
+      "images_missing_alt": 21,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/mystery-box-vape",
+      "final_url": "https://vapesio.com/product/mystery-box-vape",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Vape Mystery Box \u2013 2700-8400 Ft | Vapesio - Magyarorsz\u00e1g",
+      "title_len": 56,
+      "meta_description": "Vape Mystery Box: v\u00e9letlenszer\u0171en k\u00fcld\u00fcnk egy e-cigarett\u00e1t 2700-8400 Ft \u00e9rt\u00e9kben. M\u00e1rk\u00e1t \u00e9s \u00edzt nem v\u00e1laszthatsz. Ut\u00e1nv\u00e9tes fizet\u00e9s Magyarorsz\u00e1gon!",
+      "desc_len": 147,
+      "h1": [
+        "Mystery Box Vape, Vakdoboz: eredeti meglepet\u00e9s, ut\u00e1nv\u00e9ttel."
+      ],
+      "h1_count": 1,
+      "word_count": 605,
+      "canonical": "https://vapesio.com/product/mystery-box-vape/",
+      "inlinks": 115,
+      "outlinks": 39,
+      "images_total": 10,
+      "images_missing_alt": 3,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/qq-bang-100k-puffs",
+      "final_url": "https://vapesio.com/product/qq-bang-100k-puffs",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "QQ Bang 100K eldobhat\u00f3 vape | Vapesio - Magyarorsz\u00e1g",
+      "title_len": 52,
+      "meta_description": "QQ BANG 100K: ak\u00e1r 100 000 slukko, dupla h\u00e1l\u00f3s tekercs, 650mAh, C-t\u00edpus t\u00f6lt\u00e9s. V\u00e1s\u00e1rold a Vapezio EU rakt\u00e1rb\u00f3l, 3 nap sz\u00e1ll\u00edt\u00e1s, ut\u00e1nv\u00e9t lehets\u00e9ges.",
+      "desc_len": 149,
+      "h1": [
+        "QQ Bang 100K eldobhat\u00f3 vape, Elektronikus cigaretta dupla h\u00e1l\u00f3s f\u0171t\u0151vel. Kompakt h\u00e1z, 650 mAh-s akkumul\u00e1tor, USB-C t\u00f6lt\u00e9s, eldobhat\u00f3 gy\u00fcm\u00f6lcs\u00edz\u0171 e-cigaretta."
+      ],
+      "h1_count": 1,
+      "word_count": 736,
+      "canonical": "https://vapesio.com/product/qq-bang-100k-puffs/",
+      "inlinks": 15,
+      "outlinks": 41,
+      "images_total": 28,
+      "images_missing_alt": 12,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Product",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/qq-bang-120k-puffs-disposable-vape",
+      "final_url": "https://vapesio.com/product/qq-bang-120k-puffs-disposable-vape",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "QQ Bang 120K eldobhat\u00f3 vape | Vapesio - Magyarorsz\u00e1g",
+      "title_len": 52,
+      "meta_description": "QQ Bang 120K eldobhat\u00f3 vape: kb. 120 000 slukk, egy \u00edz, 650 mAh Type-C, LED. Ut\u00e1nv\u00e9t, EU rakt\u00e1r, min. 2 db. Az \u00e1r a lapon. 18+.",
+      "desc_len": 127,
+      "h1": [
+        "QQ Bang 120K eldobhat\u00f3 vape, Eldobhat\u00f3 e-cigaretta nagy kapacit\u00e1ssal, LED kijelz\u0151vel, 3% nikotintartalommal, C t\u00edpus\u00fa gyorst\u00f6lt\u00e9ssel, t\u00f6bb \u00edzes\u00edt\u00e9s\u0171 eldobhat\u00f3 e-cigaretta"
+      ],
+      "h1_count": 1,
+      "word_count": 746,
+      "canonical": "https://vapesio.com/product/qq-bang-120k-puffs-disposable-vape/",
+      "inlinks": 10,
+      "outlinks": 43,
+      "images_total": 28,
+      "images_missing_alt": 12,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Product",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/qq-bang-150k",
+      "final_url": "https://vapesio.com/product/qq-bang-150k",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "QQ Bang 150K eldobhat\u00f3 vape - Vapesio - Magyarorsz\u00e1g",
+      "title_len": 52,
+      "meta_description": "A QQ Bang 150K Puff 150 000 impulzusra k\u00e9pes, 650 mAh USB\u2011C t\u00f6lt\u00e9s, \u00e9s 1,0 \u03a9-os k\u00e9tmagos cs\u0151vel rendelkezik. Egyszer\u0171en bel\u00e9legz\u00e9ssel aktiv\u00e1lhat\u00f3.",
+      "desc_len": 146,
+      "h1": [
+        "QQ Bang 150K eldobhat\u00f3 vape, A 650 mAh t\u00f6lthet\u0151 akkumul\u00e1tor ak\u00e1r 150 000 helyre is k\u00e9pes, \u00e9s t\u00e1mogatja az USB Type-C t\u00f6lt\u00e9st a k\u00e9zi haszn\u00e1lat \u00e9rdek\u00e9ben."
+      ],
+      "h1_count": 1,
+      "word_count": 1080,
+      "canonical": "https://vapesio.com/product/qq-bang-150k/",
+      "inlinks": 115,
+      "outlinks": 37,
+      "images_total": 31,
+      "images_missing_alt": 13,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/qq-bang-180k",
+      "final_url": "https://vapesio.com/product/qq-bang-180k",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "QQ Bang 180K eldobhat\u00f3 vape | Vapesio - Magyarorsz\u00e1g",
+      "title_len": 52,
+      "meta_description": "QQ Bang 180K eldobhat\u00f3 vape, 180000 slukk, 650 mAh USB\u2011C t\u00f6lt\u00e9s, Quad Mesh tekercs, LCD kijelz\u0151, 2\u20115% nikotin, automatikus aktiv\u00e1l\u00e1s.",
+      "desc_len": 133,
+      "h1": [
+        "QQ Bang 180K eldobhat\u00f3 vape, Ak\u00e1r 180 000 port, 650 mAh t\u00f6lthet\u0151 akkumul\u00e1tor, C t\u00edpus\u00fa t\u00f6lt\u00e9s. 4 \u00d7 1.2\u03a9 n\u00e9gy csatlakoz\u00f3, LCD kijelz\u0151, a mindennapi haszn\u00e1latra alkalmas."
+      ],
+      "h1_count": 1,
+      "word_count": 878,
+      "canonical": "https://vapesio.com/product/qq-bang-180k/",
+      "inlinks": 6,
+      "outlinks": 41,
+      "images_total": 20,
+      "images_missing_alt": 8,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Product",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/qq-bang-200k-puffs",
+      "final_url": "https://vapesio.com/product/qq-bang-200k-puffs",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "QQ Bang 200k Puffs \u2013 eldobhat\u00f3 | vapesio - Magyarorsz\u00e1g",
+      "title_len": 55,
+      "meta_description": "QQ Bang 200K eldobhat\u00f3 elektromos cigaretta 0.4 Ohmos h\u00e1romr\u00e9teg\u0171 mesh tekerccsel, 1200 mAh akkumul\u00e1torral \u00e9s Type-C t\u00f6lt\u00e9ssel Magyarorsz\u00e1gon \u2013 vapesio!",
+      "desc_len": 152,
+      "h1": [
+        "QQ Bang 200k Puffs, 200k slukk, Type-C \u00fajrat\u00f6lthet\u0151, 0,4\u03a9 h\u00e1romr\u00e9teg\u0171 h\u00e1l\u00f3tekerccsel"
+      ],
+      "h1_count": 1,
+      "word_count": 1098,
+      "canonical": "https://vapesio.com/product/qq-bang-200k-puffs/",
+      "inlinks": 115,
+      "outlinks": 38,
+      "images_total": 27,
+      "images_missing_alt": 11,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/qq-bang-500k-dsk093",
+      "final_url": "https://vapesio.com/product/qq-bang-500k-dsk093",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "QQ BANG 500K-DSK093 \u2013 eldobhat\u00f3 | vapesio - Magyarorsz\u00e1g",
+      "title_len": 56,
+      "meta_description": "QQ BANG 500K-DSK093 v\u00edzipipa st\u00edlus\u00fa diz\u00e1jnnal, hangulatf\u00e9nnyel, 1500 mAh Type-C akkuval, 0,5 \u03a9 dupla h\u00e1l\u00f3s porlaszt\u00f3val \u00e9s Eco/Standard/Pulse m\u00f3ddal.",
+      "desc_len": 150,
+      "h1": [
+        "QQ BANG 500K-DSK093, 500K slukk, Type-C \u00fajrat\u00f6lthet\u0151, 0,5\u03a9 dupla mesh"
+      ],
+      "h1_count": 1,
+      "word_count": 1154,
+      "canonical": "https://vapesio.com/product/qq-bang-500k-dsk093/",
+      "inlinks": 115,
+      "outlinks": 38,
+      "images_total": 23,
+      "images_missing_alt": 9,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/solaris-champagne-vape-30000",
+      "final_url": "https://vapesio.com/product/solaris-champagne-vape-30000",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Solaris Champagne Vape 30K | Vapesio - Magyarorsz\u00e1g",
+      "title_len": 51,
+      "meta_description": "Solaris Champagne: kb. 30 000 slukk, 20 ml, 600 mAh Type-C, pezsg\u0151s\u00fcveg diz\u00e1jn. Ut\u00e1nv\u00e9t, EU rakt\u00e1r, min. 2 db. Az \u00e1r a lapon. 18+.",
+      "desc_len": 130,
+      "h1": [
+        "Solaris Champagne 30K eldobhat\u00f3 vape, kb. 30 000 slukk, 600 mAh, LED, Type-C"
+      ],
+      "h1_count": 1,
+      "word_count": 734,
+      "canonical": "https://vapesio.com/product/solaris-champagne-vape-30000/",
+      "inlinks": 6,
+      "outlinks": 43,
+      "images_total": 28,
+      "images_missing_alt": 12,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Product",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/product/solaris-tequila-don-leon-1942-30k",
+      "final_url": "https://vapesio.com/product/solaris-tequila-don-leon-1942-30k",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Solaris Tequila Don Leon 1942 | Vapesio - Magyarorsz\u00e1g",
+      "title_len": 54,
+      "meta_description": "Solaris Tequila Don Leon 1942: kb. 30 000 slukk, 650 mAh Type-C, tequila \u00edz. Ut\u00e1nv\u00e9t, EU rakt\u00e1r, min. 2 db. Az \u00e1r a lapon. 18+.",
+      "desc_len": 127,
+      "h1": [
+        "Solaris Tequila Don Leon 1942 30K vape, kb. 30 000 slukk, 24 ml, 650 mAh, Type-C, LED, 1,2 \u03a9 mesh, 2% nikotin"
+      ],
+      "h1_count": 1,
+      "word_count": 703,
+      "canonical": "https://vapesio.com/product/solaris-tequila-don-leon-1942-30k/",
+      "inlinks": 10,
+      "outlinks": 41,
+      "images_total": 18,
+      "images_missing_alt": 7,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Product",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/puff-slukk-k-dobozon",
+      "final_url": "https://vapesio.com/puff-slukk-k-dobozon",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Puff, slukk, K a dobozon: h\u00e1rom sz\u00f3 | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 67,
+      "meta_description": "Puff, slukk, K: ugyanaz a h\u00faz\u00e1ssz\u00e1m h\u00e1rom \u00edr\u00e1sm\u00f3ddal. \u00cdgy olvasd a dobozt, \u00e9s \u00edgy ne keverd \u00f6ssze a napokkal, az \u00e1rral vagy a mAh-val \u2013 18+. \u2014 Vapesio",
+      "desc_len": 150,
+      "h1": [
+        "Puff, slukk, K a dobozon: h\u00e1rom sz\u00f3"
+      ],
+      "h1_count": 1,
+      "word_count": 1222,
+      "canonical": "https://vapesio.com/puff-slukk-k-dobozon/",
+      "inlinks": 5,
+      "outlinks": 59,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/qq-bang-100-120-150-180",
+      "final_url": "https://vapesio.com/qq-bang-100-120-150-180",
+      "status": 404,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": null,
+      "title_len": 0,
+      "meta_description": null,
+      "desc_len": 0,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 0,
+      "canonical": null,
+      "inlinks": 4,
+      "outlinks": 0,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/rendeles-kovetes",
+      "final_url": "https://vapesio.com/rendeles-kovetes",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Rendel\u00e9s k\u00f6vet\u00e9se | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 49,
+      "meta_description": "[sk_b2b_order_track] \u2014 Vapesio",
+      "desc_len": 30,
+      "h1": [
+        "Rendel\u00e9s k\u00f6vet\u00e9se"
+      ],
+      "h1_count": 1,
+      "word_count": 29,
+      "canonical": "https://vapesio.com/rendeles-kovetes/",
+      "inlinks": 115,
+      "outlinks": 35,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/rendeleskovetes-hol-nezed-a-statuszt",
+      "final_url": "https://vapesio.com/rendeleskovetes-hol-nezed-a-statuszt",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Rendel\u00e9sk\u00f6vet\u00e9s: hol n\u00e9zed a st\u00e1tuszt | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 69,
+      "meta_description": "A vape rendel\u00e9sk\u00f6vet\u00e9s a Vapesi\u00f3n a st\u00e1tuszoldalon \u00e9s a [\u2026] \u2014 Vapesio",
+      "desc_len": 69,
+      "h1": [
+        "Rendel\u00e9sk\u00f6vet\u00e9s: hol n\u00e9zed a st\u00e1tuszt"
+      ],
+      "h1_count": 1,
+      "word_count": 355,
+      "canonical": "https://vapesio.com/rendeleskovetes-hol-nezed-a-statuszt/",
+      "inlinks": 4,
+      "outlinks": 49,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/rolunk",
+      "final_url": "https://vapesio.com/rolunk",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "R\u00f3lunk | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 38,
+      "meta_description": "Kik vagyunk A Vapesio magyarorsz\u00e1gi e-cigaretta web\u00e1ruh [\u2026] \u2014 Vapesio",
+      "desc_len": 69,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 210,
+      "canonical": "https://vapesio.com/rolunk/",
+      "inlinks": 115,
+      "outlinks": 35,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/shop",
+      "final_url": "https://vapesio.com/shop",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "E-cigaretta bolt | Vapesio \u2013 eldobhat\u00f3 vape web\u00e1ruh\u00e1z",
+      "title_len": 53,
+      "meta_description": "E-cigaretta bolt Vapesio \u2014 eldobhat\u00f3 vape katal\u00f3gus. Ut\u00e1nv\u00e9t (COD), EU rakt\u00e1r, 3 napos sz\u00e1ll\u00edt\u00e1s, garant\u00e1lt min\u0151s\u00e9g. 18+.",
+      "desc_len": 121,
+      "h1": [
+        "Shop"
+      ],
+      "h1_count": 1,
+      "word_count": 1241,
+      "canonical": "https://vapesio.com/shop/",
+      "inlinks": 115,
+      "outlinks": 60,
+      "images_total": 40,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/shop?on_sale=1",
+      "final_url": "https://vapesio.com/shop?on_sale=1",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "E-cigaretta bolt | Vapesio \u2013 eldobhat\u00f3 vape web\u00e1ruh\u00e1z",
+      "title_len": 53,
+      "meta_description": "E-cigaretta bolt Vapesio \u2014 eldobhat\u00f3 vape katal\u00f3gus. Ut\u00e1nv\u00e9t (COD), EU rakt\u00e1r, 3 napos sz\u00e1ll\u00edt\u00e1s, garant\u00e1lt min\u0151s\u00e9g. 18+.",
+      "desc_len": 121,
+      "h1": [
+        "Shop"
+      ],
+      "h1_count": 1,
+      "word_count": 1233,
+      "canonical": "https://vapesio.com/shop/",
+      "inlinks": 115,
+      "outlinks": 60,
+      "images_total": 39,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/switch-duo-vs-twins-35k-vagy-50k-vapesio",
+      "final_url": "https://vapesio.com/switch-duo-vs-twins-35k-vagy-50k-vapesio",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "K\u00e9t \u00edz: kapcsol\u00f3, vagy k\u00e9t tart\u00e1lyfal | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 69,
+      "meta_description": "Switch Duo \u00edzp\u00e1r 35 000-en, vagy Twins k\u00e9t tart\u00e1ly 56 ml-en. Feln\u0151tt v\u00e1s\u00e1rl\u00f3knak. \u2014 Vapesio",
+      "desc_len": 91,
+      "h1": [
+        "K\u00e9t \u00edz: kapcsol\u00f3, vagy k\u00e9t tart\u00e1lyfal"
+      ],
+      "h1_count": 1,
+      "word_count": 426,
+      "canonical": "https://vapesio.com/switch-duo-vs-twins-35k-vagy-50k-vapesio/",
+      "inlinks": 1,
+      "outlinks": 46,
+      "images_total": 2,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/telep-vagy-liquid-fogy-el-eldobhato-vape-vapesio",
+      "final_url": "https://vapesio.com/telep-vagy-liquid-fogy-el-eldobhato-vape-vapesio",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Telep mer\u00fcl, vagy a liquid fogy el el\u0151bb | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 72,
+      "meta_description": "A slukksz\u00e1m nem d\u00f6nti el, a telep mer\u00fcl-e vagy a liquid fogy el. H\u00e1rom ar\u00e1ny a Vapesio polc\u00e1n. Feln\u0151tt v\u00e1s\u00e1rl\u00f3knak. \u2014 Vapesio",
+      "desc_len": 125,
+      "h1": [
+        "Telep mer\u00fcl, vagy a liquid fogy el el\u0151bb"
+      ],
+      "h1_count": 1,
+      "word_count": 661,
+      "canonical": "https://vapesio.com/telep-vagy-liquid-fogy-el-eldobhato-vape-vapesio/",
+      "inlinks": 32,
+      "outlinks": 58,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/type-c-toltes-eldobhato-vape",
+      "final_url": "https://vapesio.com/type-c-toltes-eldobhato-vape",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Type-C t\u00f6lt\u00e9s eldobhat\u00f3 g\u00e9pen: mit jele\u2026 | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 72,
+      "meta_description": "A Type-C t\u00f6lt\u00e9s vape nem azt jelenti, hogy a g\u00e9p \u201e\u00fajrat [\u2026] \u2014 Vapesio",
+      "desc_len": 69,
+      "h1": [
+        "Type-C t\u00f6lt\u00e9s eldobhat\u00f3 g\u00e9pen: mit jelent"
+      ],
+      "h1_count": 1,
+      "word_count": 410,
+      "canonical": "https://vapesio.com/type-c-toltes-eldobhato-vape/",
+      "inlinks": 11,
+      "outlinks": 48,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/utanvetes-vape-a-futarnal",
+      "final_url": "https://vapesio.com/utanvetes-vape-a-futarnal",
+      "status": 404,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": null,
+      "title_len": 0,
+      "meta_description": null,
+      "desc_len": 0,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 0,
+      "canonical": null,
+      "inlinks": 21,
+      "outlinks": 0,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/vape-izvaltas-gombbal",
+      "final_url": "https://vapesio.com/vape-izvaltas-gombbal",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "\u00cdzv\u00e1lt\u00e1s a gombbal: 2/3/4/8 \u00edz\u0171 g\u00e9peken | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 71,
+      "meta_description": "A vape \u00edzv\u00e1lt\u00e1s modellf\u00fcgg\u0151: gomb, forg\u00f3kapcsol\u00f3 vagy k [\u2026] \u2014 Vapesio",
+      "desc_len": 69,
+      "h1": [
+        "\u00cdzv\u00e1lt\u00e1s a gombbal: 2/3/4/8 \u00edz\u0171 g\u00e9peken"
+      ],
+      "h1_count": 1,
+      "word_count": 391,
+      "canonical": "https://vapesio.com/vape-izvaltas-gombbal/",
+      "inlinks": 4,
+      "outlinks": 51,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/vape-tarolas-fagyvedelem",
+      "final_url": "https://vapesio.com/vape-tarolas-fagyvedelem",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Hol tartsd a g\u00e9pet: h\u0171v\u00f6s, nem fagyaszt\u00f3 | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 72,
+      "meta_description": "A vape t\u00e1rol\u00e1s egyszer\u0171: szobah\u0151 k\u00f6zel\u00e9ben, sz\u00e1razon, g [\u2026] \u2014 Vapesio",
+      "desc_len": 69,
+      "h1": [
+        "Hol tartsd a g\u00e9pet: h\u0171v\u00f6s, nem fagyaszt\u00f3"
+      ],
+      "h1_count": 1,
+      "word_count": 358,
+      "canonical": "https://vapesio.com/vape-tarolas-fagyvedelem/",
+      "inlinks": 3,
+      "outlinks": 49,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/visszakuldes",
+      "final_url": "https://vapesio.com/visszakuldes",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Visszak\u00fcld\u00e9s \u00e9s reklam\u00e1ci\u00f3 | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 58,
+      "meta_description": "A Vapesio bolt visszak\u00fcld\u00e9si \u00e9s reklam\u00e1ci\u00f3s szab\u00e1lyai. [\u2026] \u2014 Vapesio",
+      "desc_len": 68,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 87,
+      "canonical": "https://vapesio.com/visszakuldes/",
+      "inlinks": 115,
+      "outlinks": 35,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://vapesio.com/viszontelado-nagyker-mit-kerj-elobb",
+      "final_url": "https://vapesio.com/viszontelado-nagyker-mit-kerj-elobb",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Viszontelad\u00f3 / nagyker: mit k\u00e9rj el\u0151bb | Vapesio e-cigaretta web\u00e1ruh\u00e1z",
+      "title_len": 70,
+      "meta_description": "A vape viszontelad\u00f3 / nagyker \u00e9rdekl\u0151d\u00e9s a Vapesi\u00f3n az [\u2026] \u2014 Vapesio",
+      "desc_len": 68,
+      "h1": [
+        "Viszontelad\u00f3 / nagyker: mit k\u00e9rj el\u0151bb"
+      ],
+      "h1_count": 1,
+      "word_count": 361,
+      "canonical": "https://vapesio.com/viszontelado-nagyker-mit-kerj-elobb/",
+      "inlinks": 3,
+      "outlinks": 46,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "ImageObject",
+        "Organization",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    }
+  ]
+}

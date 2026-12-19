@@ -25,17 +25,16 @@ const GROUPS = [
     sort: 3,
   },
   {
-    collection: 'content_sys',
-    translation: '系统配置',
-    icon: 'settings',
+    collection: 'content_user_center',
+    translation: '用户中心',
+    icon: 'group',
     sort: 4,
   },
   {
-    collection: 'comment_system',
-    translation: '评论运营（遗留）',
-    icon: 'comment',
-    sort: 98,
-    hidden: true,
+    collection: 'content_sys',
+    translation: '系统配置',
+    icon: 'settings',
+    sort: 5,
   },
   // 旧外壳隐藏，避免三级套娃
   {
@@ -57,16 +56,14 @@ const GROUPS = [
 /** 每个集合放哪个分组、组内排序 */
 const COLLECTION_GROUP = {
   channels: 'content_sys',
-  products: 'comment_system',
-  comment_users: 'content_sys',
-  comment_manager: 'comment_system',
-  ai_summaries: 'comment_system',
+  products: 'content_sys',
+  comment_users: 'content_user_center',
   media_files: 'content_files',
   content_text_assets: 'content_files',
   content_models: 'content_workflow',
   content_ai_jobs: 'content_workflow',
   content_ai_logs: 'content_sys',
-  content_ai_runs: 'content_sys',
+  content_ai_runs: 'content_workflow',
   content_entries: 'content_extend',
   content_types: 'content_extend',
   content_fields: 'content_extend',
@@ -91,8 +88,8 @@ const GROUP_SORT = {
   channels: 2,
   app_settings: 1,
   content_ai_logs: 2,
-  content_ai_runs: 2,
-  comment_users: 3,
+  content_ai_runs: 3,
+  comment_users: 1,
   site_channels: 90,
   content_slots: 91,
   content_categories: 92,
@@ -109,8 +106,6 @@ const HIDDEN_COLLECTIONS = new Set([
   'content_ai_jobs',
   'content_ai_logs',
   'products',
-  'comment_manager',
-  'ai_summaries',
   // 不绑站/渠：侧栏也不再露出
   'sites',
   'channels',
@@ -120,7 +115,7 @@ const COLLECTIONS = [
   {
     collection: 'channels',
     icon: 'store',
-    note: '渠道：创建后自动建评论表 comments_{slug}',
+    note: '销售渠道',
     display_template: '{{name}} ({{slug}})',
     translation: '渠道',
     sort: 1,
@@ -140,23 +135,6 @@ const COLLECTIONS = [
     display_template: '{{email}}',
     translation: '用户邮箱',
     sort: 3,
-  },
-  {
-    collection: 'comment_manager',
-    icon: 'rate_review',
-    note: '统一评论管理（按渠道筛选）',
-    display_template: '评论',
-    translation: '评论',
-    sort: 4,
-    layout: 'comment-manager',
-  },
-  {
-    collection: 'ai_summaries',
-    icon: 'summarize',
-    note: 'AI 生成的购买摘要',
-    display_template: '{{product_id}}',
-    translation: 'AI 摘要',
-    sort: 5,
   },
   {
     collection: 'media_files',
@@ -349,17 +327,6 @@ const COLLECTION_FIELD_META = {
     is_ai_user: { interface: 'boolean', width: 'half', translations: zhTranslation('AI 用户') },
     oidc_sub: { interface: 'input', width: 'half', translations: zhTranslation('OIDC Sub') },
   },
-  ai_summaries: {
-    product_id: { interface: 'select-dropdown-m2o', required: true, translations: zhTranslation('产品') },
-    avg_score: { interface: 'input', readonly: true, translations: zhTranslation('平均分') },
-    summaries: {
-      interface: 'input-code',
-      readonly: true,
-      width: 'full',
-      translations: zhTranslation('摘要列表'),
-      options: { language: 'json' },
-    },
-  },
   app_settings: {
     oidc_token_url: {
       interface: 'input',
@@ -546,8 +513,6 @@ const COLLECTION_FIELD_META = {
         { text: '多选', value: 'multi_select' },
         { text: '媒体', value: 'media' },
         { text: '媒体列表', value: 'media_list' },
-        { text: '用户', value: 'user' },
-        { text: '账号', value: 'account' },
         { text: '标签', value: 'tags' },
         { text: 'JSON', value: 'json' },
       ] },
@@ -555,11 +520,9 @@ const COLLECTION_FIELD_META = {
     },
     required: { interface: 'boolean', width: 'half', translations: zhTranslation('必填') },
     position: { interface: 'input', width: 'half', translations: zhTranslation('排序') },
-    submit_enabled: { interface: 'boolean', width: 'half', translations: zhTranslation('允许提交') },
-    read_enabled: { interface: 'boolean', width: 'half', translations: zhTranslation('允许读取') },
-    login_required: { interface: 'boolean', width: 'half', translations: zhTranslation('提交需登录') },
-    read_login_required: { interface: 'boolean', width: 'half', translations: zhTranslation('读取需登录') },
-    ai_enabled: { interface: 'boolean', width: 'half', translations: zhTranslation('允许 AI') },
+    // 提交/读取/登录开关已下线（提交统一在接口层要求登录），字段只保留 AI 生成 + 列表隐藏
+    ai_enabled: { interface: 'boolean', width: 'half', translations: zhTranslation('允许 AI 生成') },
+    list_hidden: { interface: 'boolean', width: 'half', translations: zhTranslation('列表隐藏') },
     is_system: { interface: 'boolean', hidden: true, width: 'half', translations: zhTranslation('系统字段') },
     enabled: { interface: 'boolean', width: 'half', translations: zhTranslation('启用') },
     options: {
@@ -746,8 +709,6 @@ const COLLECTION_SYSTEM_FIELDS = {
   channels: ['id', 'date_created', 'date_updated'],
   products: ['id', 'date_created', 'date_updated'],
   comment_users: ['id', 'date_created', 'date_updated'],
-  comment_manager: ['id'],
-  ai_summaries: ['id', 'date_updated'],
   media_files: ['id', 'date_created', 'date_updated'],
   content_text_assets: ['id', 'date_created', 'date_updated'],
   app_settings: ['id', 'date_updated'],
@@ -809,7 +770,7 @@ function buildMeta(cfg) {
     singleton: cfg.singleton ?? false,
     hidden: HIDDEN_COLLECTIONS.has(cfg.collection) || cfg.hidden === true,
     translations: zhTranslation(cfg.translation),
-    group: COLLECTION_GROUP[cfg.collection] || 'comment_system',
+    group: COLLECTION_GROUP[cfg.collection] || null,
     sort: GROUP_SORT[cfg.collection] ?? cfg.sort,
     collapse: 'open',
     ...(cfg.layout ? { layout: cfg.layout } : {}),
@@ -1078,10 +1039,6 @@ async function ensureLayoutPreset(token, collection, layout) {
   }
 }
 
-async function ensureCommentLayoutPreset(token) {
-  await ensureLayoutPreset(token, 'comment_manager', 'comment-manager');
-}
-
 /** 删除集合的全部视图预设（含用户级——用户级会遮蔽全局预设） */
 async function deleteCollectionPresets(token, collection) {
   const headers = {
@@ -1119,7 +1076,6 @@ async function ensureContentRunsColumns(token) {
 }
 
 async function ensureMediaFilesLayoutPreset(token) {
-  // 线上媒体库可能残留旧 comment-manager 预设；清掉后回到普通表格
   await deleteCollectionPresets(token, 'media_files');
   await ensureLayoutPreset(token, 'media_files', 'tabular');
 }
@@ -1217,11 +1173,10 @@ async function main() {
     }
   }
 
-  await ensureCommentLayoutPreset(token);
   await ensureContentModelsLayoutPreset(token);
   await configureStudio(token);
   console.log(
-    '\n左侧菜单：扩展信息 / 文件 / 工作流(AI生成) / 系统配置(OIDC·AI运行记录)；站与渠已隐藏',
+    '\n左侧菜单：扩展信息 / 文件内容 / 工作流 / 用户中心 / 系统配置',
   );
 }
 

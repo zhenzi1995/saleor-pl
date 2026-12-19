@@ -1,5 +1,8 @@
 # 评论系统 — 前台开放 API
 
+> ⚠️ 2026-12-18 清理完成：旧评论接口、旧内容 v1 接口、旧评论表与旧账号列已删除。本文旧接口章节仅作历史记录；当前公开接口见 [content-api-v2.md](content-api-v2.md)。
+
+
 ## 基础信息
 
 | 项 | 说明 |
@@ -337,9 +340,8 @@ GET /content/product_review/stats?site=24kvape&channel=jp-market&productSku=BANG
 GET /content/faq?site=24kvape&productSku=BANG-001&locale=en
 ```
 
-返回结构同上，`entries[].data` 只包含当前访客可见字段：
-`read_enabled` 且（未开 `read_login_required`，或请求带有效 Logto Token）。
-**API Key 不能解锁** `read_login_required` 字段。
+返回结构同上，`entries[].data` 只包含启用的字段（读取不需要登录；
+字段级 `read_enabled / read_login_required` 已下线，列表接口会按 `list_hidden` 过滤）。
 
 ### 5.5 提交内容 / 评论
 
@@ -365,9 +367,9 @@ Content-Type: application/json
 
 校验规则：
 
-- 只接受 `submit_enabled` 字段；未知字段直接拒绝
+- 所有启用字段都可提交（字段级提交开关已下线）；未知字段直接拒绝
 - `required` 必填
-- 任一提交字段 `login_required` → 必须带有效 Logto Token
+- 提交必须登录（Logto Token）或带有效 API Key
 - 类型级 `submitPolicy` / `onePerUser` / `moderation` / `verifiedPurchaseRequired`（兼容旧 `verifiedPurchaseOnly`）
 - 评论评分 1～10；媒体最多 6 个；默认写 `content_entries`，`writeComments` 开启时双写旧评论表
 
@@ -675,7 +677,6 @@ Content-Type: application/json
 - Key 必须启用，且属于对应 site
 - `type_keys` 必须包含目标类型；空数组不允许写
 - scope 必须包含 `content:write`
-- 含 `login_required` 字段的类型不能用 API Key 提交
 - API Key 不能管理模型/分类/Key
 - 按请求限频
 
@@ -694,13 +695,14 @@ Content-Type: multipart/form-data
 ### 6.6 文本库（仅管理员，不公开）
 
 ```http
-GET  /content/admin/texts?site=24kvape&folder=/accounts/en
+GET  /content/admin/texts?site=24kvape&search=
 POST /content/admin/texts?site=24kvape
 PATCH /content/admin/texts/:id
 DELETE /content/admin/texts/:id
 ```
 
-正文存 PostgreSQL，不进对象存储。多行文本按行抽样，供 AI「账号」字段使用。
+正文直接存 PostgreSQL，不进对象存储。文本库不再分文件夹，创建接口也不再接收 `folder`。
+用户账号字段改为匹配用户模块的 `user_account`，不再从文本库抽取账号。
 
 ### 6.7 AI 工作流
 
@@ -717,14 +719,13 @@ POST /content/admin/ai-jobs/:id/run   # 立即运行（force 可跑未启用任�
 ```json
 {
   "title": { "prompt": "写标题，语言 {{language}}，产品 {{title}}" },
-  "author": { "textFolder": "/accounts/en" },
   "cover": { "mediaFolder": "/covers" },
   "published_at": { "jitter": { "minSec": 3600, "maxSec": 86400 } }
 }
 ```
 
 执行结果一律写入 `content_entries.status = draft`，`author_kind = workflow`，**不会自动 published**。
-后台「AI 工作流」按字段类型渲染提示词 / 文本库 / 媒体夹 / 抖动，无需手写 JSON（仍可展开高级 JSON）。
+后台「AI 工作流」按字段类型渲染提示词 / 媒体夹 / 抖动，无需手写 JSON（仍可展开高级 JSON）；用户账号由用户模块自动分配。
 
 **任务不绑站/渠**：每个任务配置 `dataApiUrl` + `dataApiPassword`，运行时向数据接口 `POST { "count": N }`（头 `X-Internal-Key`），用返回的产品 JSON 替换提示词标签后再调 AI。  
 前台站示例：`POST /api/public/random-products`（返回 `id/domain/channel/product/language/Specifications/...`）。

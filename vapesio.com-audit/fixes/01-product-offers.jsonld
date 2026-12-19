@@ -1,0 +1,19 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "https://vapesio.com/product/qq-bang-100k-puffs/#product",
+  "name": "QQ Bang 100K eldobható vape",
+  "url": "https://vapesio.com/product/qq-bang-100k-puffs/",
+  "image": [
+    "https://vapesio.com/wp-content/uploads/2026/08/QQ-Bang-100K-Vape-Apple-Grape.webp"
+  ],
+  "description": "QQ BANG 100K: akár 100 000 slukko, dupla hálós tekercs, 650mAh, C-típus töltés. Vásárold a Vapezio EU raktárból, 3 nap szállítás, utánvét lehetséges.",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://vapesio.com/product/qq-bang-100k-puffs/",
+    "price": "4600",
+    "priceCurrency": "HUF",
+    "availability": "https://schema.org/PreOrder",
+    "itemCondition": "https://schema.org/NewCondition"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "url": "https://vapesio.com/product/qq-bang-100k-puffs/",
+  "status_code": 200,
+  "content": "<!DOCTYPE html>\n<html lang=\"hu-HU\" class=\"sk-theme\">\n<head>\n\t<meta charset=\"UTF-8\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n\t<meta name=\"format-detection\" content=\"telephone=no\">\n\t<script id=\"sk-b2b-pixel-stubs\">(function(w){if(typeof w.rdt!=='function'){var r=w.rdt=function(){r.callQueue.push(arguments)};r.callQueue=[]}if(typeof w.snaptr!=='function'){var s=w.snaptr=function(){s.queue.push(arguments)};s.queue=[]}})(window);</script>\n<meta name='",
+  "raw_content": null,
+  "is_spa": false,
+  "extracted_text": "QQ Bang 100K eldobhat\u00f3 vape, Elektronikus cigaretta dupla h\u00e1l\u00f3s f\u0171t\u0151vel. Kompakt h\u00e1z, 650 mAh-s akkumul\u00e1tor, USB-C t\u00f6lt\u00e9s, eldobhat\u00f3 gy\u00fcm\u00f6lcs\u00edz\u0171 e-cigaretta.\nOriginal price was: 5 800,00 Ft.4 600,00 FtCurrent price is: 4 600,00 Ft.\n\t\t\t\t\tV\u00e1lassz \u00edzt\n\t\t\t\t\nPeach Ice\n\t\t\t\t\n\t\t\t\nNincs rakt\u00e1ron, ez\u00e9rt el\u0151rendel\u00e9s. Be\u00e9rkez\u00e9s ut\u00e1n k\u00fcldj\u00fck.\n- EU rakt\u00e1r Sz\u00e1ll\u00edt\u00e1s Eur\u00f3b\u00f3l \u2014 v\u00e1m n\u00e9lk\u00fcl\n- Sz\u00e1ll\u00edt\u00e1s kb. 20 dec.\u201325 dec. Fut\u00e1r Magyarorsz\u00e1gon\n- Ut\u00e1nv\u00e9t (COD) Min. 2 darab\nCsak 18+.\nV\u00e9lem\u00e9nyek\n0 v\u00e9lem\u00e9ny\nNincs v\u00e9lem",
+  "publication_date": "2026-12-14",
+  "accessibility_tree": null,
+  "accessibility_error": null,
+  "accessibility_partial": false,
+  "headers": {
+    "Date": "Mon, 14 Dec 2026 18:21:26 GMT",
+    "Content-Type": "text/html; charset=UTF-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Server": "cloudflare",
+    "x-powered-by": "PHP/8.2.31",
+    "permissions-policy": "private-state-token-redemption=(self \"https://www.google.com\" \"https://www.gstatic.com\" \"https://recaptcha.net\" \"https://challenges.cloudflare.com\" \"https://hcaptcha.com\"), private-state-token-issuance=(self \"https://www.google.com\" \"https://www.gstatic.com\" \"https://recaptcha.net\" \"https://challenges.cloudflare.com\" \"https://hcaptcha.com\")",
+    "link": "<https://vapesio.com/wp-json/>; rel=\"https://api.w.org/\", <https://vapesio.com/wp-json/wp/v2/product/74>; rel=\"alternate\"; title=\"JSON\"; type=\"application/json\", <https://vapesio.com/?p=74>; rel=shortlink",
+    "vary": "Accept-Encoding",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "Cache-Control": "no-cache",
+    "strict-transport-security": "max-age=31536000",
+    "cf-cache-status": "DYNAMIC",
+    "Server-Timing": "cfCacheStatus;desc=\"DYNAMIC\", cfEdge;dur=4,cfOrigin;dur=1374",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=niPhgM58scZLaIafIVQmjW%2F9lHTH5Rs7hN9JTAosCtA7qOuqCs6XFE0mmdFYK2pkozwHsULLXEiJ1%2FM2m%2FW%2F8KTkGK%2B%2BcpVjJvyXGrImMR4h0xZlZLVQt%2BneHKpeHQ%3D%3D\"}]}",
+    "Content-Encoding": "gzip",
+    "CF-RAY": "a69f3a6af94dd798-NRT",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "redirect_chain": [
+    {
+      "url": "https://vapesio.com/product/qq-bang-100k-puffs",
+      "status_code": 301
+    }
+  ],
+  "console_errors": [],
+  "render_diagnostics": [],
+  "render_engine": null,
+  "render_ms": null,
+  "mode_used": "raw",
+  "too_large": false,
+  "js_gap": null,
+  "sandbox": null,
+  "error": null,
+  "structured_data": {
+    "block_count": 1,
+    "processed_count": 1,
+    "total_bytes": 4355,
+    "truncated": false,
+    "blocks": [
+      {
+        "index": 1,
+        "size_bytes": 4355,
+        "valid": true,
+        "types": [
+          "AggregateRating",
+          "BreadcrumbList",
+          "EntryPoint",
+          "ImageObject",
+          "ListItem",
+          "Organization",
+          "Person",
+          "Product",
+          "PropertyValueSpecification",
+          "Rating",
+          "ReadAction",
+          "Review",
+          "SearchAction",
+          "WebPage",
+          "WebSite"
+        ],
+        "types_truncated": false
+      }
+    ]
+  },
+  "truncation": {
+    "limit": 500,
+    "fields": {
+      "content": {
+        "original_chars": 159221,
+        "returned_chars": 500,
+        "truncated": true
+      },
+      "extracted_text": {
+        "original_chars": 630,
+        "returned_chars": 500,
+        "truncated": true
+      }
+    }
+  },
+  "output_written": true
+}

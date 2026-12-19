@@ -1,28 +1,80 @@
 import { decodeJwt } from 'jose';
-import {
-  bootstrapExistingChannels,
-  createCommentTable,
-  deleteCommentsByProductId,
-  deleteCommentsByUserId,
-  dropCommentTable,
-} from '../lib/comment-table.js';
-import {
-  runDailyAiComments,
-  runSummaryTasksIfDue,
-} from '../lib/ai-tasks.js';
 import { ensureAiUserPool } from '../lib/ai-users.js';
 import { syncSaleorProducts } from '../lib/saleor-sync.js';
-import { bootstrapStudioFields } from '../lib/studio-bootstrap.js';
-import { bootstrapContentEngine } from '../lib/content-bootstrap.js';
+import { bootstrapContentLayouts, bootstrapStudioFields } from '../lib/studio-bootstrap.js';
+import { bootstrapContentEngine, bindAccountFieldToType } from '../lib/content-bootstrap.js';
 import { bootstrapContentNav } from '../lib/nav-bootstrap.js';
 import { defaultSiteKey } from '../lib/content-schema.js';
 import { migrateAiJobPasswords, runDueAiJobs } from '../lib/content-ai-jobs.js';
+import { loadAccountProfiles } from '../lib/content-account.js';
+import { buildPublicUser } from '../lib/user-public.js';
 import {
   LOGOUT_HTML,
   STUDIO_TRIM_CSS,
   STUDIO_TRIM_JS,
   trimSettings,
 } from '../lib/studio-trim.js';
+
+
+function asJsonObject(value) {
+  if (value && typeof value === 'object' && !Array.isArray(value)) return { ...value };
+  if (typeof value === 'string' && value.trim()) {
+    try {
+      const parsed = JSON.parse(value);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return { ...parsed };
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
+/** Directus 后台 / 原生 API 读取 content_entries 时：账号脱敏，并附上用户模块的公开资料。 */
+async function decorateContentEntriesForRead(records, database) {
+  const list = Array.isArray(records) ? records : records ? [records] : [];
+  const rawByRecord = new Map();
+  const accounts = [];
+  for (const record of list) {
+    const data = asJsonObject(record?.data);
+    const raw = typeof data?.account === 'string' ? data.account.trim() : '';
+    rawByRecord.set(record, raw);
+    if (raw) accounts.push(raw);
+  }
+  let profiles = new Map();
+  if (accounts.length) {
+    try {
+      profiles = await loadAccountProfiles(database, accounts);
+    } catch {
+      profiles = new Map();
+    }
+  }
+  for (const record of list) {
+    if (!record || typeof record !== 'object') continue;
+    const raw = rawByRecord.get(record) || '';
+    if (!raw) {
+      record.user = null;
+      continue;
+    }
+    const profile = profiles.get(raw) || null;
+    const user = buildPublicUser(raw, profile);
+    record.user = user;
+    record.user_matched = Boolean(profile);
+    if (record.data && typeof record.data === 'object' && !Array.isArray(record.data)) {
+      record.data = { ...record.data, account: user?.account || '' };
+    }
+    // 旧 author_name 可能存的是账号/邮箱，API 读取时一并脱敏。
+    if (typeof record.author_name === 'string' && record.author_name) {
+      const name = record.author_name;
+      const exposesIdentity =
+        name === raw ||
+        name === profile?.user_account ||
+        (profile?.email && name === profile.email) ||
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(name);
+      if (exposesIdentity) record.author_name = user?.email || user?.account || null;
+    }
+  }
+  return records;
+}
 
 export default (
   { action, init, schedule, embed, filter },
@@ -49,9 +101,9 @@ export default (
     const method = String(meta?.req?.method || '').toUpperCase();
     // Logto Bearer 会触发 Directus 自身 JWT 校验，这些公开路径需要跳过
     const LOGTO_BYPASS = [
-      { method: 'POST', path: '/public-api/comments' },
-      { method: 'POST', path: '/public-api/comments/upload' },
-      { method: 'GET', path: '/public-api/comments/mine' },
+      { method: 'POST', path: '/public-api/content-sub' },
+      { method: 'POST', path: '/public-api/content-upload' },
+      { method: 'POST', path: '/public-api/content-my-list' },
     ];
     const needsBypass = LOGTO_BYPASS.some(
       (rule) => method === rule.method && path === rule.path,
@@ -66,7 +118,9 @@ export default (
       // 非 JWT（如占位符字符串），交给端点自行返回 401
     }
 
-    return defaultAccountability;
+    // 必须返回一个与 defaultAccountability 不同的对象，Directus 才会跳过自身 JWT 校验；
+    // 仅对白名单公开路由放行，后续端点仍会调用 Logto JWKS 验证 token。
+    return { ...defaultAccountability, user: null, role: null, admin: false, logtoBypass: true };
   });
 
   const APP_SETTINGS_TEXT_FIELDS = [
@@ -103,6 +157,76 @@ export default (
   filter('items.create', async (payload, meta) => {
     if (meta?.collection !== 'app_settings') return payload;
     return normalizeAppSettingsPayload(payload);
+  });
+
+  // 后台/API 读 content_entries：账号脱敏，并附上用户模块资料（不会改数据库原值）
+  filter('content_entries.items.read', async (records, _meta, context) => {
+    try {
+      return await decorateContentEntriesForRead(records, context?.database || database);
+    } catch (error) {
+      logger?.warn?.(error, 'content_entries 读取脱敏失败');
+      return records;
+    }
+  });
+
+  // 账号只能由登录态/系统写入。Directus 新建时忽略客户端带来的账号。
+  filter('content_entries.items.create', async (payload) => {
+    const data = asJsonObject(payload?.data);
+    if (!data || !Object.prototype.hasOwnProperty.call(data, 'account')) return payload;
+    delete data.account;
+    payload.data = data;
+    return payload;
+  });
+
+  // Directus 更新 AI / 后台条目时保留数据库里的原始账号，防止脱敏值被写回覆盖。
+  filter('content_entries.items.update', async (payload, meta, context) => {
+    const incoming = asJsonObject(payload?.data);
+    if (!incoming) return payload;
+    const keys = Array.isArray(meta?.keys) ? meta.keys : [];
+    if (!keys.length) return payload;
+    const db = context?.database || database;
+    const rows = await db('content_entries').whereIn('id', keys).select('id', 'data');
+    if (!rows.length) return payload;
+    const existing = rows.map((row) => {
+      const data = asJsonObject(row.data) || {};
+      return typeof data.account === 'string' ? data.account.trim() : '';
+    });
+    const distinct = [...new Set(existing)];
+    if (distinct.length > 1) {
+      throw new Error('批量更新包含不同账号的内容条目，请逐条保存');
+    }
+    const raw = distinct[0] || '';
+    if (raw) incoming.account = raw;
+    else delete incoming.account;
+    payload.data = incoming;
+    return payload;
+  });
+
+  // 新内容类型自动绑定 account 字段
+  action('content_types.items.create', async ({ key }) => {
+    try {
+      const ids = Array.isArray(key) ? key : [key];
+      for (const typeId of ids) {
+        if (typeId) await bindAccountFieldToType(database, typeId);
+      }
+    } catch (error) {
+      logger?.warn?.(error, '自动绑定 account 字段失败');
+    }
+  });
+
+  // 账号字段是系统字段：禁止从内容类型里移除绑定
+  filter('content_type_fields.items.delete', async (keys, _meta, context) => {
+    const db = context?.database || database;
+    const field = await db('content_fields').where({ key: 'account' }).first();
+    if (!field) return keys;
+    const list = Array.isArray(keys) ? keys : [keys];
+    const rows = await db('content_type_fields')
+      .whereIn('id', list.filter(Boolean))
+      .select('field_id');
+    if (rows.some((row) => row.field_id === field.id)) {
+      throw new Error('account 是系统账号字段，不能从内容类型移除');
+    }
+    return keys;
   });
 
   // SKU 支持批量创建：一行一个或英文逗号分隔，已存在的自动跳过
@@ -155,13 +279,18 @@ export default (
       }
     }
 
-    await database.raw(`
-      CREATE TABLE IF NOT EXISTS comment_manager (
-        id UUID PRIMARY KEY DEFAULT gen_random_uuid()
-      )
-    `);
-    await bootstrapExistingChannels(database);
-    await bootstrapStudioFields(database, logger);
+    // 先单独写入页面布局预设：这一步不依赖其它迁移，失败也不会拖累后续
+    try {
+      await bootstrapContentLayouts(database, logger);
+    } catch (error) {
+      logger?.error?.(error, '内容页面布局预设写入失败');
+    }
+
+    try {
+      await bootstrapStudioFields(database, logger);
+    } catch (error) {
+      logger?.error?.(error, 'Studio 字段初始化失败');
+    }
 
     try {
       await bootstrapContentEngine(database, env, logger);
@@ -197,7 +326,6 @@ export default (
 
   action('items.create', async ({ collection, payload }) => {
     if (collection !== 'channels') return;
-    await createCommentTable(database, payload.slug);
     try {
       const siteKey = defaultSiteKey(env);
       const site = await database('sites').where({ key: siteKey }).first();
@@ -297,62 +425,6 @@ export default (
     }
   });
 
-  const pendingChannelSlugById = new Map();
-
-  filter('items.delete', async (payload, meta) => {
-    if (meta?.collection !== 'channels') return payload;
-    const keys = Array.isArray(payload) ? payload : meta?.keys;
-    const ids = Array.isArray(keys) ? keys : [];
-    if (!ids.length) return payload;
-    try {
-      const rows = await database('channels').whereIn('id', ids).select('id', 'slug');
-      for (const row of rows) {
-        if (row?.id && row?.slug) pendingChannelSlugById.set(String(row.id), row.slug);
-      }
-    } catch (error) {
-      logger?.warn?.(error, '删除渠道前记录 slug 失败');
-    }
-    return payload;
-  });
-
-  action('items.delete', async ({ collection, keys }) => {
-    if (collection === 'channels') {
-      const slugs = new Set();
-      for (const id of keys || []) {
-        const key = String(id);
-        const cached = pendingChannelSlugById.get(key);
-        if (cached) {
-          slugs.add(cached);
-          pendingChannelSlugById.delete(key);
-        }
-      }
-      // 兜底：若 filter 未命中，再查一次（未删干净时）
-      if (!slugs.size && keys?.length) {
-        const rows = await database('channels').whereIn('id', keys).select('slug');
-        for (const row of rows) {
-          if (row?.slug) slugs.add(row.slug);
-        }
-      }
-      for (const slug of slugs) {
-        await dropCommentTable(database, slug);
-      }
-      return;
-    }
-
-    if (collection === 'comment_users') {
-      for (const userId of keys) {
-        await deleteCommentsByUserId(database, userId);
-      }
-      return;
-    }
-
-    if (collection === 'products') {
-      for (const productId of keys) {
-        await deleteCommentsByProductId(database, productId);
-      }
-    }
-  });
-
   schedule('5 0 * * *', async () => {
     try {
       await syncSaleorProducts(database, env, logger);
@@ -361,28 +433,4 @@ export default (
     }
   });
 
-  schedule('10 0 * * *', async () => {
-    try {
-      await runDailyAiComments(database, logger);
-    } catch (error) {
-      logger?.error?.(error, 'AI 评论任务失败（00:10）');
-    }
-  });
-
-  schedule('10 12 * * *', async () => {
-    try {
-      await runDailyAiComments(database, logger);
-    } catch (error) {
-      logger?.error?.(error, 'AI 评论任务失败（12:10）');
-    }
-  });
-
-  const summaryRunMarks = new Set();
-  schedule('* * * * *', async () => {
-    try {
-      await runSummaryTasksIfDue(database, logger, summaryRunMarks);
-    } catch (error) {
-      logger?.error?.(error, 'AI 摘要任务失败');
-    }
-  });
 };

@@ -50,10 +50,6 @@ CREATE TABLE IF NOT EXISTS content_fields (
   field_type VARCHAR(32) NOT NULL,
   required BOOLEAN NOT NULL DEFAULT FALSE,
   position INTEGER NOT NULL DEFAULT 0,
-  submit_enabled BOOLEAN NOT NULL DEFAULT FALSE,
-  read_enabled BOOLEAN NOT NULL DEFAULT TRUE,
-  login_required BOOLEAN NOT NULL DEFAULT FALSE,
-  read_login_required BOOLEAN NOT NULL DEFAULT FALSE,
   ai_enabled BOOLEAN NOT NULL DEFAULT FALSE,
   is_system BOOLEAN NOT NULL DEFAULT FALSE,
   enabled BOOLEAN NOT NULL DEFAULT TRUE,
@@ -66,7 +62,10 @@ CREATE TABLE IF NOT EXISTS content_fields (
 ALTER TABLE content_fields
   ADD COLUMN IF NOT EXISTS enabled BOOLEAN NOT NULL DEFAULT TRUE;
 ALTER TABLE content_fields
-  ADD COLUMN IF NOT EXISTS read_login_required BOOLEAN NOT NULL DEFAULT FALSE;
+  DROP COLUMN IF EXISTS submit_enabled,
+  DROP COLUMN IF EXISTS read_enabled,
+  DROP COLUMN IF EXISTS login_required,
+  DROP COLUMN IF EXISTS read_login_required;
 
 CREATE TABLE IF NOT EXISTS content_entries (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -185,15 +184,15 @@ CREATE INDEX IF NOT EXISTS media_files_folder_idx
 CREATE TABLE IF NOT EXISTS content_text_assets (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   site_key VARCHAR(64) REFERENCES sites(key) ON DELETE CASCADE,
-  folder VARCHAR(255) NOT NULL DEFAULT '/',
   title VARCHAR(255),
   body TEXT NOT NULL,
   enabled BOOLEAN NOT NULL DEFAULT TRUE,
   date_created TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   date_updated TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
-CREATE INDEX IF NOT EXISTS content_text_assets_folder_idx
-  ON content_text_assets (site_key, folder, enabled, date_updated DESC);
+-- 文本库已取消文件夹（老库升级：删除历史 folder 列和索引）
+DROP INDEX IF EXISTS content_text_assets_folder_idx;
+ALTER TABLE content_text_assets DROP COLUMN IF EXISTS folder;
 
 CREATE TABLE IF NOT EXISTS content_ai_jobs (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),

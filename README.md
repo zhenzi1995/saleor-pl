@@ -1,5 +1,8 @@
 # 评论系统（Directus 版）
 
+
+> ⚠️ 2026-12-18 清理完成：旧评论接口（`/public-api/comments*`）、旧内容 v1 公开接口（`/public-api/content/<type>/...`、`/content/slots`、`/content/taxonomy` 等）、旧评论表与旧账号列已删除。当前公开接口只保留内容平台 v2 的五个接口。本文中后续历史章节仅作背景参考。
+
 基于 [Directus 11](https://github.com/directus/directus) 的评论管理系统：**保留 Directus 基本框架**（Studio 管理后台、REST API、PostgreSQL、Redis），**去掉不需要的平台功能**（GraphQL、OpenAPI、WebSockets 等），业务逻辑通过自定义扩展实现。
 
 ## 架构
@@ -25,13 +28,11 @@
 
 | 你看到的 | 实际用途 |
 |----------|----------|
-| **左侧「内容」→「评论系统」** | ✅ 渠道、产品、用户、**评论**、AI 摘要、媒体、系统配置 |
+| **扩展信息 / 文件内容 / 工作流 / 用户中心 / 系统配置** | 内容列表、内容类型、内容字段、媒体库、文本库、AI 生成、AI 运行记录、用户管理、OIDC/AI 配置 |
 | **设置 → 数据模型** | 表结构配置（开发者用），不是日常操作入口 |
 | **设置 → 用户/角色** | Directus 管理员（已从侧边栏隐藏，需要时可在设置里进） |
 
-> 业务「评论用户」在 **内容 → 评论系统 → 用户**（`comment_users`），不是侧边栏的人形图标。
-
-动态评论表 `comments_{slug}` 不在 Studio 内容列表里，请在左侧 **评论** 模块统一管理（或调用 API：`/public-api/admin/{slug}/comments`）
+> 用户资料统一在 **用户中心 → 用户管理**（`comment_users`）；内容条目只保存 `account`，读取时自动匹配用户模块并脱敏。
 
 ## 已裁剪的平台功能
 
@@ -62,35 +63,35 @@ npm run setup:collections  # 注册 Collection
 
 | Collection | 用途 |
 |------------|------|
-| `channels` | 渠道（创建时自动建评论表） |
-| `products` | 产品 SKU |
-| `comment_users` | 评论用户 / AI 用户 |
-| `ai_summaries` | AI 摘要 |
-| `media_files` | 媒体文件 |
-| `app_settings` | 系统配置 Singleton（OIDC + AI 合并为一张表） |
-
-> 评论在 **内容 → 评论系统 → 评论** 统一管理。
+| `content_entries` | 内容条目（`data` JSONB；`account` 对应用户模块） |
+| `content_types` / `content_fields` | 内容类型与字段（多对多绑定） |
+| `comment_users` | 登录用户 / AI 虚拟用户（用户管理） |
+| `media_files` / `content_text_assets` | 媒体库 / 文本库 |
+| `content_ai_jobs` / `content_ai_runs` | AI 任务与运行记录 |
+| `app_settings` | 系统配置 Singleton（OIDC + AI + 验证码） |
 
 ## 开放 API
 
 前台对接完整文档：**[docs/public-api.md](docs/public-api.md)**（请求参数、响应示例、JS/curl 示例）
 
 ```http
-POST /public-api/comments              # Bearer Logto Token
-GET  /public-api/comments              # 公开查询
-POST /public-api/comments/stats
-POST /public-api/comments/ai-summaries
+POST /public-api/content-list          # 公开读取列表（带 type/fields 元数据）
+POST /public-api/content-stats         # 评分统计（整体或按 slug 批量）
+POST /public-api/content-slots         # 产品/分类/全局内容位
+POST /public-api/content-uuid-list     # 按内容 ID 读取
+POST /public-api/content-user-list     # 按账号读取
+POST /public-api/content-my-list       # 我的内容（Logto token 决定账号）
+POST /public-api/content-detail        # 读取详情
+POST /public-api/content-like          # 点赞/取消点赞
+POST /public-api/content-upload        # 图片上传（Logto token）
+POST /public-api/content-preview       # 预览 token 读单条内容
+POST /public-api/content-sub           # 提交（Logto token）
+GET  /public-api/captcha-config        # 前台验证码配置
 ```
 
-## 管理员评论 API（需 Directus Token）
+后台额外接口：`POST /public-api/content/admin/preview-link`（管理员生成预览链接）。
 
-```http
-GET    /public-api/admin/{slug}/comments
-POST   /public-api/admin/{slug}/comments
-PATCH  /public-api/admin/{slug}/comments/{id}
-DELETE /public-api/admin/{slug}/comments/{id}
-POST   /public-api/admin/{slug}/comments/batch-delete
-```
+旧内容 v1 和旧评论接口已移除；24kvape 前台旧读取/写入链路已迁到 v2。详细参数见 [docs/content-api-v2.md](docs/content-api-v2.md)，旧接口文档 [docs/public-api.md](docs/public-api.md) 仅作历史记录。
 
 ## 项目结构
 
@@ -168,24 +169,11 @@ Directus 左侧「内容」按分组折叠：**评论运营（遗留）/ 扩展�
 
 > 新建类型后，API 和 Slot 已能返回数据，但前台还需要对应的 renderer 才能展示；FAQ / 教程等 renderer 在 Phase 4。
 
-### 提交风控 / 审核（Phase 2）
+### 提交风控 / 审核
 
-**限流**
+**限流**：`/public-api/content-sub` 按登录账号全局计数（不区分域名/内容类型），默认 3 次/分钟。后台「系统配置 → OIDC / AI → 每账号每分钟提交上限」可配置，`CONTENT_SUB_PER_MINUTE` 可做环境变量兜底。计数在 PostgreSQL 的 `content_submit_rate_limits` 表里，跨 Directus 进程/重启生效；第 4 次返回 429 + `Retry-After`。
 
-进程内固定窗口，默认每个用户/IP 10 分钟 12 次：
-
-```env
-CONTENT_RATE_LIMIT=12
-CONTENT_RATE_WINDOW_MS=600000
-```
-
-覆盖：
-
-- `POST /public-api/content/:typeKey/entries`
-- 旧 `POST /public-api/comments`
-- `POST /public-api/comments/upload`
-
-> 单实例内存计数；多实例部署时每个实例独立，严格全局限流再换 Redis。
+**验证码**：Turnstile 由后台 `captcha_site_key` / `captcha_secret_key` 控制；前台需读取 `/public-api/captcha-config` 并提交 `captcha-token`。
 
 **评论审核**
 
@@ -266,20 +254,9 @@ Content-Type: application/json
 - 文本库：`/public-api/content/admin/texts` CRUD，给前台提供多语言文案
 - AI 工作流：`/public-api/content/admin/ai-jobs`（创建/运行）+ `/ai-runs`（运行记录），后台「内容模型」页可管理
 
-### 全局类型 + 评论读切 entries（Phase 6）
+### 旧评论已移除
 
-迁移不可逆，执行前备份数据库：
-
-```bash
-docker compose exec -T postgres psql -U postgres -d comment_system < database/migrate-content-phase6.sql
-node scripts/migrate-reviews-to-entries.mjs   # 旧评论回填 content_entries，幂等（legacy_comment_id 去重）
-node scripts/verify-content-phase6.mjs        # 验收烟测
-```
-
-- 类型改为全局（`site_key = NULL`）；同 key 的多站点类型合并为一份，保留字段最多的那份
-- `content_fields.read_login_required`：该字段读取也要登录
-- `content_entries.source_ref`：回填评论的来源 ID，唯一索引防重复
-- `product_review` 默认开 `writeComments` 双写：新评论同时进旧表 + entries，回填完成后再切读源
+评论系统已切换为 `content_entries` 单向数据源；旧 `comments_*` 表、旧接口和旧评论迁移脚本已移除。扩展启动时会自动清理旧列/旧表。
 
 ### 评论双轨与旧 API 状态
 

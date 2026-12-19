@@ -1,4 +1,5 @@
 import { generateFakeEmail } from './mask-email.js';
+import { maskEmailForPublic } from './mask-public.js';
 
 const MIN_AI_USERS = 250;
 
@@ -12,7 +13,18 @@ function pickRandom(arr) {
 export async function ensureAiUserPool(database, minSize = MIN_AI_USERS) {
   let users = await database('comment_users')
     .where({ is_ai_user: true })
-    .select('id', 'email');
+    .select('id', 'email', 'user_account', 'name');
+
+  // 旧假用户补齐 Logto 风格账号和展示名（展示名用脱敏邮箱）
+  for (const user of users) {
+    const patch = {};
+    if (!user.user_account) patch.user_account = user.email;
+    if (!user.name) patch.name = maskEmailForPublic(user.email) || user.email || null;
+    if (Object.keys(patch).length) {
+      await database('comment_users').where({ id: user.id }).update(patch);
+      Object.assign(user, patch);
+    }
+  }
 
   if (users.length >= minSize) return users;
 
@@ -25,8 +37,13 @@ export async function ensureAiUserPool(database, minSize = MIN_AI_USERS) {
 
     try {
       const [created] = await database('comment_users')
-        .insert({ email, is_ai_user: true })
-        .returning(['id', 'email']);
+        .insert({
+          email,
+          user_account: email,
+          name: maskEmailForPublic(email) || null,
+          is_ai_user: true,
+        })
+        .returning(['id', 'email', 'user_account', 'name']);
       if (created) users.push(created);
     } catch {
       // 并发插入冲突时跳过

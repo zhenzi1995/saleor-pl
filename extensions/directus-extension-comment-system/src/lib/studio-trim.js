@@ -31,14 +31,27 @@ export const STUDIO_TRIM_CSS = `
 #app button:has(i[data-icon="notifications_active"]) {
   display: none !important;
 }
-/* 评论页隐藏「创建条目」占位按钮 */
-#app a[href*="/content/comment_manager/+"] {
-  display: none !important;
-}
 /* 内容模型 / AI运行记录是自定义 layout 的承载集合，没有业务字段；隐藏「新建」入口 */
 #app a[href*="/content/content_models/+"],
 #app a[href*="/content/content_ai_logs/+"],
 #app a[href*="/content/content_ai_runs/+"] {
+  display: none !important;
+}
+/* 内容类型用自定义布局，隐藏原生新建按钮 */
+#app a[href*="/content/content_types/+"],
+#app a[href$="/content/content_types/+"] {
+  display: none !important;
+}
+#app a[href*="/content/content_fields/+"],
+#app a[href$="/content/content_fields/+"] {
+  display: none !important;
+}
+#app a[href*="/content/comment_users/+"],
+#app a[href*="/content/content_text_assets/+"],
+#app a[href*="/content/media_files/+"],
+#app a[href$="/content/comment_users/+"],
+#app a[href$="/content/content_text_assets/+"],
+#app a[href$="/content/media_files/+"] {
   display: none !important;
 }
 /* 设置导航只剩「设置」一项后，隐藏多余的分隔线（仅设置路由下生效） */
@@ -227,6 +240,219 @@ body.pl-on-settings [data-field="custom_aspect_ratios"] {
 #pl-saleor-sync-btn:hover {
   background: var(--theme--primary-background);
 }
+
+/* ============ 全局视觉统一（所有界面） ============ */
+/* 输入控件：统一圆角 + 聚焦光圈 */
+#app .v-input .input,
+#app .v-select .input,
+#app .v-textarea .input {
+  border-radius: 10px !important;
+  transition: box-shadow .15s ease, border-color .15s ease;
+}
+#app .v-input .input:focus-within,
+#app .v-select .input:focus-within,
+#app .v-textarea .input:focus-within {
+  border-color: var(--theme--primary) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme--primary) 22%, transparent);
+}
+/* 按钮 */
+#app .v-button .button {
+  border-radius: 10px !important;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+/* 卡片 / 弹窗 */
+#app .v-card { border-radius: 16px; }
+#app .v-dialog .v-card { box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
+/* 提示条 */
+#app .v-notice {
+  border-radius: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--theme--border-color);
+  line-height: 1.55;
+}
+#app .v-notice .title { font-weight: 600; }
+/* 表格：表头弱化、行悬停 */
+#app .v-table table th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-weight: 600;
+  color: var(--theme--foreground-subdued);
+}
+#app .v-table table tr:hover td { background: var(--theme--background-subdued); }
+/* 标签页 */
+#app .v-tab { font-weight: 600; }
+/* 页面标题 */
+#app .title { letter-spacing: -.01em; }
+/* 圈选字段（M2M）列表项卡片化 */
+#app [data-field="bound_fields"] .v-list-item {
+  border: 1px solid var(--theme--border-color);
+  border-radius: 12px;
+  margin-bottom: 8px;
+  transition: border-color .15s ease, background .15s ease;
+}
+#app [data-field="bound_fields"] .v-list-item:hover {
+  border-color: var(--theme--primary);
+}
+/* 自定义页面：卡片感加强 */
+#app .cm-section {
+  border-radius: 16px;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, .22);
+}
+#app .ft-table-wrap { border-radius: 12px; }
+
+/* ============ 主题：极光暗夜（深空紫） ============ */
+body,
+#app {
+  --theme--background: #0a0c13;
+  --theme--background-normal: #171b29;
+  --theme--background-subdued: #10131d;
+  --theme--background-accent: #232a3d;
+  --theme--foreground: #e8eaf2;
+  --theme--foreground-normal: #b9bfd2;
+  --theme--foreground-subdued: #8a90a6;
+  --theme--foreground-accent: #ffffff;
+  --theme--border-color: #1e2333;
+  --theme--border-color-accent: #2d3450;
+  --theme--border-color-subdued: #161a26;
+  --theme--border-radius: 0.5rem;
+  --theme--primary: #7c5cff;
+  --theme--primary-accent: #9d8bff;
+  --theme--primary-foreground: #ffffff;
+  --theme--primary-background: color-mix(in srgb, #0a0c13, #7c5cff 14%);
+  --theme--primary-subdued: color-mix(in srgb, #0a0c13, #7c5cff 30%);
+  --theme--secondary: #38bdf8;
+  --theme--secondary-background: color-mix(in srgb, #0a0c13, #38bdf8 14%);
+  --theme--success: #22c55e;
+  --theme--warning: #f59e0b;
+  --theme--danger: #f43f5e;
+  --theme--card--shadow: 0 10px 30px rgba(0, 0, 0, .32);
+  --theme--shadow: rgba(0, 0, 0, .45);
+
+  --theme--header--background: #0a0c13;
+  --theme--header--border-color: transparent;
+  --theme--header--box-shadow: none;
+
+  --theme--navigation--background: #0c0f17;
+  --theme--navigation--background-accent: #171b26;
+  --theme--navigation--border-color: #161a26;
+  --theme--navigation--border-width: 1px;
+  --theme--navigation--project--background: #0c0f17;
+  --theme--navigation--project--border-color: #161a26;
+  --theme--navigation--project--border-width: 1px;
+  --theme--navigation--project--foreground: #dfe2ee;
+  --theme--navigation--list--background: transparent;
+  --theme--navigation--list--background-hover: rgba(255, 255, 255, .05);
+  --theme--navigation--list--background-active: rgba(124, 92, 255, .16);
+  --theme--navigation--list--foreground: #9aa0b6;
+  --theme--navigation--list--foreground-hover: #ffffff;
+  --theme--navigation--list--foreground-active: #ffffff;
+  --theme--navigation--list--icon--foreground: #7e8499;
+  --theme--navigation--list--icon--foreground-hover: #c9c0ff;
+  --theme--navigation--list--icon--foreground-active: #ad9bff;
+  --theme--navigation--list--divider--border-color: rgba(255, 255, 255, .05);
+
+  --theme--navigation--modules--background: #090b11;
+  --theme--navigation--modules--border-color: #161a26;
+  --theme--navigation--modules--border-width: 1px;
+  --theme--navigation--modules--button--background: transparent;
+  --theme--navigation--modules--button--background-hover: rgba(255, 255, 255, .06);
+  --theme--navigation--modules--button--background-active: rgba(124, 92, 255, .18);
+  --theme--navigation--modules--button--foreground: #7e8499;
+  --theme--navigation--modules--button--foreground-hover: #ffffff;
+  --theme--navigation--modules--button--foreground-active: #c9c0ff;
+
+  --theme--form--field--input--background: #10131d;
+  --theme--form--field--input--background-subdued: #0b0d14;
+  --theme--form--field--input--border-color: #1e2333;
+  --theme--form--field--input--border-color-hover: #2d3450;
+  --theme--form--field--input--border-color-focus: #7c5cff;
+  --theme--form--field--input--foreground: #e8eaf2;
+  --theme--form--field--input--foreground-subdued: #8a90a6;
+  --theme--form--field--label--foreground: #b6bcd0;
+}
+
+body { background-color: #0a0c13 !important; }
+
+/* 侧边栏：品牌区、列表项与选中态 */
+#app #module-navigation .v-list-item {
+  border-radius: 10px !important;
+}
+#app #module-navigation .v-list-item.active {
+  background-image: linear-gradient(90deg, rgba(124, 92, 255, .34) 0%, rgba(124, 92, 255, .08) 100%) !important;
+  box-shadow: inset 3px 0 0 0 #8b6dff;
+}
+#app #module-navigation .v-list-item .v-icon { color: #7e8499 !important; }
+#app #module-navigation .v-list-item:hover .v-icon { color: #c9c0ff !important; }
+#app #module-navigation .v-list-item.active .v-icon { color: #ad9bff !important; }
+#app #module-navigation .v-list-group + .v-list-group {
+  border-top: 1px solid rgba(255, 255, 255, .05);
+  margin-top: 6px;
+  padding-top: 6px;
+}
+
+/* 侧边栏品牌区与分组标题 */
+#app aside.module-nav .project-info {
+  padding: 14px 14px 12px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .05);
+}
+#app aside.module-nav .project-info .name {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: .01em;
+}
+#app aside.module-nav .project-info .descriptor {
+  font-size: 11px;
+  color: #7e8499;
+}
+#app #module-navigation .v-list-group > .v-list-item.activator {
+  height: 34px !important;
+  min-height: 34px !important;
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: #7e8499 !important;
+}
+#app #module-navigation .v-list-group > .v-list-item.activator > .v-list-item-icon:first-child {
+  display: none !important;
+}
+#app #module-navigation .v-list-group > .v-list-item.activator .activator-icon button {
+  color: #5f6478 !important;
+}
+#app #module-navigation .v-list-item {
+  font-size: 13px;
+}
+/* 模块栏品牌标识：用聊天气泡替代 Directus 默认 logo */
+#app .module-bar-logo {
+  background: linear-gradient(140deg, #7c5cff 0%, #4f7cff 100%) !important;
+}
+#app .module-bar-logo .logo {
+  display: none !important;
+}
+#app .module-bar-logo::after {
+  content: "";
+  width: 24px;
+  height: 24px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* 自定义布局页：隐藏原生头部，页面更清爽 */
+#app .private-view:has(.ct-page) .header-bar,
+#app .private-view:has(.cm-page) .header-bar,
+#app .private-view:has(.cf-page) .header-bar,
+#app .private-view:has(.cu-page) .header-bar,
+#app .private-view:has(.tx-page) .header-bar,
+#app .private-view:has(.md-page) .header-bar,
+#app .private-view:has(.ft-page) .header-bar,
+#app .private-view:has(.ai-logs-page) .header-bar {
+  display: none !important;
+}
+
 `;
 
 export const STUDIO_TRIM_JS = `
@@ -406,9 +632,6 @@ export const STUDIO_TRIM_JS = `
       'pl-on-settings',
       location.pathname.indexOf('/settings') !== -1,
     );
-    if (location.pathname.includes('/comment-manager')) {
-      location.replace('/admin/content/comment_manager');
-    }
     // 设置模块只保留「设置」页：进入数据模型/角色/策略/书签时跳到项目设置。
     // 优先走 SPA 客户端跳转（点击导航里的「设置」链接），避免整页重载导致的闪烁。
     var p = location.pathname;

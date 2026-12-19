@@ -1,0 +1,36 @@
+A gőz hiánya három külön gépet jelent, még ha a doboz ugyanaz. A keresőbe írt „eldobható vape nem ad gőzt” mögött hol egy villogó LED áll, hol egy teljesen néma ház, hol egy hörgő slukk, amiből mégsem jön pára. A három jel mást kér a kezedtől. Itt nincs modellverseny: a fény, a csend és a hörgés diktálja a sorrendet.
+Kiskorúnak a bolt nikotinos készüléket nem ad. A nikotin hozzászoktat; a kockázatot a WHO e-cigaretta kérdések-válaszok lapja nyilvánosan közli.
+Először a fényt nézd, ne a K-t
+A dobozon álló 50K vagy 450K azt ígéri, mennyi slukk *lehet* a tartályban. A gőz mai hiánya ettől független. Ha a LED villog, a gép még beszél. Ha semmi nem gyullad, a gép hallgat. Ha a slukk hörög, a tartályban van folyadék, a pára mégis elmarad. Ez a három állapot nem fokozat: nem „egyre rosszabb ugyanaz”, hanem három külön út.
+A címke K-ja itt semmit nem dönt el. A cella és a liquid versenyfutása arról szól, melyik fogy el előbb hétköznap; ez a lap arról, amikor a gép *most* nem ad párát, pedig te húzol.
+| Amit látsz / hallasz | Mit jelent | Első lépés | 
+|---|---|---|
+| LED villog, gőz nincs | a gép jelez, a kör nem zár | várd ki, nézd a csatlakozót | 
+| Se fény, se hang | a cella vagy a kör hallgat | száraz port, ismert kábel | 
+| Hörgés, üres slukk | folyadék van, pára nincs | rövid húzás, álló helyzet | 
+Villog: van jel, nincs gőz
+A villogás nem univerzális hibakód. Ugyanaz a három villanás egyik házon túlmelegedést, a másikon alacsony cellát, a harmadikon rövidzárat jelenthet – a doboz ritkán írja ki. Ezért ne számold a villanásokat táblázatból. Jegyezd meg, villog-e egyáltalán, és nedves-e a Type-C.
+Ha a csatlakozó csillog vagy csepeg, ne dugj kábelt bele. A folyadék a cellánál már nem „pára a szájrészen”: az a szivárgás helye szerinti út, nem töltési kérdés. Fotózd a portot, a kartont, a rendelésszámot.
+Ha a port száraz, a LED mégis villog, tedd le tíz percre. A mesh rövid, egymás utáni húzásoknál túlmelegszik, és a gép szándékosan elhallgattatja a gőzt. Ez nem halál: pihenő. Tíz perc után egy rövid slukk. Ha a villogás marad, és a ház forró, ne erőltesd.
+Az égett, kaparó íz külön lap: ott a háló már szárazon futott. Itt a gőz *hiánya* a kérdés, nem a megégett utóíz. A kettőt ne keverd; a megégett ízről ott van a sorrend.
+Némul: se fény, se hang
+Néma ház két gyakori okkal indul. Az egyik, hogy a cella merült, a kábel pedig nem ért célba. A másik, hogy a kör el sem indul, mert a portban folyadék vagy szösz van, vagy a gép soha nem kapott életet a kartonból.
+Először a kezed: ismert, más telefonon már működő USB-C kábel, száraz port, húsz perc. A kábel a cellát éleszti, nem a tartályt tölti újra; a részlet a Type-C útmutatóban van. Itt csak annyi a szabály: nedves portról nem indul töltés.
+Ha a gép vadonatúj, a karton tegnap jött, és húsz perc után is néma, ne várd ki a hetet. Sérülést vagy hiányzó működést két naptári napon belül, fotóval kell jelezni – az ÁSZF ezt rögzíti. A néma, bontatlanul is holt gép ebbe a két napba tartozik, nem a „majd holnap megnézem” fiókba.
+Az első nap órarendje azt írja, mi történik, ha a gép *él*. Ha az első slukk után sincs fény, az már nem az órarend, hanem ez a három jel.
+Hörög: van slukk, a gőz mégis üres
+A hörgés azt mondja: a tartályban van folyadék, a levegőút viszont folyadékot szív, nem párát. Gyakran fektetve állt a zsebben, vagy tíz slukkot húztál egymás után, és a mesh elárasztódott.
+Állítsd fel a házat. Egy-két *rövid* húzás, nem hosszú. Ne fújd bele a szájrészt, hogy „kitisztítsd”: a nyomás a liquidet a cella felé tolja. Ne rakd fagyasztóba. A hörgés nem jégkocka-hiba.
+Ha a hörgés mellé édes, égett szag jön, állj le. A háló innentől szárazon is éghet, pedig a tartályban még van olaj. Az a határ már az égett íz lapjáé.
+Amit ne tegyél, mert ront
+Három házi ötlet rontja a reklamációt, és a második darabot is.
+Ne öntsd rizsbe. A rizs a portba megy, nem a cellából szívja ki a folyadékot. Másnap a gép ugyanúgy néma, a fotón pedig rizsszem van a csatlakozón.
+Ne bontsd a házat csavarhúzóval. A tömítés után a gép nem „megjavult készülék”, hanem bontott áru. A reklamációs két nap fotót kér, nem szétszedett alkatrészt.
+Ne tegyél nedves Type-C-re kábelt „csak egy kicsit”. A liquid a cellánál zárlatot ad; a villogás innen már nem pihenő, hanem védelem, amit te ráerőltetsz.
+Új karton: két napod van fotózni
+Ha ma vetted át, készíts képet a dobozról, a hibás házról és a rendelés azonosítójáról. Villogó LED, néma ház vagy nedves port: mind a három fotóra való. A 48 óra naptári, nem munkanap-pótlék. Ami a harmadik napon derül ki – zsebben elfektetett gép, hónapokig fiókban állt tartalék – az már használat.
+A bolt a polc. Ez a lap nem ajánl ízt és nem sorol K-t. Ha cserére van szükséged, a lépés a fotó és a két nap, nem egy új modellnév a keresőből.
+A második darab ezért marad bontatlan
+A kosár kettőt kér. A második készülék pont arra van, hogy az első holt gép mellett maradjon zárva. Ne bontsd ki „próbából”, ha az első némul: a bontatlan darab a reklamáció mellett a tartalék. Ha mindkettőt kinyitod, két azonos hibát könnyebb a használatra kenni, mint a csomagra.
+A két darab ízválasztása külön kérdés; itt csak annyi a szabály, hogy a tartalék zárva marad, amíg az első gép fénye, csendje vagy hörgése eldől.
+A három jel sorrendje: villog-e, némul-e, hörög-e. Onnan a teendő adott. A K a dobozon marad.

@@ -2,7 +2,7 @@
  * 内容引擎：站点 / 类型 / 字段 / 值
  *
  * 这里是纯函数，不碰数据库，方便单独测试。
- * 数据库相关放在 content-store.js / content-review.js。
+ * 数据库相关放在 content-store.js。
  */
 
 export const DEFAULT_SITE_KEY = '24kvape';
@@ -59,15 +59,12 @@ export function splitCsv(value) {
     .filter(Boolean);
 }
 
-/** 字段能力：返回给前台/后台的布尔值 */
+/** 字段能力：只保留 AI 生成 + 列表隐藏（提交/读取权限在接口层统一处理） */
 function fieldFlags(field) {
   return {
-    submit: Boolean(field.submit_enabled),
-    read: Boolean(field.read_enabled),
-    loginRequired: Boolean(field.login_required),
-    readLoginRequired: Boolean(field.read_login_required),
     aiEnabled: Boolean(field.ai_enabled),
     required: Boolean(field.required),
+    listHidden: Boolean(field.list_hidden),
   };
 }
 
@@ -84,31 +81,57 @@ function publicField(field) {
   };
 }
 
-/**
- * 读侧可见字段。
- * canReadPrivate=true（已登录用户）才包含 read_login_required。
- * API Key 不算私人读。
- */
-function viewableFields(fields, { canReadPrivate = false } = {}) {
-  return fields.filter((field) => {
-    if (field.enabled === false || !field.read_enabled) return false;
-    if (field.read_login_required && !canReadPrivate) return false;
-    return true;
-  });
+/** v2：字段全部可提交（系统字段除外），鉴权在接口处做 */
+export function v2SubmitFields(fields) {
+  return fields.filter((field) => field.enabled !== false && !field.is_system);
+}
+
+/** v2：详情输出：字段定义里有的 key 全部返回（系统字段与未定义 key 不泄漏） */
+export function entryData(fields, data) {
+  const source = asObject(data);
+  const out = {};
+  for (const field of fields) {
+    if (field.enabled === false || field.is_system) continue;
+    if (Object.prototype.hasOwnProperty.call(source, field.key)) {
+      out[field.key] = source[field.key];
+    }
+  }
+  return out;
+}
+
+/** v2：列表输出过滤掉勾选「列表隐藏」的字段 */
+export function listVisibleData(fields, data) {
+  const source = entryData(fields, data);
+  const out = {};
+  for (const field of fields) {
+    if (field.enabled === false || field.list_hidden) continue;
+    if (Object.prototype.hasOwnProperty.call(source, field.key)) {
+      out[field.key] = source[field.key];
+    }
+  }
+  return out;
+}
+
+/** v2：domain 统一为小写完整 host（去掉协议与路径） */
+export function normalizeDomain(value) {
+  return cleanString(value, 255)
+    .toLowerCase()
+    .replace(/^https?:\/\//, '')
+    .replace(/\/.*$/, '');
+}
+
+/** 读侧可见字段：所有启用的字段都可读（读取不需要登录） */
+function viewableFields(fields) {
+  return fields.filter((field) => field.enabled !== false);
 }
 
 export function readableFields(fields, options = {}) {
   return viewableFields(fields, options).map(publicField);
 }
 
+/** 所有非系统字段都可提交（登录在接口层统一强制） */
 export function submitFields(fields) {
-  return fields.filter(
-    (field) => field.enabled !== false && field.submit_enabled && !field.is_system,
-  );
-}
-
-export function fieldsRequireLogin(fields) {
-  return submitFields(fields).some((field) => field.login_required);
+  return fields.filter((field) => field.enabled !== false && !field.is_system);
 }
 
 /** 类型 settings：已购买才能提交（兼容旧 verifiedPurchaseOnly） */
@@ -348,14 +371,14 @@ function coerceFieldValue(field, raw) {
 
 /**
  * 校验提交数据：
- * - 只接受 submit_enabled 的字段
+ * - 所有非系统字段可提交（登录在接口层统一强制）
  * - 未知字段拒绝，防 mass assignment
  * - required / 类型 / 范围
  */
-export function validateSubmission(fields, data) {
+function validateAgainst(fields, data, allowedFields) {
   const incoming = asObject(data);
   const allowed = new Map();
-  for (const field of submitFields(fields)) allowed.set(field.key, field);
+  for (const field of allowedFields) allowed.set(field.key, field);
 
   const errors = [];
   const clean = {};
@@ -382,6 +405,15 @@ export function validateSubmission(fields, data) {
   }
 
   return { ok: errors.length === 0, errors, data: clean };
+}
+
+export function validateSubmission(fields, data) {
+  return validateAgainst(fields, data, submitFields(fields));
+}
+
+/** v2：所有非系统字段可提交（登录在接口层强制），其余校验一致 */
+export function validateContentData(fields, data) {
+  return validateAgainst(fields, data, v2SubmitFields(fields));
 }
 
 
@@ -427,13 +459,10 @@ export function mapFieldRow(row) {
     field_type: row.field_type,
     required: Boolean(row.required),
     position: Number(row.position) || 0,
-    submit_enabled: Boolean(row.submit_enabled),
-    read_enabled: Boolean(row.read_enabled),
-    login_required: Boolean(row.login_required),
-    read_login_required: Boolean(row.read_login_required),
     ai_enabled: Boolean(row.ai_enabled),
     is_system: Boolean(row.is_system),
     enabled: row.enabled !== false,
+    list_hidden: Boolean(row.list_hidden),
     options: asObject(row.options),
     validation: asObject(row.validation),
   };

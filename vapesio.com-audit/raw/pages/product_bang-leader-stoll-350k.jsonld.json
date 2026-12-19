@@ -1,0 +1,138 @@
+{
+  "block_count": 1,
+  "processed_count": 1,
+  "total_bytes": 2831,
+  "truncated": false,
+  "blocks": [
+    {
+      "index": 1,
+      "size_bytes": 2831,
+      "valid": true,
+      "types": [
+        "BreadcrumbList",
+        "EntryPoint",
+        "ImageObject",
+        "ListItem",
+        "Organization",
+        "PropertyValueSpecification",
+        "ReadAction",
+        "SearchAction",
+        "WebPage",
+        "WebSite"
+      ],
+      "types_truncated": false,
+      "data": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://vapesio.com/product/bang-leader-stoll-350k/",
+            "url": "https://vapesio.com/product/bang-leader-stoll-350k/",
+            "name": "Stoll 350K 8 az 1-ben – Bang Leader | Vapesio",
+            "isPartOf": {
+              "@id": "https://vapesio.com/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://vapesio.com/product/bang-leader-stoll-350k/#primaryimage"
+            },
+            "image": {
+              "@id": "https://vapesio.com/product/bang-leader-stoll-350k/#primaryimage"
+            },
+            "thumbnailUrl": "https://vapesio.com/wp-content/uploads/2026/08/单口味海报12.png",
+            "datePublished": "2026-08-16T08:57:03+00:00",
+            "dateModified": "2026-12-14T03:00:30+00:00",
+            "description": "Bang Leader Stoll 350K eldobható vape, 8 az 1-ben íz, 350 000 slukk, hálós tekercs, LED kijelző és C típusú gyorstöltés a gazdag, vegyes gőzölési élményért.",
+            "breadcrumb": {
+              "@id": "https://vapesio.com/product/bang-leader-stoll-350k/#breadcrumb"
+            },
+            "inLanguage": "hu-HU",
+            "potentialAction": [
+              {
+                "@type": "ReadAction",
+                "target": [
+                  "https://vapesio.com/product/bang-leader-stoll-350k/"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "hu-HU",
+            "@id": "https://vapesio.com/product/bang-leader-stoll-350k/#primaryimage",
+            "url": "https://vapesio.com/wp-content/uploads/2026/08/单口味海报12.png",
+            "contentUrl": "https://vapesio.com/wp-content/uploads/2026/08/单口味海报12.png",
+            "width": 1200,
+            "height": 1200
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://vapesio.com/product/bang-leader-stoll-350k/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "首页",
+                "item": "https://vapesio.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Shop",
+                "item": "https://vapesio.com/shop/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Bang Leader Stoll 350K 8 az 1-ben vape"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://vapesio.com/#website",
+            "url": "https://vapesio.com/",
+            "name": "Vapesio",
+            "description": "E-cigaretta webáruház | EU raktár · utánvét · 18+",
+            "publisher": {
+              "@id": "https://vapesio.com/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://vapesio.com/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "hu-HU"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://vapesio.com/#organization",
+            "name": "Vapesio",
+            "url": "https://vapesio.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "hu-HU",
+              "@id": "https://vapesio.com/#/schema/logo/image/",
+              "url": "https://vapesio.com/wp-content/uploads/2026/08/cropped-apple-touch-vapezio.png",
+              "contentUrl": "https://vapesio.com/wp-content/uploads/2026/08/cropped-apple-touch-vapezio.png",
+              "width": 180,
+              "height": 180,
+              "caption": "Vapesio"
+            },
+            "image": {
+              "@id": "https://vapesio.com/#/schema/logo/image/"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

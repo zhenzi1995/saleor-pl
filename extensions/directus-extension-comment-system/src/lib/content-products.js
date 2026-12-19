@@ -4,6 +4,7 @@ import { langName } from './ai.js';
 import { defaultLangForChannel } from './channel-lang.js';
 import { getAppSettings } from './settings.js';
 import { parseJsonArray } from './json.js';
+import { randomUUID } from 'node:crypto';
 
 function pickRandom(arr) {
   if (!arr?.length) return null;
@@ -36,9 +37,12 @@ function randomFactory(seed) {
   };
 }
 
-/** 别名 ID：domain-channel-productSlug（仅响应用，不当主键） */
-export function buildProductAliasId({ domain, channel, productSku }) {
-  return [domain, channel, productSku].map((part) => String(part || '').trim()).join('-');
+/**
+ * 产品别名：直接由系统随机生成 UUID（不再拼 domain/channel/sku）。
+ * 仅作为 AI 任务的来源标识使用，不对外展示。
+ */
+export function buildProductAliasId() {
+  return randomUUID();
 }
 
 function parseSkusByChannel(settings) {

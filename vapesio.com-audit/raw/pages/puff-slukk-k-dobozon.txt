@@ -1,0 +1,65 @@
+A puff, a slukk és a K ugyanarra a számra mutat a dobozon. Nem három tulajdonság, hanem egy húzásszám háromféle írásmódja: angolul a dobozon, magyarul a termékleírásban, rövidítve a modell nevében. A 35K a névben slukk; a Switch Duo H1-jének többi száma nem mind kerül a választóba.
+18 év alatt nem eladó. A nikotin függőséget okoz. A függőségről a WHO dohányoldala is ír.
+Arra viszont érdemes figyelni, hogy a nagyobb szám nem mindig nagyobb tartály: a négy új gépnél ez konkrétan látszik.
+1. Három szó, egy mozdulat
+A puff angol szó, a slukk a magyar köznyelvi megfelelője, a húzás pedig a semleges kifejezés. A dobozon, a termékleíráson és a keresőmezőben mind a három előfordul, de ugyanarra utal: egy szívásra.
+| Felirat | Hol találod | Mit jelent | 
+|---|---|---|
+| PUFFS | a dobozon, angol felirat | húzás | 
+| slukk | magyar termékleírásban | húzás | 
+| húzás | semleges szövegben, útmutatókban | húzás | 
+| K | modellnévben, például 80K | ezer húzás | 
+Amikor a dobozon azt látod, hogy 80 000 PUFFS, a magyar leírásban pedig azt, hogy kb. 80 000 slukk, nem két különböző adatot olvasol. Ugyanaz a címkeszám, csak más nyelven és más formában.
+2. K = ezer: mit jelent a 80K
+A K a kilo rövidítése, vagyis ezret jelent. Az 1K = 1 000, a 80K = 80 000, a 450K = 450 000. A magyar írásmód ezres tagolást használ szóközzel (80 000), az angol vesszőt (80,000) – a kettő ugyanaz a szám.
+| Felirat | Számmal | Magyarul | 
+|---|---|---|
+| 30K | 30 000 | harmincezer | 
+| 50K | 50 000 | ötvenezer | 
+| 80K | 80 000 | nyolcvanezer | 
+| 85K | 85 000 | nyolcvanötezer | 
+| 200K | 200 000 | kétszázezer | 
+| 450K | 450 000 | négyszázötvenezer | 
+A rövidítésre azért van szükség, mert a modellnévnek rövidnek kell maradnia a menüben, a terméklapon és a keresőben. A hosszabb leírásban viszont általában kiírják a teljes számot: a Bang Leader 80K leírásában „kb. 80 000 slukk” szerepel, mellette 3 íz és 850 mAh Type-C. A Bang Leader 450K neve 450K, a leírásban pedig 450 000 slukk és 15 íz áll. A név és a leírás ugyanazt az értéket mondja, csak más formában.
+3. Mit nem mér a K
+A címke húzásszáma becslés, nem naptár. A 80K nem 80 napot jelent, és a 450K sem 450 napot. A valós használat a húzás hosszától, a liquid mennyiségétől és a tárolástól is függ. A részletes számítás külön cikkben van: meddig tart a címke K-ja után, illetve három tempó, öt sáv. Ha a K már csak a dobozon van, a következő gépnél ez az öt kérdés visz tovább a címkénél.
+A K önmagában ezekről sem mond semmit:
+- nem nap: a használati ritmusod határozza meg;
+- nem ml: a liquid mennyisége külön adat a terméklapon;
+- nem mAh: az akkumulátor kapacitása szintén külön szám;
+- nem ízszám: a „3 az 1-ben” vagy „15 az 1-ben” a választható ízekre utal;
+- nem nikotinszint: a 2% és a 20 mg/ml külön felirat.
+Két 50K-s gép lehet teljesen más méretű, más liquidű és más ízválasztékú. A K közös vonalzó, nem teljes specifikáció. Az azonos húzásszám tehát nem jelenti azt, hogy a két gép ugyanolyan élményt ad.
+4. A doboz többi száma
+A húzásszám mellett a dobozon és a terméklapon más feliratok is vannak. Ezek együtt adják a képet, és egyik sem helyettesíthető a K-val.
+| Felirat | Mit mér | Miért nézd | 
+|---|---|---|
+| 80 000 / 80K | becsült húzásszám | nagyságrend, nem nap | 
+| ml | a liquid mennyisége | mennyi íz van a gépben | 
+| mAh | az akkumulátor kapacitása | töltés és használat ritmusa | 
+| 2% / 20 mg/ml | nikotinerősség | erősebb vagy gyengébb | 
+| Ω | a tekercs ellenállása | az íz és a gőz jellege | 
+| 3 az 1-ben / 15 az 1-ben | az ízek száma | választék egy gépen belül | 
+| Type-C | töltési csatlakozó | milyen kábellel tölthető | 
+A nikotinfeliratról külön útmutató szól: 2% és 20 mg/ml. A Type-C jelentését a töltésről szóló cikk magyarázza. Ha egy adat hiányzik a terméklapon, ne következtess rá a K-ból.
+5. Hogyan olvasd a terméknevet
+A név általában három részből áll: márka + család + húzásszám. A Bang Leader 80K esetében a Leader a család, a 80K a húzásszám. A Bang King Twins 50K a King család 50 000-es darabja, a Bang Blaze 200K pedig a Blaze család 200 000-es modellje.
+| Modellnév | Család | Húzásszám | 
+|---|---|---|
+| Bang Leader 80K | Leader | 80 000 | 
+| Bang King Twins 50K | King | 50 000 | 
+| Bang Blaze 200K | Blaze | 200 000 | 
+| Bang Leader 450K | Leader | 450 000 | 
+A család többet mond a formátumról, mint a K. Ugyanaz a húzásszám két családban nem ugyanaz a gép. A családok közötti különbséget a Bang térkép mutatja meg; ha pedig két hasonló árú gépet hasonlítasz össze, a 80K, 150K vagy 350K cikk ad támpontot.
+6. Így keresd: puff, slukk vagy K
+Magyarul a legtöbben „slukk”-ot vagy „hány slukk”-ot írnak a keresőbe, az angol terméknevekben „puff” szerepel, a modellnevekben pedig K. Ha ugyanazt a gépet keresed, a három szó ugyanoda visz. Ha két gépet hasonlítasz össze, mindig ugyanabban az egységben írd fel őket: 80K a 80 000-rel, ne 80K a 80 000 Ft-tal.
+Az első szűréshez a döntési térkép használható, az ízekhez az íztípus-útmutató, a vásárlás lépéseihez pedig a magyarországi vásárlási útmutató.
+7. Ellenőrzőlista vásárlás előtt
+- A szám és a mértékegység együtt szerepel? (80 000 slukk, nem 80 000 Ft)
+- Mennyi liquid van a gépben (ml)?
+- Mekkora az akkumulátor, és milyen a töltés (mAh, Type-C)?
+- Milyen a nikotinfelirat (2% / 20 mg/ml)?
+- Hány íz közül lehet választani, és a kiválasztott íz készleten van-e?
+A rendelésnél a kosár szabályai is számítanak: minimum 2 darab, 18+, utánvét. A 44 000 Ft alatti rendelésnél tipikusan 3 300 Ft a szállítás, efelett ingyenes; a készletes áru EU raktárból jellemzően 5–10 nap alatt érkezik. A részletek a minimum 2 darab, az utánvét és a szállítási küszöb oldalán vannak.
+8. Röviden
+A puff, a slukk és a K ugyanaz: húzásszám. A K ezret jelent, a 80K nyolcvanezret. Ez a szám a doboz címkéje, nem a napok száma és nem a teljes specifikáció. Döntéshez nézd a liquidet, az akkumulátort, a nikotint és az ízeket is.

@@ -1,0 +1,121 @@
+{
+  "block_count": 1,
+  "processed_count": 1,
+  "total_bytes": 2331,
+  "truncated": false,
+  "blocks": [
+    {
+      "index": 1,
+      "size_bytes": 2331,
+      "valid": true,
+      "types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "EntryPoint",
+        "ImageObject",
+        "ListItem",
+        "Organization",
+        "PropertyValueSpecification",
+        "SearchAction",
+        "WebSite"
+      ],
+      "types_truncated": false,
+      "data": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            "@id": "https://vapesio.com/product-category/bang/",
+            "url": "https://vapesio.com/product-category/bang/",
+            "name": "Bang归档 - Vapesio",
+            "isPartOf": {
+              "@id": "https://vapesio.com/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://vapesio.com/product-category/bang/#primaryimage"
+            },
+            "image": {
+              "@id": "https://vapesio.com/product-category/bang/#primaryimage"
+            },
+            "thumbnailUrl": "https://vapesio.com/wp-content/uploads/2026/08/BANG-LEGEND140K-3in1-5.webp",
+            "breadcrumb": {
+              "@id": "https://vapesio.com/product-category/bang/#breadcrumb"
+            },
+            "inLanguage": "hu-HU"
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "hu-HU",
+            "@id": "https://vapesio.com/product-category/bang/#primaryimage",
+            "url": "https://vapesio.com/wp-content/uploads/2026/08/BANG-LEGEND140K-3in1-5.webp",
+            "contentUrl": "https://vapesio.com/wp-content/uploads/2026/08/BANG-LEGEND140K-3in1-5.webp",
+            "width": 2560,
+            "height": 2560,
+            "caption": "Bang Legend 140K és Bang King Triple 85000 összehasonlítás"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://vapesio.com/product-category/bang/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "首页",
+                "item": "https://vapesio.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Bang"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://vapesio.com/#website",
+            "url": "https://vapesio.com/",
+            "name": "Vapesio",
+            "description": "E-cigaretta webáruház | EU raktár · utánvét · 18+",
+            "publisher": {
+              "@id": "https://vapesio.com/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://vapesio.com/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "hu-HU"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://vapesio.com/#organization",
+            "name": "Vapesio",
+            "url": "https://vapesio.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "hu-HU",
+              "@id": "https://vapesio.com/#/schema/logo/image/",
+              "url": "https://vapesio.com/wp-content/uploads/2026/08/cropped-apple-touch-vapezio.png",
+              "contentUrl": "https://vapesio.com/wp-content/uploads/2026/08/cropped-apple-touch-vapezio.png",
+              "width": 180,
+              "height": 180,
+              "caption": "Vapesio"
+            },
+            "image": {
+              "@id": "https://vapesio.com/#/schema/logo/image/"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

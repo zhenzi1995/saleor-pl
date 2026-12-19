@@ -1,0 +1,89 @@
+{
+  "url": "https://vapesio.com/product/bang-leader-stoll-350k/",
+  "status_code": 200,
+  "content": "<!DOCTYPE html>\n<html lang=\"hu-HU\" class=\"sk-theme\">\n<head>\n\t<meta charset=\"UTF-8\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n\t<meta name=\"format-detection\" content=\"telephone=no\">\n\t<script id=\"sk-b2b-pixel-stubs\">(function(w){if(typeof w.rdt!=='function'){var r=w.rdt=function(){r.callQueue.push(arguments)};r.callQueue=[]}if(typeof w.snaptr!=='function'){var s=w.snaptr=function(){s.queue.push(arguments)};s.queue=[]}})(window);</script>\n<meta name='",
+  "raw_content": null,
+  "is_spa": false,
+  "extracted_text": "Bang\nBang Leader Stoll 8-in-1 350000 Puffs\n350000650mAhType-Cmesh\nA Bang Leader Stoll 8-in-1 350000 Puffs egy igazi kateg\u00f3riateremt\u0151 k\u00e9sz\u00fcl\u00e9k, amely a hossz\u00fa haszn\u00e1latot \u00e9s a v\u00e1ltozatoss\u00e1got \u00f6tv\u00f6zi egyetlen eleg\u00e1ns form\u00e1ban. A 350000 lesz\u00edv\u00e1sos kapacit\u00e1s\u00e1val hetekig, ak\u00e1r h\u00f3napokig elk\u00eds\u00e9r, \u00edgy nem kell gyakran cser\u00e9lned. A 8-in-1 \u00edzrendszer lehet\u0151v\u00e9 teszi, hogy tiszta \u00edzeket \u00e9lvezz, vagy ak\u00e1r t\u00f6bb \u00edzt is keverj egym\u00e1ssal. A fejlett mesh coil \u00e9s a 650mAh-es \u00fajrat\u00f6lthet\u0151 akkumul\u00e1tor minden slukkn",
+  "publication_date": "2026-12-14",
+  "accessibility_tree": null,
+  "accessibility_error": null,
+  "accessibility_partial": false,
+  "headers": {
+    "Date": "Mon, 14 Dec 2026 18:21:35 GMT",
+    "Content-Type": "text/html; charset=UTF-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Server": "cloudflare",
+    "x-powered-by": "PHP/8.2.31",
+    "permissions-policy": "private-state-token-redemption=(self \"https://www.google.com\" \"https://www.gstatic.com\" \"https://recaptcha.net\" \"https://challenges.cloudflare.com\" \"https://hcaptcha.com\"), private-state-token-issuance=(self \"https://www.google.com\" \"https://www.gstatic.com\" \"https://recaptcha.net\" \"https://challenges.cloudflare.com\" \"https://hcaptcha.com\")",
+    "link": "<https://vapesio.com/wp-json/>; rel=\"https://api.w.org/\", <https://vapesio.com/wp-json/wp/v2/product/67>; rel=\"alternate\"; title=\"JSON\"; type=\"application/json\", <https://vapesio.com/?p=67>; rel=shortlink",
+    "vary": "Accept-Encoding",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "Cache-Control": "no-cache",
+    "strict-transport-security": "max-age=31536000",
+    "cf-cache-status": "DYNAMIC",
+    "Server-Timing": "cfCacheStatus;desc=\"DYNAMIC\", cfEdge;dur=13,cfOrigin;dur=1374",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=uiFyS720FZj%2FIyIQliN3kshcBx%2BzIyvNDGBjdv%2Ff5i7D5PBz3Anf0LkwmpeXvKyvjd92PvxA2IimeWdLnqW4FGJ1%2Fkg%2BUXupKnXhAegKFlQvISC9fvPcEomSxUZtYg%3D%3D\"}]}",
+    "Content-Encoding": "gzip",
+    "CF-RAY": "a69f3aa2bfc4eaea-NRT",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "redirect_chain": [
+    {
+      "url": "https://vapesio.com/product/bang-leader-stoll-350k",
+      "status_code": 301
+    }
+  ],
+  "console_errors": [],
+  "render_diagnostics": [],
+  "render_engine": null,
+  "render_ms": null,
+  "mode_used": "raw",
+  "too_large": false,
+  "js_gap": null,
+  "sandbox": null,
+  "error": null,
+  "structured_data": {
+    "block_count": 1,
+    "processed_count": 1,
+    "total_bytes": 2831,
+    "truncated": false,
+    "blocks": [
+      {
+        "index": 1,
+        "size_bytes": 2831,
+        "valid": true,
+        "types": [
+          "BreadcrumbList",
+          "EntryPoint",
+          "ImageObject",
+          "ListItem",
+          "Organization",
+          "PropertyValueSpecification",
+          "ReadAction",
+          "SearchAction",
+          "WebPage",
+          "WebSite"
+        ],
+        "types_truncated": false
+      }
+    ]
+  },
+  "truncation": {
+    "limit": 500,
+    "fields": {
+      "content": {
+        "original_chars": 180525,
+        "returned_chars": 500,
+        "truncated": true
+      },
+      "extracted_text": {
+        "original_chars": 4556,
+        "returned_chars": 500,
+        "truncated": true
+      }
+    }
+  },
+  "output_written": true
+}

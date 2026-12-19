@@ -1,0 +1,234 @@
+{
+  "block_count": 1,
+  "processed_count": 1,
+  "total_bytes": 4431,
+  "truncated": false,
+  "blocks": [
+    {
+      "index": 1,
+      "size_bytes": 4431,
+      "valid": true,
+      "types": [
+        "AggregateRating",
+        "BreadcrumbList",
+        "EntryPoint",
+        "ImageObject",
+        "ListItem",
+        "Organization",
+        "Person",
+        "Product",
+        "PropertyValueSpecification",
+        "Rating",
+        "ReadAction",
+        "Review",
+        "SearchAction",
+        "WebPage",
+        "WebSite"
+      ],
+      "types_truncated": false,
+      "data": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://vapesio.com/product/bang-blaze-140k/",
+            "url": "https://vapesio.com/product/bang-blaze-140k/",
+            "name": "Bang Blaze 140K 3 az 1-ben | Vapesio",
+            "isPartOf": {
+              "@id": "https://vapesio.com/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://vapesio.com/product/bang-blaze-140k/#primaryimage"
+            },
+            "image": {
+              "@id": "https://vapesio.com/product/bang-blaze-140k/#primaryimage"
+            },
+            "thumbnailUrl": "https://vapesio.com/wp-content/uploads/2026/08/BANG-LEGEND140K-3in1-5.webp",
+            "datePublished": "2026-08-16T08:57:00+00:00",
+            "dateModified": "2026-12-14T03:00:32+00:00",
+            "description": "Bang Blaze 140K újratölthető 3 az 1-ben eldobható e-cigaretta. Dupla hálós tekercs, akár 140 000 slukk, Type-C. Nagyker ajánlat viszonteladóknak.",
+            "breadcrumb": {
+              "@id": "https://vapesio.com/product/bang-blaze-140k/#breadcrumb"
+            },
+            "inLanguage": "hu-HU",
+            "potentialAction": [
+              {
+                "@type": "ReadAction",
+                "target": [
+                  "https://vapesio.com/product/bang-blaze-140k/"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "hu-HU",
+            "@id": "https://vapesio.com/product/bang-blaze-140k/#primaryimage",
+            "url": "https://vapesio.com/wp-content/uploads/2026/08/BANG-LEGEND140K-3in1-5.webp",
+            "contentUrl": "https://vapesio.com/wp-content/uploads/2026/08/BANG-LEGEND140K-3in1-5.webp",
+            "width": 2560,
+            "height": 2560,
+            "caption": "Bang Legend 140K és Bang King Triple 85000 összehasonlítás"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://vapesio.com/product/bang-blaze-140k/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "首页",
+                "item": "https://vapesio.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Shop",
+                "item": "https://vapesio.com/shop/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Bang Blaze 140K 3 az 1-ben vape"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://vapesio.com/#website",
+            "url": "https://vapesio.com/",
+            "name": "Vapesio",
+            "description": "E-cigaretta webáruház | EU raktár · utánvét · 18+",
+            "publisher": {
+              "@id": "https://vapesio.com/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://vapesio.com/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "hu-HU"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://vapesio.com/#organization",
+            "name": "Vapesio",
+            "url": "https://vapesio.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "hu-HU",
+              "@id": "https://vapesio.com/#/schema/logo/image/",
+              "url": "https://vapesio.com/wp-content/uploads/2026/08/cropped-apple-touch-vapezio.png",
+              "contentUrl": "https://vapesio.com/wp-content/uploads/2026/08/cropped-apple-touch-vapezio.png",
+              "width": 180,
+              "height": 180,
+              "caption": "Vapesio"
+            },
+            "image": {
+              "@id": "https://vapesio.com/#/schema/logo/image/"
+            }
+          },
+          {
+            "@type": "Product",
+            "@id": "https://vapesio.com/product/bang-blaze-140k/#product",
+            "name": "Bang Blaze 140K 3 az 1-ben vape",
+            "url": "https://vapesio.com/product/bang-blaze-140k/",
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": 4.4,
+              "bestRating": 5,
+              "worstRating": 1,
+              "reviewCount": 33
+            },
+            "review": [
+              {
+                "@type": "Review",
+                "author": {
+                  "@type": "Person",
+                  "name": "q***@inbox.com"
+                },
+                "datePublished": "2026-12-14",
+                "reviewBody": "No leaks at all, which is more than I can say for the last one I tried.",
+                "reviewRating": {
+                  "@type": "Rating",
+                  "ratingValue": 5,
+                  "bestRating": 5,
+                  "worstRating": 1
+                }
+              },
+              {
+                "@type": "Review",
+                "author": {
+                  "@type": "Person",
+                  "name": "s***@inbox.com"
+                },
+                "datePublished": "2026-12-13",
+                "reviewBody": "Kicsit levegős a slukk, de összességében teljesen rendben van.",
+                "reviewRating": {
+                  "@type": "Rating",
+                  "ratingValue": 4,
+                  "bestRating": 5,
+                  "worstRating": 1
+                }
+              },
+              {
+                "@type": "Review",
+                "author": {
+                  "@type": "Person",
+                  "name": "o***@msn.com"
+                },
+                "datePublished": "2026-12-13",
+                "reviewBody": "Kicsi, kényelmesen elférik a zsebemben.",
+                "reviewRating": {
+                  "@type": "Rating",
+                  "ratingValue": 5,
+                  "bestRating": 5,
+                  "worstRating": 1
+                }
+              },
+              {
+                "@type": "Review",
+                "author": {
+                  "@type": "Person",
+                  "name": "t***@icloud.com"
+                },
+                "datePublished": "2026-12-10",
+                "reviewBody": "Fits in that tiny front pocket of my jeans, barely notice it's there.",
+                "reviewRating": {
+                  "@type": "Rating",
+                  "ratingValue": 5,
+                  "bestRating": 5,
+                  "worstRating": 1
+                }
+              },
+              {
+                "@type": "Review",
+                "author": {
+                  "@type": "Person",
+                  "name": "g***@yahoo.co.jp"
+                },
+                "datePublished": "2026-12-10",
+                "reviewBody": "No leaks at all, just tossed it in my bag and it was fine.",
+                "reviewRating": {
+                  "@type": "Rating",
+                  "ratingValue": 5,
+                  "bestRating": 5,
+                  "worstRating": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

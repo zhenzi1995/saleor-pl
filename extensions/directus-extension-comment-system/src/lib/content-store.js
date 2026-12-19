@@ -95,10 +95,13 @@ export async function listContentTypes(database, { siteKey } = {}) {
 }
 
 export async function listContentFields(database, typeId) {
-  const rows = await database('content_fields')
-    .where({ type_id: typeId })
-    .orderBy('position', 'asc')
-    .orderBy('date_created', 'asc');
+  // 类型圈选字段：唯一来源是绑定表（content_fields.type_id 已停用）
+  const rows = await database('content_fields as f')
+    .join('content_type_fields as tf', 'tf.field_id', 'f.id')
+    .where('tf.type_id', typeId)
+    .select('f.*', 'tf.position as bind_position')
+    .orderBy('bind_position', 'asc')
+    .orderBy('f.date_created', 'asc');
   return rows.map(mapFieldRow);
 }
 
@@ -238,7 +241,7 @@ export async function listContentEntries(
 
   let stats = { count: total };
   const ratingField = fields.find(
-    (field) => field.key === 'rating' && field.read_enabled && field.enabled !== false,
+    (field) => field.key === 'rating' && field.enabled !== false,
   );
   if (ratingField) {
     const statQuery = applyEntryFilters(
@@ -249,7 +252,7 @@ export async function listContentEntries(
       .select(
         database.raw("COUNT(*)::int AS count"),
         database.raw(
-          "AVG(CASE WHEN data->>'rating' ~ '^[0-9]+([.][0-9]+)?$' THEN (data->>'rating')::numeric END)::float AS avg_rating",
+          "AVG(CASE WHEN data->>'rating' ~ '^[0-9]+([.][0-9]+){0,1}$' THEN (data->>'rating')::numeric END)::float AS avg_rating",
         ),
       )
       .first();
@@ -282,6 +285,11 @@ export async function createContentEntry(
     publishAt = null,
     schemaVersion = 1,
     sourceRef = null,
+    // v2 列（旧调用方不传即 NULL，行为不变）
+    domain = null,
+    slug = null,
+    contentSlug = null,
+    parentUuid = null,
   },
 ) {
   const authorKind = author?.kind || (author?.id ? 'user' : 'admin');
@@ -307,6 +315,12 @@ export async function createContentEntry(
       publish_at: publishAt || null,
       data: JSON.stringify(data ?? {}),
       schema_version: schemaVersion,
+      domain: domain || null,
+      slug: slug || null,
+      // v2 类型标记：所有行都带上类型 key（旧行 NULL，由迁移/回填补）
+      content_slug: contentSlug || type?.key || null,
+      // 用户账号唯一来源是 data.account（请用 account 字段），不再写顶层 user_id/user_account
+      parent_uuid: parentUuid || null,
     })
     .returning('*');
 

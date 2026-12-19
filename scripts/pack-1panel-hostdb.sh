@@ -29,13 +29,11 @@ cp "${ROOT}/.dockerignore" "${STAGE}/.dockerignore"
 cp "${ROOT}/database/init.sql" "${STAGE}/database/init.sql"
 cp "${ROOT}/database/grant-public-files.sql" "${STAGE}/database/grant-public-files.sql"
 cp "${ROOT}/database/migrate-prod.sql" "${STAGE}/database/migrate-prod.sql"
+cp "${ROOT}/database/clear-content.sql" "${STAGE}/database/clear-content.sql"
 cp "${ROOT}/database/migrate-content-engine.sql" "${STAGE}/database/migrate-content-engine.sql"
-cp "${ROOT}/database/migrate-content-phase6.sql" "${STAGE}/database/migrate-content-phase6.sql"
 cp "${ROOT}/scripts/setup-collections.mjs" "${STAGE}/scripts/setup-collections.mjs"
 cp "${ROOT}/scripts/seed-content-engine.mjs" "${STAGE}/scripts/seed-content-engine.mjs"
 cp "${ROOT}/scripts/migrate-media-to-s3.mjs" "${STAGE}/scripts/migrate-media-to-s3.mjs"
-cp "${ROOT}/scripts/migrate-reviews-to-entries.mjs" "${STAGE}/scripts/migrate-reviews-to-entries.mjs"
-cp "${ROOT}/scripts/verify-content-phase6.mjs" "${STAGE}/scripts/verify-content-phase6.mjs"
 cp "${ROOT}/scripts/package.json" "${STAGE}/scripts/package.json"
 cp "${ROOT}/scripts/package-lock.json" "${STAGE}/scripts/package-lock.json" 2>/dev/null || true
 cp "${ROOT}/.env.1panel-hostdb.example" "${STAGE}/.env.example"
@@ -55,17 +53,14 @@ cat > "${STAGE}/README-1PANEL.txt" <<'EOF'
   - 1Panel Valkey 可用，PG/Valkey 都在 1panel-network
 
 更新部署（已有环境）：
+  ⚠️ 升级前请先备份数据库。本版本首次启动会删除旧评论表（comments_* / comment_manager / ai_summaries）、
+     旧评论字段（user_name / avatar）以及 content_entries.user_account / user_id 列。
   1. 解压覆盖到 /opt/comment-system（保留原 .env）
   2. cd /opt/comment-system
   3. docker compose up -d --build
      或 1Panel → 容器 → 编排 → 重新构建 → 启动
-  4. 已有库升级依次执行（幂等）：
-       database/migrate-prod.sql
-       database/migrate-content-engine.sql
-       database/migrate-content-phase6.sql
-  5. 评论图片需公开读时执行 database/grant-public-files.sql
-  6. 可选：node scripts/migrate-reviews-to-entries.mjs --dry-run
-            node scripts/verify-content-phase6.mjs
+  4. 扩展启动时会自动补齐表/字段并清理旧评论结构；历史上首次升级建议完成后重启一次 Directus
+  5. 历史评论图片需公开读时执行 database/grant-public-files.sql
 
 首次部署：
   1. 解压到 /opt/comment-system
@@ -73,6 +68,11 @@ cat > "${STAGE}/README-1PANEL.txt" <<'EOF'
   3. docker compose up -d --build
   4. 1Panel 网站 → 反向代理到 127.0.0.1:DIRECTUS_PORT（默认 18055）
   5. PUBLIC_URL 必须与浏览器 HTTPS 地址一致
+  6. 首次部署完成后重启一次 Directus；若新增集合/自定义布局未出现，再重启一次
+  7. 后台内容详情的“预览”按钮需要在 .env 里填 CONTENT_PREVIEW_BASE_URL（前台地址，
+     例如 https://24kvape.com）和 CONTENT_PREVIEW_SECRET（随机串）；不填时按钮会提示未配置
+  8. 验证码如无法在后台保存，也可在后端 .env 填 CONTENT_TURNSTILE_SITE_KEY /
+     CONTENT_TURNSTILE_SECRET；后台 app_settings 已填时优先后台，为空才用环境变量
 
 容器：
   comment-system-directus  主服务

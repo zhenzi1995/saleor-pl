@@ -1,5 +1,7 @@
 import { randomInt } from 'crypto';
 
+export { maskEmailForPublic, maskAccountForPublic } from './mask-public.js';
+
 const EMAIL_DOMAINS = [
   'gmail.com',
   'googlemail.com',
@@ -105,15 +107,4 @@ export function generateFakeEmail() {
   }
 
   return `${local}@${domain}`;
-}
-
-/** 公开接口返回时脱敏邮箱（首字符 + ***@域名） */
-export function maskEmailForPublic(email) {
-  if (!email || typeof email !== 'string') return null;
-  const at = email.indexOf('@');
-  if (at <= 0) return 'u***';
-  const local = email.slice(0, at);
-  const domain = email.slice(at + 1);
-  if (!domain) return 'u***';
-  return `${local.slice(0, 1)}***@${domain}`;
 }

@@ -255,20 +255,4 @@ export async function fetchProductsFromDataApi({
   }
 }
 
-/** 按域名反查站点 key（可选；查不到则条目 site_key 留空） */
-export async function resolveSiteKeyByDomain(database, domain) {
-  const host = normalizeDomain(domain);
-  if (!host) return null;
-  // 不用 regexp：SQL 字符串里的 ? 会被 Knex 当成绑定占位符。
-  const row = await database('sites')
-    .whereRaw("lower(coalesce(domain, '')) in (?, ?, ?)", [
-      host,
-      `https://${host}`,
-      `http://${host}`,
-    ])
-    .orWhereRaw('lower(key) = ?', [host.split('.')[0]])
-    .first();
-  return row?.key || null;
-}
-
-export { normalizeDomain, hostOf };
+export { hostOf };

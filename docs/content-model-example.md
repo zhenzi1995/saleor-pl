@@ -62,4 +62,4 @@
 curl "http://localhost:8055/public-api/content/test_article?site=24kvape&productSku=你的SKU"
 ```
 
-返回的 `entries[].data` 只包含 `read_enabled` 字段。
+返回的 `entries[].data` 只包含启用的字段（字段级 `read_enabled` 已下线）。

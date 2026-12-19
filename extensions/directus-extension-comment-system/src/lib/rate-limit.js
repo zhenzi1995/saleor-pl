@@ -1,68 +1,40 @@
 /**
- * 进程内固定窗口限流。
+ * 内容提交限流：PostgreSQL 固定窗口。
  *
- * 单实例足够挡住脚本刷评论；多实例部署时每个实例独立计数，
- * 需要全局严格限流再换 Redis。这里不引入新服务。
+ * 按账号全局计数（不区分域名/内容类型），多 Directus 进程与重启共享同一窗口。
+ * 表 content_submit_rate_limits 由扩展启动时自动创建。
  */
-
-const buckets = new Map();
-const MAX_BUCKETS = 5000;
-
-function cleanup(now) {
-  if (buckets.size <= MAX_BUCKETS) return;
-  for (const [key, bucket] of buckets) {
-    if (bucket.resetAt <= now) buckets.delete(key);
-  }
-}
-
-function requestIp(req) {
-  const forwarded = req?.headers?.['x-forwarded-for'];
-  if (forwarded) {
-    const first = String(forwarded).split(',')[0].trim();
-    if (first) return first;
-  }
-  return (
-    req?.ip ||
-    req?.socket?.remoteAddress ||
-    req?.connection?.remoteAddress ||
-    'unknown'
-  );
-}
-
-export function rateLimitConfig(env = process.env) {
-  const limit = Math.max(Number(env.CONTENT_RATE_LIMIT) || 12, 1);
-  const windowMs = Math.max(Number(env.CONTENT_RATE_WINDOW_MS) || 10 * 60 * 1000, 1000);
-  return { limit, windowMs };
-}
 
 /**
- * @returns {{allowed: boolean, remaining: number, retryAfter: number}}
+ * @returns {Promise<{allowed: boolean, remaining: number, retryAfter: number}>}
  */
-export function checkRateLimit(key, { limit, windowMs }) {
-  const now = Date.now();
-  let bucket = buckets.get(key);
-  if (!bucket || bucket.resetAt <= now) {
-    bucket = { count: 0, resetAt: now + windowMs };
-    buckets.set(key, bucket);
-  }
-  bucket.count += 1;
-  cleanup(now);
-
-  if (bucket.count > limit) {
+export async function checkPersistentRateLimit(database, key, { limit, windowMs = 60 * 1000 }) {
+  const safeLimit = Math.max(Number(limit) || 1, 1);
+  const safeWindow = Math.max(Number(windowMs) || 60 * 1000, 1000);
+  const result = await database.raw(
+    `INSERT INTO content_submit_rate_limits (limit_key, window_started_at, count)
+     VALUES (?, NOW(), 1)
+     ON CONFLICT (limit_key) DO UPDATE
+       SET count = CASE
+             WHEN content_submit_rate_limits.window_started_at <= NOW() - (? * INTERVAL '1 millisecond') THEN 1
+             ELSE content_submit_rate_limits.count + 1
+           END,
+           window_started_at = CASE
+             WHEN content_submit_rate_limits.window_started_at <= NOW() - (? * INTERVAL '1 millisecond') THEN NOW()
+             ELSE content_submit_rate_limits.window_started_at
+           END
+     RETURNING count,
+               GREATEST(EXTRACT(EPOCH FROM (window_started_at + (? * INTERVAL '1 millisecond') - NOW())), 0) AS retry_after_seconds`,
+    [key, safeWindow, safeWindow, safeWindow],
+  );
+  const row = result.rows?.[0] || {};
+  const count = Number(row.count) || 1;
+  if (count > safeLimit) {
     return {
       allowed: false,
       remaining: 0,
-      retryAfter: Math.max(Math.ceil((bucket.resetAt - now) / 1000), 1),
+      retryAfter: Math.max(Math.ceil(Number(row.retry_after_seconds) || 0), 1),
     };
   }
-  return {
-    allowed: true,
-    remaining: Math.max(limit - bucket.count, 0),
-    retryAfter: 0,
-  };
-}
-
-export function rateLimitKey(req, scope, user) {
-  const actor = user?.id || requestIp(req);
-  return `${scope}:${actor}`;
+  return { allowed: true, remaining: safeLimit - count, retryAfter: 0 };
 }

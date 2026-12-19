@@ -1,0 +1,206 @@
+{
+  "domain": "vapesio.com",
+  "analyzed_at": "2026-12-15",
+  "tier": 0,
+  "tier_note": "Basic (Common Crawl + Verify only). No Moz, Bing Webmaster, Keywords Everywhere or DataForSEO credentials.",
+  "sources": [
+    {
+      "name": "commoncrawl_graph",
+      "status": "success",
+      "confidence": 0.5,
+      "detail": "Release cc-main-2026-sep-oct-nov covers crawls CC-MAIN-2026-39/43/47 (Sep-Nov 2026). Domain not found in crawl or rankings."
+    },
+    {
+      "name": "commoncrawl_index",
+      "status": "partial",
+      "confidence": 0.5,
+      "detail": "CC-MAIN-2026-47 and CC-MAIN-2026-43 index queries returned 'No Captures found'. CC-MAIN-2026-39/34/30 index queries timed out (504)."
+    },
+    {
+      "name": "domain_history_whois",
+      "status": "success",
+      "confidence": 0.85,
+      "detail": "creation 2026-08-14, updated 2026-08-14, expires 2027-08-14, registrar Spaceship, Inc."
+    },
+    {
+      "name": "wayback_cdx",
+      "status": "failed",
+      "confidence": null,
+      "detail": "Connection timed out to web.archive.org and archive.org (30s/20s). Snapshot history not verified."
+    },
+    {
+      "name": "moz_api",
+      "status": "not_configured",
+      "confidence": null,
+      "detail": "No API key"
+    },
+    {
+      "name": "bing_webmaster",
+      "status": "not_configured",
+      "confidence": null,
+      "detail": "No API key"
+    },
+    {
+      "name": "dataforseo",
+      "status": "not_configured",
+      "confidence": null,
+      "detail": "No DataForSEO data passed by orchestrator"
+    }
+  ],
+  "cc_data": {
+    "status": "success",
+    "data": {
+      "domain": "vapesio.com",
+      "in_crawl": false,
+      "in_rankings": false,
+      "pagerank": null,
+      "pagerank_rank": null,
+      "harmonic_centrality": null,
+      "harmonic_centrality_rank": null,
+      "n_hosts": null,
+      "note": "Domain not found in Common Crawl data. It may be too new, too small, or not yet crawled."
+    },
+    "error": null,
+    "metadata": {
+      "source": "commoncrawl",
+      "release": "cc-main-2026-sep-oct-nov",
+      "from_cache": false,
+      "timestamp": "2026-12-14T18:24:55Z",
+      "cached_at": 1797272695.012993
+    }
+  },
+  "cc_index": {
+    "CC-MAIN-2026-47": "No Captures found for: vapesio.com/",
+    "CC-MAIN-2026-43": "No Captures found for: vapesio.com/*",
+    "CC-MAIN-2026-39": "timeout (504)",
+    "CC-MAIN-2026-34": "timeout (504)",
+    "CC-MAIN-2026-30": "timeout (504)"
+  },
+  "domain_history": {
+    "domain": "vapesio.com",
+    "whois_source": "fallback",
+    "created": "2026-08-14",
+    "updated": "2026-08-14",
+    "expires": "2027-08-14",
+    "registrar": "Spaceship, Inc.",
+    "years_registered": 0.33,
+    "current_topic": null,
+    "baseline_topic": null,
+    "topical_shift": null,
+    "risk": "unknown",
+    "notes": [
+      "Domain is ~4 months old at analysis date (2026-12-15).",
+      "No expired-domain heritage signal: freshly registered, not a repurposed expired domain."
+    ]
+  },
+  "parsed_data": {
+    "links": {
+      "external": [
+        {
+          "href": "https://wa.me/8613427510801",
+          "rel": "noopener"
+        },
+        {
+          "href": "https://www.facebook.com/profile.php?id=61595482979744",
+          "rel": "noopener"
+        },
+        {
+          "href": "https://www.instagram.com/kelevape/",
+          "rel": "noopener"
+        }
+      ]
+    },
+    "h1": []
+  },
+  "scoring_factors": {
+    "total_factors": 7,
+    "factors_with_data": 0,
+    "score": null,
+    "factors": [
+      {
+        "name": "referring_domain_count",
+        "weight": 20,
+        "status": "no_data",
+        "sources_available": "none at Tier 0"
+      },
+      {
+        "name": "domain_quality_distribution",
+        "weight": 20,
+        "status": "no_data"
+      },
+      {
+        "name": "anchor_text_naturalness",
+        "weight": 15,
+        "status": "no_data"
+      },
+      {
+        "name": "toxic_link_ratio",
+        "weight": 20,
+        "status": "no_data"
+      },
+      {
+        "name": "link_velocity_trend",
+        "weight": 10,
+        "status": "no_data"
+      },
+      {
+        "name": "follow_nofollow_ratio",
+        "weight": 5,
+        "status": "no_data"
+      },
+      {
+        "name": "geographic_relevance",
+        "weight": 10,
+        "status": "no_data"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "priority": "Critical",
+      "title": "None",
+      "source": "not-assessed",
+      "detail": "No toxic-link or penalty evidence could be assessed: zero link-level data sources at Tier 0."
+    },
+    {
+      "priority": "High",
+      "title": "No Common Crawl crawl or graph presence in Sep-Nov 2026",
+      "source": "Common Crawl (confidence 0.50)",
+      "detail": "in_crawl=false, in_rankings=false in cc-main-2026-sep-oct-nov; no captures in CC-MAIN-2026-43 or CC-MAIN-2026-47 index. This means CC has not crawled/indexed the domain, NOT that it has low authority. Domain is only ~4 months old."
+    },
+    {
+      "priority": "High",
+      "title": "Backlink profile not measurable at Tier 0 (0/7 factors)",
+      "source": "not-assessed",
+      "detail": "Referring domains, anchor text distribution, brand vs exact-match ratio, toxicity, link velocity, follow/nofollow and geography all lack a data source. No numeric health score produced (INSUFFICIENT DATA)."
+    },
+    {
+      "priority": "Medium",
+      "title": "1-year registration on a 4-month-old domain",
+      "source": "WHOIS via domain_history.py (confidence 0.85)",
+      "detail": "Created 2026-08-14, expires 2027-08-14, registrar Spaceship. Fresh registration, no expired-domain abuse heritage."
+    },
+    {
+      "priority": "Medium",
+      "title": "Weak entity/link alignment: no Organization sameAs, no Hungarian directory/community profiles",
+      "source": "Parsed homepage (confidence 0.95)",
+      "detail": "Homepage Organization JSON-LD has no sameAs. Only external links are Facebook (profile id 61595482979744), Instagram (@kelevape) and WhatsApp (+86 13427510801). No Hungarian address/phone or directory listings observed; partner page has 0 external links."
+    },
+    {
+      "priority": "Low",
+      "title": "Wayback snapshot history unverified",
+      "source": "not-assessed",
+      "detail": "web.archive.org/archive.org connections timed out from this environment; no snapshot history retrieved."
+    }
+  ],
+  "opportunities": [
+    "Hungarian vape/ecigarette community and review sites (search 'e-cigaretta teszt', 'vape blog Magyarország', 'vaperina'): offer product samples for honest editorial reviews.",
+    "Hungarian Facebook vape groups and vape forums: participate with brand account; share guides (existing blog: eldobhato-e-cigaretta-vagy-vape, nikotin-2-20-mg-ml).",
+    "Supplier/manufacturer 'where to buy' / reseller lists for the brands sold (Bang, Airmez, etc.) — high relevance.",
+    "Hungarian directories and price comparison sites (Aranyoldalak.hu, Startlap.hu, Cylex.hu, Árukereső.hu): check policy for nicotine/vape products; many are nofollow but aid discovery.",
+    "Hungarian e-commerce/wholesale partner listings via the existing 'Együttműködés' page and local reseller outreach.",
+    "Digital PR on Hungarian vaping regulation/18+ consumer topics to earn editorial links from news/health sites.",
+    "Anchor guidance for e-commerce: branded 35-45%, URL 15-25%, generic 10-15%, exact match 5-10%, partial 10-20%; avoid exact-match anchors from unrelated domains."
+  ],
+  "recommended_upgrade": "Connect free Moz API (2,500 rows/mo) and/or Bing Webmaster for verified site; DataForSEO for anchor text, referring domains and velocity."
+}

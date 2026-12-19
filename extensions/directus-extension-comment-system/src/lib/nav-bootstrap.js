@@ -2,7 +2,7 @@
  * Directus 左侧菜单（两级）。
  *
  * 日常：扩展信息（内容列表 / 类型 / 字段）= Saleor 类比主路径。
- * 「评论运营」整组隐藏为遗留（旧表 / 自动评论）；渠道挪到系统配置。
+ * 旧评论运营分组已移除；渠道等基础表在系统配置里隐藏。
  */
 
 function zh(name) {
@@ -46,22 +46,22 @@ const FOLDERS = [
     hidden: false,
   },
   {
-    collection: 'content_sys',
-    icon: 'settings',
-    translation: '系统配置',
+    collection: 'content_user_center',
+    icon: 'group',
+    translation: '用户中心',
     group: null,
     sort: 4,
     collapse: 'open',
     hidden: false,
   },
   {
-    collection: 'comment_system',
-    icon: 'comment',
-    translation: '评论运营（遗留）',
+    collection: 'content_sys',
+    icon: 'settings',
+    translation: '系统配置',
     group: null,
-    sort: 98,
-    collapse: 'closed',
-    hidden: true,
+    sort: 5,
+    collapse: 'open',
+    hidden: false,
   },
   // 旧的「内容管理 / 系统」外壳：隐藏，避免套娃
   {
@@ -89,6 +89,10 @@ const ITEMS = [
   { collection: 'content_entries', group: 'content_extend', sort: 1, translation: '内容列表' },
   { collection: 'content_types', group: 'content_extend', sort: 2, translation: '内容类型' },
   { collection: 'content_fields', group: 'content_extend', sort: 3, translation: '内容字段' },
+  // 字段绑定已并入「内容类型」的「圈选字段」（M2M），菜单不再单独露出
+  { collection: 'content_type_fields', group: 'content_extend', sort: 4, translation: '字段绑定', hidden: true },
+  // 用户已合并到 comment_users（用户中心 → 用户管理），不再单独露出
+  { collection: 'content_users', group: 'content_extend', sort: 5, translation: '用户', hidden: true },
 
   // 文件内容
   { collection: 'media_files', group: 'content_files', sort: 1, translation: '媒体库' },
@@ -108,28 +112,28 @@ const ITEMS = [
     translation: 'AI任务表',
     hidden: true,
   },
-
-  // 系统配置：OIDC + AI 运行记录；站点/渠道不绑内容模型，侧栏隐藏
-  { collection: 'app_settings', group: 'content_sys', sort: 1, translation: 'OIDC' },
   {
     collection: 'content_ai_runs',
-    group: 'content_sys',
-    sort: 2,
+    group: 'content_workflow',
+    sort: 3,
     translation: 'AI运行记录',
   },
+
+  // 用户中心：一级可折叠分组，用户管理放在里面，排在「工作流」和「系统配置」之间
   {
     collection: 'comment_users',
-    group: 'content_sys',
-    sort: 3,
-    translation: '用户邮箱',
+    group: 'content_user_center',
+    sort: 1,
+    translation: '用户管理',
   },
-  { collection: 'sites', group: 'content_sys', sort: 3, translation: '站点列表', hidden: true },
-  { collection: 'channels', group: 'content_sys', sort: 4, translation: '渠道', hidden: true },
 
-  // 遗留评论运营（整组隐藏）
-  { collection: 'products', group: 'comment_system', sort: 1, translation: '产品', hidden: true },
-  { collection: 'comment_manager', group: 'comment_system', sort: 3, translation: '评论', hidden: true },
-  { collection: 'ai_summaries', group: 'comment_system', sort: 4, translation: 'AI 摘要', hidden: true },
+  // 系统配置：OIDC + AI 接口；站点/渠道不绑内容模型，侧栏隐藏
+  { collection: 'app_settings', group: 'content_sys', sort: 1, translation: 'OIDC / AI' },
+  { collection: 'sites', group: 'content_sys', sort: 2, translation: '站点列表', hidden: true },
+  { collection: 'channels', group: 'content_sys', sort: 3, translation: '渠道', hidden: true },
+
+  // 旧评论产品表继续保留给 Saleor 同步使用，但不在菜单露出
+  { collection: 'products', group: 'content_sys', sort: 98, translation: '产品', hidden: true },
 
   // 进阶项隐藏
   { collection: 'site_channels', group: 'content_extend', sort: 90, translation: '站点渠道（遗留）', hidden: true },
@@ -214,7 +218,7 @@ export async function bootstrapContentNav(database, logger) {
       await patchItem(database, item);
     }
     logger?.info?.(
-      '左侧菜单已优化为两级：评论运营 / 扩展信息 / 文件内容 / 工作流 / 系统配置',
+      '左侧菜单已优化：扩展信息 / 文件内容 / 工作流 / 用户中心 / 系统配置',
     );
   } catch (error) {
     logger?.error?.(error, '内容导航 bootstrap 失败');

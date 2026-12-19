@@ -88,8 +88,7 @@ services:
       FILES_MIME_TYPE_ALLOW_LIST: ${FILES_MIME_TYPE_ALLOW_LIST:-image/jpeg,image/png,image/webp,image/gif}
       DEFAULT_SITE_KEY: ${DEFAULT_SITE_KEY:-24kvape}
       DEFAULT_SITE_NAME: ${DEFAULT_SITE_NAME:-24K Vape}
-      CONTENT_RATE_LIMIT: ${CONTENT_RATE_LIMIT:-12}
-      CONTENT_RATE_WINDOW_MS: ${CONTENT_RATE_WINDOW_MS:-600000}
+      CONTENT_SUB_PER_MINUTE: ${CONTENT_SUB_PER_MINUTE:-3}
       SALEOR_OIDC_PLUGIN_ID: ${SALEOR_OIDC_PLUGIN_ID:-mirumee.authentication.openidconnect}
       SALEOR_API_URL: ${SALEOR_API_URL:-https://lynkvape.com/graphql/}
       SALEOR_CHANNELS: ${SALEOR_CHANNELS:-eu-market,jp-market,hub-market}

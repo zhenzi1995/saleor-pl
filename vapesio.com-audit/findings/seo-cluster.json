@@ -1,0 +1,906 @@
+{
+  "meta": {
+    "target": "https://vapesio.com",
+    "mode": "Audit Mode",
+    "date": "2026-12-15",
+    "language": "hu",
+    "webshop_platform": "WooCommerce",
+    "age_gate": "18+",
+    "data_source": "unmeasured_discovery + crawl-summary + 11 WebSearch queries (2026-12-15)",
+    "paid_tools": false,
+    "metric_policy": "search_volume, difficulty_score, current_position, current_ranking are null for all rows; est_difficulty/opportunity are qualitative SERP-composition inferences",
+    "paa_data_source": "question_mining_fallback (WebSearch does not expose live Google.hu PAA boxes)",
+    "webfetch_blocked": true,
+    "websearch_is_us_proxy": true,
+    "searches_used": 11
+  },
+  "site_snapshot": {
+    "pages_crawled": 120,
+    "sitemap_urls": 384,
+    "uncrawled_sitemap_urls": 293,
+    "status_counts": {
+      "200": 116,
+      "404": 4
+    },
+    "blog_posts": 106,
+    "blog_categories_in_sitemap": [
+      "akciok",
+      "osszehasonlitas",
+      "utmutatok",
+      "uncategorized"
+    ],
+    "thin_pages_under_300w": 37,
+    "broken_internal_links": 145,
+    "duplicate_titles": 4,
+    "duplicate_h1s": 3,
+    "gyik": {
+      "url": "/gyik",
+      "word_count": 207,
+      "h1": null,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ]
+    },
+    "term_coverage": {
+      "folyadék": 0,
+      "e-liquid": 7,
+      "pod rendszer": 1,
+      "egészség": 0,
+      "legális": 0,
+      "törvény": 0,
+      "korhatár": 0,
+      "webshop": 4,
+      "webáruház": 13,
+      "utánvét": 11,
+      "18+": 26
+    }
+  },
+  "keyword_opportunities": [
+    {
+      "keyword": "e-cigaretta webáruház",
+      "cluster": "core-commercial",
+      "intent": "Commercial",
+      "est_difficulty": "Med",
+      "opportunity": "High",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "existing_page": "partial (homepage title; /shop)",
+      "serp_features": "brand-domain webshops + product pages",
+      "recommended_action": "Strengthen /shop title/H1 + 150-250w intro; link home -> shop",
+      "target_url": "/shop"
+    },
+    {
+      "keyword": "e-cigaretta webshop",
+      "cluster": "core-commercial",
+      "intent": "Commercial",
+      "est_difficulty": "Low-Med",
+      "opportunity": "Med-High",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "existing_page": "partial (uses 'webáruház')",
+      "serp_features": "mostly foreign/wholesale shops -> thin HU competition (verify on Google.hu)",
+      "recommended_action": "Add 'webshop' synonym to /shop title/meta/intro; no duplicate page",
+      "target_url": "/shop"
+    },
+    {
+      "keyword": "e-cigaretta bolt",
+      "cluster": "core-commercial",
+      "intent": "Commercial",
+      "est_difficulty": "Med",
+      "opportunity": "High",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "existing_page": "partial (/shop title has term; H1 'Shop')",
+      "serp_features": "shop pages + beginner guides",
+      "recommended_action": "Rewrite H1 'E-cigaretta bolt – eldobható vape katalógus'; add category intro + FAQ",
+      "target_url": "/shop"
+    },
+    {
+      "keyword": "e-cigaretta bolt Budapest",
+      "cluster": "local-budapest",
+      "intent": "Commercial",
+      "est_difficulty": "Med",
+      "opportunity": "Med-High",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "existing_page": "no (delivery article only)",
+      "serp_features": "guide (lukvape.com), local shop (lostvapebudapest.com), forum (vaperina.cc)",
+      "recommended_action": "Expand Budapest landing: no physical shop, EU warehouse, COD, 18+ check; FAQ",
+      "target_url": "/eldobhato-vape-rendeles-budapestre"
+    },
+    {
+      "keyword": "e-cigaretta budapest",
+      "cluster": "local-budapest",
+      "intent": "Commercial",
+      "est_difficulty": "Med",
+      "opportunity": "Med",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "existing_page": "partial (delivery article)",
+      "serp_features": "same as e-cigaretta bolt Budapest",
+      "recommended_action": "Same landing; link from /shop and footer",
+      "target_url": "/eldobhato-vape-rendeles-budapestre"
+    },
+    {
+      "keyword": "e-cigaretta rendelés",
+      "cluster": "ordering-cod",
+      "intent": "Transactional",
+      "est_difficulty": "Med",
+      "opportunity": "High",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "existing_page": "yes (/vape-rendeles-magyarorszag, /gyik)",
+      "serp_features": "mixed shops + info pages",
+      "recommended_action": "Make /vape-rendeles-magyarorszag ordering pillar; fix 404 /utanvetes-vape-a-futarnal",
+      "target_url": "/vape-rendeles-magyarorszag"
+    },
+    {
+      "keyword": "e-cigaretta Magyarország",
+      "cluster": "core-commercial",
+      "intent": "Commercial",
+      "est_difficulty": "Med",
+      "opportunity": "Med",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "existing_page": "partial (homepage/shop)",
+      "serp_features": "shops + legal/news pages",
+      "recommended_action": "Homepage entity block + link to GYIK/legal FAQ",
+      "target_url": "/"
+    },
+    {
+      "keyword": "utánvétes vape (utánvét)",
+      "cluster": "ordering-cod",
+      "intent": "Transactional",
+      "est_difficulty": "Low-Med",
+      "opportunity": "Med",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "existing_page": "yes (dedicated post + GYIK)",
+      "serp_features": "mixed shops; COD common HU ask",
+      "recommended_action": "Keep COD above the fold; FAQPage schema on /gyik; reconcile 5-10 vs 1-3 day claim",
+      "target_url": "/utanvetes-vape-a-penz-a-futarnal-esedekes-nem-a-kosarnal"
+    },
+    {
+      "keyword": "eldobható vape / eldobható e-cigaretta",
+      "cluster": "core-commercial",
+      "intent": "Commercial",
+      "est_difficulty": "Med",
+      "opportunity": "Med",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "existing_page": "yes (/product-category/eldobhato, homepage)",
+      "serp_features": "brand-domain product pages dominate",
+      "recommended_action": "Add 200+w buying intro + brand/decision-hub links; one canonical term per page",
+      "target_url": "/product-category/eldobhato"
+    },
+    {
+      "keyword": "e-cigaretta készülék",
+      "cluster": "liquid-pod",
+      "intent": "Commercial / Info",
+      "est_difficulty": "Med",
+      "opportunity": "Med",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "existing_page": "no dedicated; closest /product-category/eldobhato",
+      "serp_features": "brand shop device pages",
+      "recommended_action": "Add 'készülék' synonym in category copy; create device-type comparison",
+      "target_url": "/product-category/eldobhato"
+    },
+    {
+      "keyword": "e-cigaretta folyadék",
+      "cluster": "liquid-pod",
+      "intent": "Info / Commercial",
+      "est_difficulty": "Med",
+      "opportunity": "Low-Med",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "existing_page": "no (0 occurrences)",
+      "serp_features": "e-liquid product pages (10 ml nic salts, 60 ml shortfill)",
+      "recommended_action": "Low business fit: bridge explainer 'eldobhatóhoz nem kell folyadék'; only build commercial liquid section if catalogue expands",
+      "target_url": "new article under /cikkek"
+    },
+    {
+      "keyword": "e-liquid",
+      "cluster": "liquid-pod",
+      "intent": "Info / Commercial",
+      "est_difficulty": "Med",
+      "opportunity": "Low-Med",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "existing_page": "no dedicated page (blog mentions only)",
+      "serp_features": "e-liquid/nic-salt product pages",
+      "recommended_action": "Same bridge article; avoid targeting unless liquids are sold",
+      "target_url": "new article under /cikkek"
+    },
+    {
+      "keyword": "pod rendszer",
+      "cluster": "liquid-pod",
+      "intent": "Info / Commercial",
+      "est_difficulty": "Med",
+      "opportunity": "Med",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "existing_page": "no (1 mention)",
+      "serp_features": "international pod-kit pages; no strong HU ranking page observed",
+      "recommended_action": "Create 'Pod rendszer vagy eldobható vape?' comparison; bidirectionally link with /eldobhato-e-cigaretta-vagy-vape",
+      "target_url": "new article under /cikkek"
+    },
+    {
+      "keyword": "e-cigaretta tilos",
+      "cluster": "legal-18",
+      "intent": "Informational",
+      "est_difficulty": "Med",
+      "opportunity": "Med (traffic, compliance risk)",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "existing_page": "no",
+      "serp_features": "legal/authority pages (jogtar.hu, NAV, news)",
+      "recommended_action": "Legally reviewed factual status page (2012. évi CXXXIV. tv., 18+, trafik-only, NAV/SZTFH); do not claim legality without basis; flag EU-warehouse conflict",
+      "target_url": "/gyik or new legal FAQ"
+    },
+    {
+      "keyword": "e-cigaretta 18 év alatt / korhatár",
+      "cluster": "legal-18",
+      "intent": "Informational",
+      "est_difficulty": "Low-Med",
+      "opportunity": "Med",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "existing_page": "partial (GYIK, 18+ on 26 files)",
+      "serp_features": "FAQ/legal pages",
+      "recommended_action": "FAQPage schema on /gyik; '18+ rendelés: futár ellenőrzés' article; visible 18+ notice on /shop",
+      "target_url": "/gyik"
+    },
+    {
+      "keyword": "e-cigaretta egészségügyi hatásai",
+      "cluster": "health-nicotine",
+      "intent": "Informational (YMYL)",
+      "est_difficulty": "High",
+      "opportunity": "Low-Med",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "existing_page": "no (only disclaimers)",
+      "serp_features": "health authority/medical sites",
+      "recommended_action": "Optional cited explainer (WHO/NNGYK) with named reviewer; no marketing claims",
+      "target_url": "new article (YMYL review)"
+    },
+    {
+      "keyword": "e-cigaretta leszokás",
+      "cluster": "health-nicotine",
+      "intent": "Informational (YMYL)",
+      "est_difficulty": "Med",
+      "opportunity": "Low-Med",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "existing_page": "no ('nem leszoktató szer' only)",
+      "serp_features": "health sites",
+      "recommended_action": "Same as health explainer; keep 'nem leszoktató szer' wording consistent",
+      "target_url": "new article (YMYL review)"
+    },
+    {
+      "keyword": "nikotin 2% / 20 mg/ml",
+      "cluster": "usage-troubleshooting",
+      "intent": "Informational",
+      "est_difficulty": "Low",
+      "opportunity": "Low (covered)",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "existing_page": "yes (/nikotin-2-20-mg-ml-mit-jelent-a-cimken)",
+      "serp_features": "info/shop pages",
+      "recommended_action": "Maintain; add FAQ + links from product pages",
+      "target_url": "/nikotin-2-20-mg-ml-mit-jelent-a-cimken"
+    },
+    {
+      "keyword": "meddig tart az eldobható vape",
+      "cluster": "usage-troubleshooting",
+      "intent": "Informational",
+      "est_difficulty": "Low",
+      "opportunity": "Low (covered, overlapping)",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "existing_page": "yes (2 overlapping posts)",
+      "serp_features": "info/shop pages",
+      "recommended_action": "Consolidate the two posts; 301 + merge unique content",
+      "target_url": "/meddig-tart-az-eldobhato-vape"
+    },
+    {
+      "keyword": "Stoll 300K vagy 350K / melyik Stoll",
+      "cluster": "selection-comparison",
+      "intent": "Commercial",
+      "est_difficulty": "Low-Med",
+      "opportunity": "Med",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "existing_page": "yes (Stoll posts + brand page)",
+      "serp_features": "shops + user questions",
+      "recommended_action": "One Stoll comparison hub; canonical per query; product <-> hub links; merge near-duplicates",
+      "target_url": "/bang-terkep-leader-blaze-king-stoll"
+    },
+    {
+      "keyword": "eldobható vape ár",
+      "cluster": "selection-comparison",
+      "intent": "Commercial / Info",
+      "est_difficulty": "Low-Med",
+      "opportunity": "Med",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "existing_page": "yes (price-per-puff + cheap-vape posts)",
+      "serp_features": "shops, price lists",
+      "recommended_action": "Maintained price-per-puff table; link from category; one canonical pricing page",
+      "target_url": "/eldobhato-vape-ar-slukk-ar-ertek-rangsor"
+    },
+    {
+      "keyword": "elfbar",
+      "cluster": "excluded",
+      "intent": "Navigational",
+      "est_difficulty": "High",
+      "opportunity": "Excluded",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "existing_page": "no",
+      "serp_features": "brand-domain shops + NAV news (named illegal to distribute in HU)",
+      "recommended_action": "Do not target: not in assortment; HU distribution illegal per NAV/SZTFH",
+      "target_url": "none"
+    },
+    {
+      "keyword": "e-liquide mania / e-liquidbolt",
+      "cluster": "excluded",
+      "intent": "Navigational",
+      "est_difficulty": null,
+      "opportunity": "Excluded",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "existing_page": "no",
+      "serp_features": "competitor/navigational noise from international autocomplete",
+      "recommended_action": "Remove from keyword set; do not cluster",
+      "target_url": "none"
+    }
+  ],
+  "paa_and_questions": [
+    {
+      "question": "18 év alatt lehet e-cigarettát venni?",
+      "source_type": "inferred_question",
+      "intent": "Informational",
+      "funnel_stage": "TOFU",
+      "answered_on_site": "partial (GYIK only)",
+      "target_url": "/gyik",
+      "serp_format": "FAQ page / short answer"
+    },
+    {
+      "question": "Tilos az e-cigaretta Magyarországon?",
+      "source_type": "autocomplete_or_forum",
+      "intent": "Informational",
+      "funnel_stage": "TOFU",
+      "answered_on_site": "no",
+      "target_url": "new legal FAQ",
+      "serp_format": "FAQ / news explainer"
+    },
+    {
+      "question": "Legális eldobható vape rendelése Magyarországon?",
+      "source_type": "inferred_question",
+      "intent": "Informational",
+      "funnel_stage": "MOFU",
+      "answered_on_site": "no",
+      "target_url": "new legal FAQ",
+      "serp_format": "FAQ / explainer"
+    },
+    {
+      "question": "Honnan lehet e-cigarettát rendelni Magyarországon?",
+      "source_type": "autocomplete_or_forum",
+      "intent": "Commercial",
+      "funnel_stage": "MOFU",
+      "answered_on_site": "yes",
+      "target_url": "/vape-rendeles-magyarorszag",
+      "serp_format": "List + guide"
+    },
+    {
+      "question": "Káros az e-cigaretta? / Veszélyes a vape?",
+      "source_type": "inferred_question",
+      "intent": "Informational",
+      "funnel_stage": "TOFU",
+      "answered_on_site": "no",
+      "target_url": "new health explainer",
+      "serp_format": "Article (cited)"
+    },
+    {
+      "question": "Mennyi nikotin van egy eldobható vape-ban?",
+      "source_type": "autocomplete_or_forum",
+      "intent": "Informational",
+      "funnel_stage": "MOFU",
+      "answered_on_site": "partial (label article)",
+      "target_url": "/nikotin-2-20-mg-ml-mit-jelent-a-cimken",
+      "serp_format": "Article / table"
+    },
+    {
+      "question": "Segít az e-cigaretta a leszokásban?",
+      "source_type": "inferred_question",
+      "intent": "Informational",
+      "funnel_stage": "MOFU",
+      "answered_on_site": "no",
+      "target_url": "new health explainer",
+      "serp_format": "Article (cited)"
+    },
+    {
+      "question": "Melyik Stoll a legjobb?",
+      "source_type": "inferred_question",
+      "intent": "Commercial",
+      "funnel_stage": "MOFU",
+      "answered_on_site": "yes",
+      "target_url": "/bang-terkep-leader-blaze-king-stoll",
+      "serp_format": "Comparison"
+    },
+    {
+      "question": "Stoll 300K vagy 350K?",
+      "source_type": "inferred_question",
+      "intent": "Commercial",
+      "funnel_stage": "BOFU",
+      "answered_on_site": "yes",
+      "target_url": "/bang-leader-stoll-300k-melyiket",
+      "serp_format": "Comparison"
+    },
+    {
+      "question": "Hány kamra kell: 2, 6 vagy 8?",
+      "source_type": "inferred_question",
+      "intent": "Commercial",
+      "funnel_stage": "MOFU",
+      "answered_on_site": "yes",
+      "target_url": "/2-6-vagy-8-kamra-melyik-stollt-vedd",
+      "serp_format": "Guide"
+    },
+    {
+      "question": "Bang Leader vagy Bang King?",
+      "source_type": "inferred_question",
+      "intent": "Commercial",
+      "funnel_stage": "MOFU",
+      "answered_on_site": "yes",
+      "target_url": "/bang-leader-vagy-king-legend-blaze-vapesio",
+      "serp_format": "Comparison"
+    },
+    {
+      "question": "Mennyi ideig tart egy eldobható vape?",
+      "source_type": "inferred_question",
+      "intent": "Informational",
+      "funnel_stage": "MOFU",
+      "answered_on_site": "yes (2 overlapping posts)",
+      "target_url": "/meddig-tart-az-eldobhato-vape",
+      "serp_format": "Guide"
+    },
+    {
+      "question": "Melyik vape a legjobb kezdőnek?",
+      "source_type": "inferred_question",
+      "intent": "Commercial",
+      "funnel_stage": "MOFU",
+      "answered_on_site": "partial",
+      "target_url": "/elso-nap-eldobhato-vape",
+      "serp_format": "Guide"
+    },
+    {
+      "question": "Eldobható vape vagy pod rendszer?",
+      "source_type": "autocomplete_or_forum",
+      "intent": "Info / Commercial",
+      "funnel_stage": "MOFU",
+      "answered_on_site": "partial",
+      "target_url": "/eldobhato-e-cigaretta-vagy-vape",
+      "serp_format": "Comparison"
+    },
+    {
+      "question": "Kell folyadék az eldobható vape-hoz?",
+      "source_type": "autocomplete_or_forum",
+      "intent": "Informational",
+      "funnel_stage": "MOFU",
+      "answered_on_site": "no (implicit)",
+      "target_url": "new bridge article",
+      "serp_format": "Short explainer"
+    },
+    {
+      "question": "Van utánvét?",
+      "source_type": "inferred_question",
+      "intent": "Transactional",
+      "funnel_stage": "BOFU",
+      "answered_on_site": "yes",
+      "target_url": "/gyik",
+      "serp_format": "FAQ"
+    },
+    {
+      "question": "Mennyi a szállítási díj?",
+      "source_type": "inferred_question",
+      "intent": "Transactional",
+      "funnel_stage": "BOFU",
+      "answered_on_site": "yes",
+      "target_url": "/szallitas-3-300-ft-vagy-ingyen-a-44-000-ft-kuszob",
+      "serp_format": "FAQ"
+    },
+    {
+      "question": "Hány nap alatt érkezik a csomag?",
+      "source_type": "inferred_question",
+      "intent": "Transactional",
+      "funnel_stage": "BOFU",
+      "answered_on_site": "yes but contradictory (5-10 vs 1-3 days)",
+      "target_url": "/gyik",
+      "serp_format": "FAQ - fix source of truth"
+    },
+    {
+      "question": "Mi történik, ha nem veszem át a csomagot?",
+      "source_type": "inferred_question",
+      "intent": "Transactional",
+      "funnel_stage": "BOFU",
+      "answered_on_site": "yes",
+      "target_url": "/utanvet-visszautasitas-mi-tortenik-ha-nem-veszed-at",
+      "serp_format": "FAQ / policy"
+    },
+    {
+      "question": "Diszkrét a csomagolás?",
+      "source_type": "inferred_question",
+      "intent": "Transactional",
+      "funnel_stage": "BOFU",
+      "answered_on_site": "yes",
+      "target_url": "/diszkret-csomagolas-mit-lat-a-futar",
+      "serp_format": "FAQ / policy"
+    },
+    {
+      "question": "Hogyan ellenőrzi a futár a 18 évet?",
+      "source_type": "inferred_question",
+      "intent": "Informational",
+      "funnel_stage": "BOFU",
+      "answered_on_site": "partial",
+      "target_url": "/18-szamla-es-afa-mit-kerdeznek-a-kuszobon",
+      "serp_format": "FAQ"
+    },
+    {
+      "question": "Eredeti a termék?",
+      "source_type": "inferred_question",
+      "intent": "Informational",
+      "funnel_stage": "BOFU",
+      "answered_on_site": "yes",
+      "target_url": "/gyik",
+      "serp_format": "FAQ"
+    }
+  ],
+  "competitor_comparison": {
+    "selection_method": "Real organic results in the 2026-12-15 WebSearch snapshots for 'e-cigaretta webáruház Magyarország eldobható vape' and 'eldobható vape e-cigaretta bolt Budapest utánvét'; evidence is SERP titles/snippets only because WebFetch was blocked.",
+    "competitors": [
+      {
+        "name": "VapeHu",
+        "domain": "vapzr.com",
+        "positioning": "TPD-kompatibilis disposable + e-cig shop; tobacco flavour only, 20 mg; registered Budapest address; COD only; free shipping over 42,222 Ft; 2-5 working days",
+        "strengths": [
+          "physical registered Budapest address",
+          "explicit compliance stance",
+          "COD clarity"
+        ],
+        "weaknesses": [
+          "no blog/content observed in SERP"
+        ]
+      },
+      {
+        "name": "relxmagyarorszag.com (brand-domain cluster incl. voopoomagyarorszag.com, elfbarmagyarorszag.net, vapeliquidmagyarorszag.com, vozolelektromoscigaretta.com)",
+        "domain": "relxmagyarorszag.com",
+        "positioning": "Brand-named HU-language shops for disposable vape + 10 ml nic-salt e-liquids; HUF pricing Ft 3.4k-7.9k",
+        "strengths": [
+          "large exact-match product/category coverage",
+          "price visibility"
+        ],
+        "weaknesses": [
+          "machine-translated copy",
+          "brand-imitation domains",
+          "no company/legal info surfaced"
+        ]
+      },
+      {
+        "name": "LukVape",
+        "domain": "lukvape.com",
+        "positioning": "Content/guide site for 'e cigi bolt' buying intent; explains HU legal reality (trafik-only retail, no vape-only shops)",
+        "strengths": [
+          "owns Budapest beginner guide in observed SERP",
+          "honest legal context"
+        ],
+        "weaknesses": [
+          "not a shop (no product conversion)"
+        ]
+      }
+    ],
+    "also_observed": [
+      "lostvapebudapest.com",
+      "greenvapeshop.com",
+      "nemzeti-dohanybolt.com",
+      "vaperina.cc (forum)"
+    ],
+    "vapesio_baseline": {
+      "pages_crawled": 120,
+      "sitemap_urls": 384,
+      "blog_posts": 106,
+      "thin_pages_under_300w": 37,
+      "broken_internal_links": 145,
+      "product_schema_pages": "19/40",
+      "duplicate_title_groups": 4,
+      "gyik_words": 207,
+      "gyik_h1": false,
+      "delivery_time_conflict": "GYIK 5-10 days vs ASZF 1-3 days (SERP report)"
+    }
+  },
+  "content_gaps": [
+    {
+      "topic": "/shop + /product-category/eldobhato positioning (H1 'Shop', no buying intro)",
+      "gap_type": "commercial_page_weak",
+      "funnel_stage": "BOFU/MOFU",
+      "why_it_matters": "Head terms land here",
+      "recommended_format": "Rewrite H1/title + 150-250w intro + FAQ + hub links",
+      "priority": "High",
+      "effort": "Low"
+    },
+    {
+      "topic": "Budapest/local intent (bolt Budapest, no physical-store answer)",
+      "gap_type": "local_intent_gap",
+      "funnel_stage": "MOFU/BOFU",
+      "why_it_matters": "SERP has guide/local shop/forum; EU-warehouse story is a differentiator",
+      "recommended_format": "Expand /eldobhato-vape-rendeles-budapestre into local hub with FAQ",
+      "priority": "High",
+      "effort": "Low"
+    },
+    {
+      "topic": "GYIK defects: no H1, 207w, no FAQPage schema, conflicting delivery times, duplicate ?lap= URLs",
+      "gap_type": "trust_and_schema_gap",
+      "funnel_stage": "BOFU",
+      "why_it_matters": "Every COD/18+ question should resolve here; conflict undermines YMYL trust",
+      "recommended_format": "H1 + FAQPage schema + single source of truth + redirect duplicates",
+      "priority": "High",
+      "effort": "Low"
+    },
+    {
+      "topic": "Legal/18+ content (e-cigaretta tilos, legális-e, honnan rendelhető)",
+      "gap_type": "compliance_ymyl_gap",
+      "funnel_stage": "TOFU/MOFU",
+      "why_it_matters": "High-interest legal queries owned by NAV/news/legal sites; site has no answer",
+      "recommended_format": "Legally reviewed FAQ citing 2012. évi CXXXIV. tv. and NAV/SZTFH; owner sign-off required",
+      "priority": "High",
+      "effort": "Med"
+    },
+    {
+      "topic": "Liquid/pod/device bridge (folyadék 0 files; pod rendszer 1 mention)",
+      "gap_type": "adjacent_category_gap",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "Queries exist but catalogue has no liquids/pods",
+      "recommended_format": "One bridge cluster 'Eldobható vs pod vs liquid' routing to disposable categories",
+      "priority": "Med",
+      "effort": "Med"
+    },
+    {
+      "topic": "Health/nicotine content beyond disclaimers",
+      "gap_type": "ymyl_gap",
+      "funnel_stage": "TOFU",
+      "why_it_matters": "Trust, not conversion; risk of false claims if careless",
+      "recommended_format": "Optional cited explainer (WHO/NNGYK), named reviewer",
+      "priority": "Low-Med",
+      "effort": "Med"
+    },
+    {
+      "topic": "Decision hub / pillar pages; flat paginated /cikkek with duplicate title/H1",
+      "gap_type": "hub_spoke_gap",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "No 'start here' page; link equity spread across thin comparison posts",
+      "recommended_format": "2-3 pillar pages linking existing posts; fix pagination titles",
+      "priority": "High",
+      "effort": "Med"
+    },
+    {
+      "topic": "Cannibalization clusters (Stoll / Bang Leader 450K / meddig tart / ordering)",
+      "gap_type": "cannibalization",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "Splits ranking signals on identical queries",
+      "recommended_format": "Verify GSC overlap; merge + 301 near-duplicates; one canonical per query",
+      "priority": "Med",
+      "effort": "Med"
+    },
+    {
+      "topic": "Broken internal links to cluster posts (145; incl. 3 real 404 slugs)",
+      "gap_type": "link_health",
+      "funnel_stage": "none",
+      "why_it_matters": "Breaks planned hub-spoke graph",
+      "recommended_format": "Fix links or 301 to current slugs",
+      "priority": "Med",
+      "effort": "Low"
+    },
+    {
+      "topic": "No third-party reviews; site itself flags 'öt csillag, nulla vélemény'",
+      "gap_type": "trust_proof_gap",
+      "funnel_stage": "BOFU",
+      "why_it_matters": "E-E-A-T gap vs brand-domain shops",
+      "recommended_format": "Collect verified reviews; review section; schema only if genuine",
+      "priority": "Med",
+      "effort": "Med"
+    },
+    {
+      "topic": "Maintained price-per-puff / product-data table",
+      "gap_type": "tool_asset_gap",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "Matches price intent",
+      "recommended_format": "Comparison table (device, puffs, ml, mAh, price, Ft/1000 puff) linked from category",
+      "priority": "Low-Med",
+      "effort": "Low"
+    },
+    {
+      "topic": "elfbar / illegal-brand queries",
+      "gap_type": "excluded_due_to_compliance",
+      "funnel_stage": "none",
+      "why_it_matters": "Not stocked; NAV names such disposables illegal to distribute in HU",
+      "recommended_format": "No page / no action",
+      "priority": "none",
+      "effort": "none"
+    }
+  ],
+  "hub_and_spoke": {
+    "signals": [
+      "106 blog posts",
+      "archives akciok/osszehasonlitas/utmutatok",
+      "brand + category landing pages",
+      "regional delivery pages"
+    ],
+    "clusters": [
+      {
+        "name": "A - Eldobható vape választás",
+        "pillar": "/melyik-eldobhato-vape-dontesi-terkep-a-vapesion",
+        "spokes": [
+          "/mekkora-eldobhato-vape-kell",
+          "/iztipusok-jeges-gyumcs-edes-hogyan-valassz",
+          "/2-6-vagy-8-kamra-melyik-stollt-vedd",
+          "/bang-terkep-leader-blaze-king-stoll",
+          "/eldobhato-vape-ar-slukk-ar-ertek-rangsor"
+        ],
+        "commercial_endpoints": [
+          "/product-category/eldobhato",
+          "/product-category/bang",
+          "/product-category/airmez",
+          "/product-category/qqbang"
+        ]
+      },
+      {
+        "name": "B - Használat és hibaelhárítás",
+        "pillar": "new/upgraded 'Eldobható vape használati útmutató' (absorb /eldobhato-e-cigaretta-vagy-vape context)",
+        "spokes": [
+          "/eldobhato-vape-nem-ad-gozt",
+          "/eldobhato-vape-szivarog",
+          "/telep-vagy-liquid-fogy-el-eldobhato-vape-vapesio",
+          "/type-c-toltes-eldobhato-vape",
+          "/vape-tarolas-fagyvedelem",
+          "/vape-izvaltas-gombbal",
+          "/elso-nap-eldobhato-vape",
+          "/meddig-tart-az-eldobhato-vape"
+        ]
+      },
+      {
+        "name": "C - Rendelés, szállítás, utánvét, 18+",
+        "pillar": "/vape-rendeles-magyarorszag",
+        "spokes": [
+          "/utanvetes-vape-a-penz-a-futarnal-esedekes-nem-a-kosarnal",
+          "/utanvet-visszautasitas-mi-tortenik-ha-nem-veszed-at",
+          "/szallitas-3-300-ft-vagy-ingyen-a-44-000-ft-kuszob",
+          "/eu-raktarbol-magyarorszagra-mennyi-ido-mennyi-a-szallitas",
+          "/elorendeles-mennyi-ido-es-lehet-e-lemondani",
+          "/diszkret-csomagolas-mit-lat-a-futar",
+          "/18-szamla-es-afa-mit-kerdeznek-a-kuszobon",
+          "/reklamacio-48-ora-serult-vagy-hianyos-csomag",
+          "/rendeleskovetes-hol-nezed-a-statuszt",
+          "/eldobhato-vape-rendeles-budapestre",
+          "/eldobhato-vape-debrecen",
+          "/eldobhato-vape-szeged"
+        ]
+      },
+      {
+        "name": "D - E-cigaretta alapok Magyarországon (optional, compliance-gated)",
+        "pillar": "new 'E-cigaretta Magyarországon: szabályok, 18+, típusok'",
+        "spokes": [
+          "18+/futár ID check",
+          "legal status 2012. évi CXXXIV. tv.",
+          "pod vs disposable",
+          "kell-e folyadék",
+          "/nikotin-2-20-mg-ml-mit-jelent-a-cimken"
+        ]
+      }
+    ],
+    "link_rules": [
+      "every spoke <-> pillar bidirectional (mandatory)",
+      "each spoke >=3 incoming links (pillar + sibling + commercial page)",
+      "all pillars linked from /cikkek, /shop, GYIK",
+      "no orphan pages",
+      "limit product links per spoke to 3-5 contextual ones"
+    ],
+    "word_count_guidance": "pillar 2500-4000 / spoke 1200-1800 as topical-coverage floors, not ranking targets"
+  },
+  "cannibalization": {
+    "discovery_candidates": [],
+    "manual_candidates": [
+      [
+        "meddig-tart-az-eldobhato-vape",
+        "meddig-tart-az-eldobhato-vape-a-cimke-k-ja-utan"
+      ],
+      [
+        "bang-leader-stoll-300k-melyiket",
+        "bang-leader-stoll-120k-300k-vagy-350k",
+        "(404) /bang-leader-stoll-120k-300k-350k"
+      ],
+      [
+        "450k-vape-bang-leader",
+        "450k-megeri-e-mikor-a-bang-leader-450k",
+        "bang-leader-450k-15-iz-450-000-slukk-kinek-erdemes",
+        "leader-450k-vs-stoll-350k-15-iz-vagy-8-kamra-vapesio"
+      ],
+      [
+        "vape-rendeles-magyarorszag",
+        "eldobhato-vape-vasarlas-magyarorszagon-hol-kezdd"
+      ],
+      [
+        "elorendeles-nincs-raktaron",
+        "elorendeles-mennyi-ido-es-lehet-e-lemondani",
+        "elorendeles-vagy-keszlet-melyiket-pipald"
+      ],
+      [
+        "iz-csaladok-eldobhato-vape",
+        "iztipusok-jeges-gyumcs-edes-hogyan-valassz"
+      ],
+      [
+        "duplicate title/H1: /cikkek + /cikkek/page/2 + /cikkek/page/5",
+        "/shop + /shop?on_sale=1",
+        "/my-account?resz=*",
+        "/egyuttmukodes?lap=*"
+      ]
+    ],
+    "action": "Confirm in GSC which URL gets impressions per shared query; keep one canonical, 301 the rest, merge unique sections only after verifying intent overlap."
+  },
+  "compliance_risk": "Hungarian WebSearch sources (2012. évi CXXXIV. tv., NAV, SZTFH) state e-cigarette retail is limited to Nemzeti Dohánybolt, flavoured products are banned and distance sale is not authorised; vapesio.com's EU-warehouse/COD/flavoured-disposable model conflicts. Legal/health content must be reviewed and must not assert legality.",
+  "pre_delivery_checks": [
+    "WebSearches stayed within cap (11 of 8-12)",
+    "no volumes/KD/positions fabricated (all null)",
+    "PAA fallback labelled question_mining_fallback",
+    "no two recommended posts share the same primary keyword without canonical intent",
+    "competitor snapshot flagged as SERP-snippet evidence only"
+  ]
+}

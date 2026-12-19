@@ -1,0 +1,94 @@
+{
+  "url": "https://vapesio.com/product/bang-blaze-140k/",
+  "status_code": 200,
+  "content": "<!DOCTYPE html>\n<html lang=\"hu-HU\" class=\"sk-theme\">\n<head>\n\t<meta charset=\"UTF-8\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n\t<meta name=\"format-detect",
+  "raw_content": null,
+  "is_spa": false,
+  "extracted_text": "Bang Blaze 140K 3 az 1-ben vape, nagy teljes\u00edtm\u00e9ny\u0171 akkumul\u00e1tor, C t\u00edpus\u00fa, nagy folyad\u00e9kkapacit\u00e1s\u00fa, nagykereskedelmi forgalomban kaphat\u00f3\nOriginal price was: 5 490,00 Ft.5 260,00 FtCurrent price is: 5 ",
+  "publication_date": "2026-12-14",
+  "accessibility_tree": null,
+  "accessibility_error": null,
+  "accessibility_partial": false,
+  "headers": {
+    "Date": "Mon, 14 Dec 2026 18:23:05 GMT",
+    "Content-Type": "text/html; charset=UTF-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Server": "cloudflare",
+    "x-powered-by": "PHP/8.2.31",
+    "permissions-policy": "private-state-token-redemption=(self \"https://www.google.com\" \"https://www.gstatic.com\" \"https://recaptcha.net\" \"https://challenges.cloudflare.com\" \"https://hcaptcha.com\"), private-state-token-issuance=(self \"https://www.google.com\" \"https://www.gstatic.com\" \"https://recaptcha.net\" \"https://challenges.cloudflare.com\" \"https://hcaptcha.com\")",
+    "link": "<https://vapesio.com/wp-json/>; rel=\"https://api.w.org/\", <https://vapesio.com/wp-json/wp/v2/product/60>; rel=\"alternate\"; title=\"JSON\"; type=\"application/json\", <https://vapesio.com/?p=60>; rel=shortlink",
+    "vary": "Accept-Encoding",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "Cache-Control": "no-cache",
+    "strict-transport-security": "max-age=31536000",
+    "cf-cache-status": "DYNAMIC",
+    "Server-Timing": "cfCacheStatus;desc=\"DYNAMIC\", cfEdge;dur=2,cfOrigin;dur=2313",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=DiLk0eNuc6jP88Gz0Oy3VibsmXEUyuz55pnR4LSZK0jSWxLp%2FHxxkh4VpLCvlV598UE7BWJ%2BtuJcQIqW86go8CZGWoITdGu9mkAuy%2BPomDkJgBOG5n0rARGtBvM2Ug%3D%3D\"}]}",
+    "Content-Encoding": "gzip",
+    "CF-RAY": "a69f3ccc7d9dd4a2-NRT",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "redirect_chain": [
+    {
+      "url": "https://vapesio.com/product/bang-blaze-140k",
+      "status_code": 301
+    }
+  ],
+  "console_errors": [],
+  "render_diagnostics": [],
+  "render_engine": null,
+  "render_ms": null,
+  "mode_used": "raw",
+  "too_large": false,
+  "js_gap": null,
+  "sandbox": null,
+  "error": null,
+  "structured_data": {
+    "block_count": 1,
+    "processed_count": 1,
+    "total_bytes": 4431,
+    "truncated": false,
+    "blocks": [
+      {
+        "index": 1,
+        "size_bytes": 4431,
+        "valid": true,
+        "types": [
+          "AggregateRating",
+          "BreadcrumbList",
+          "EntryPoint",
+          "ImageObject",
+          "ListItem",
+          "Organization",
+          "Person",
+          "Product",
+          "PropertyValueSpecification",
+          "Rating",
+          "ReadAction",
+          "Review",
+          "SearchAction",
+          "WebPage",
+          "WebSite"
+        ],
+        "types_truncated": false
+      }
+    ]
+  },
+  "truncation": {
+    "limit": 200,
+    "fields": {
+      "content": {
+        "original_chars": 163762,
+        "returned_chars": 200,
+        "truncated": true
+      },
+      "extracted_text": {
+        "original_chars": 648,
+        "returned_chars": 200,
+        "truncated": true
+      }
+    }
+  },
+  "output_written": true
+}

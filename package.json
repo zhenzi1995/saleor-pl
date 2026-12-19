@@ -12,9 +12,6 @@
     "batch:emails:dry": "node scripts/batch-update-ai-emails.mjs --dry-run",
     "pack:1panel": "bash scripts/pack-1panel.sh",
     "seed:content": "node scripts/seed-content-engine.mjs",
-    "migrate:reviews": "node scripts/migrate-reviews-to-entries.mjs",
-    "verify:phase6": "node scripts/verify-content-phase6.mjs",
-    "verify:risk": "node scripts/verify-risk-logic.mjs",
     "media:migrate": "node scripts/migrate-media-to-s3.mjs",
     "media:dry": "node scripts/migrate-media-to-s3.mjs --dry-run"
   }

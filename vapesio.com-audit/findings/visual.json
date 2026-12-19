@@ -1,0 +1,59 @@
+{
+  "audit": "seo-visual",
+  "site": "https://vapesio.com",
+  "date": "2026-12-15",
+  "viewports": {"desktop": "1920x1080", "mobile": "375x812"},
+  "pages": {
+    "home": "https://vapesio.com/",
+    "product": "https://vapesio.com/product/bang-leader-stoll-350k/",
+    "blog": "https://vapesio.com/negy-uj-gep-a-polcon/"
+  },
+  "render": {
+    "method": "guarded_chromium via plugin venv, domcontentloaded + 5s settle",
+    "sandbox": true,
+    "note": "capture_screenshot.py networkidle times out (2 pending POST /wp-admin/admin-ajax.php)"
+  },
+  "supplementary": {
+    "visual_mobile": {
+      "horizontal_scroll": {"home": false, "product": false, "blog": false},
+      "viewport_meta": "width=device-width, initial-scale=1, viewport-fit=cover",
+      "base_font_px": 16,
+      "touch_targets_ok": true,
+      "footer_hidden_mobile": true,
+      "sticky_overlap": {"product_flavor_selector_top": 667, "product_flavor_selector_bottom": 731, "add_to_cart_bar_top": 682, "add_to_cart_bar_bottom": 746, "tabbar_top": 750, "tabbar_bottom": 812},
+      "add_to_cart_works": true,
+      "age_gate_present": false,
+      "age_notice": "small 18+ label only (hero pill / Csak 18+.)",
+      "blog_table_image_mobile_width_px": 351,
+      "blog_table_image_natural_width_px": 1200
+    },
+    "findings": [
+      {"severity": "High", "title": "No 18+ age gate; age notice not prominent", "pages": ["home", "product", "blog"], "viewports": ["desktop", "mobile"]},
+      {"severity": "Medium", "title": "Footer display:none on mobile (legal/contact/18+ info hidden)", "pages": ["home", "product", "blog"], "viewports": ["mobile"]},
+      {"severity": "Medium", "title": "Product mobile: sticky add-to-cart bar overlaps flavor selector; shipping/COD facts below fold behind fixed bars", "pages": ["product"], "viewports": ["mobile"]},
+      {"severity": "Medium", "title": "Blog comparison table is raster image unreadable at 351px on mobile", "pages": ["blog"], "viewports": ["mobile"]},
+      {"severity": "Low", "title": "Personal Gmail address in desktop top bar", "pages": ["home", "product", "blog"], "viewports": ["desktop"]},
+      {"severity": "Low", "title": "Mobile home product card 'Előrendelés' badge clipped to 'Előrendel'", "pages": ["home"], "viewports": ["mobile"]},
+      {"severity": "Low", "title": "Desktop utility links 21px high; search icon 30x20 (<24px target)", "pages": ["home", "product", "blog"], "viewports": ["desktop"]},
+      {"severity": "Low", "title": "Product gallery 13 lazy slides with empty src until activated (not broken)", "pages": ["product"], "viewports": ["desktop", "mobile"]}
+    ],
+    "positives": [
+      "H1 and primary CTA above the fold on all 3 pages (desktop + mobile)",
+      "Add-to-cart verified on mobile: toast + cart count 1 + 5680 Ft",
+      "Shipping/COD facts above the fold on product desktop",
+      "No horizontal scroll at 375px or 1920px",
+      "Base font 16px; blog body ~20px"
+    ]
+  },
+  "screenshots": [
+    "findings/screenshots/home_desktop.png",
+    "findings/screenshots/home_mobile.png",
+    "findings/screenshots/product_desktop.png",
+    "findings/screenshots/product_mobile.png",
+    "findings/screenshots/blog_desktop.png",
+    "findings/screenshots/blog_mobile.png",
+    "findings/screenshots/product_mobile_facts.png",
+    "findings/screenshots/product_mobile_after_add.png",
+    "findings/screenshots/blog_mobile_bottom.png"
+  ]
+}

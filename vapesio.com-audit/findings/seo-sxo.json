@@ -1,0 +1,91 @@
+{
+  "url": "https://vapesio.com/",
+  "primary_keyword": "e-cigaretta",
+  "sxo_gap_score": 52,
+  "rating": "needs_work",
+  "page_type": "Landing Page (storefront); /shop + /product-category/* = Product listing",
+  "serp_dominant_type": {
+    "transactional": "Product Page (90-100% of sampled HU commercial queries)",
+    "regulatory_informational": "Government/health authority pages (NAV, SZTFH, NNGYK, egeszsegvonal, OGYEI)"
+  },
+  "mismatch_severity": {
+    "transactional_core": "ALIGNED",
+    "regulatory_trust_intent": "CRITICAL",
+    "e_liquid_pod_category": "CRITICAL",
+    "concept_informational": "HIGH",
+    "local_bolt": "MEDIUM"
+  },
+  "gap_scores": {
+    "page_type": 11,
+    "content_depth": 7,
+    "ux_signals": 8,
+    "schema": 7,
+    "media": 8,
+    "authority": 4,
+    "freshness": 7
+  },
+  "personas": [
+    {"name": "E-liquid / pod user", "relevance": 3, "clarity": 4, "trust": 7, "action": 2, "total": 16},
+    {"name": "Legality-anxious switcher", "relevance": 9, "clarity": 6, "trust": 4, "action": 8, "total": 27},
+    {"name": "Wholesale / reseller", "relevance": 14, "clarity": 10, "trust": 6, "action": 10, "total": 40},
+    {"name": "First-time switcher", "relevance": 12, "clarity": 13, "trust": 7, "action": 12, "total": 44},
+    {"name": "Price-conscious bulk buyer", "relevance": 19, "clarity": 15, "trust": 9, "action": 16, "total": 59},
+    {"name": "Brand / model decision maker", "relevance": 20, "clarity": 16, "trust": 10, "action": 18, "total": 64}
+  ],
+  "question_signals": [
+    {"question": "Legális-e az Elf Bar / eldobható vape Magyarországon?", "source": "question-mining fallback (NAV/SZTFH/NNGYK)", "stage": "awareness", "covered": false},
+    {"question": "Mennyi büntetés jár illegális e-cigaretta árusításért / külföldi rendelésért?", "source": "question-mining fallback (NAV/SZTFH)", "stage": "awareness", "covered": false},
+    {"question": "Milyen e-cigaretta szabályok vannak 2026-ban? Hol tilos?", "source": "question-mining fallback (ffcheck.eu)", "stage": "awareness", "covered": false},
+    {"question": "Mennyibe kerül egy e-cigaretta? Mennyi egy slukk?", "source": "question-mining fallback (parlament.hu + site)", "stage": "consideration", "covered": true},
+    {"question": "Hogyan működik az e-cigaretta? 1 ml hány slukk?", "source": "question-mining fallback (RIVM/parlament)", "stage": "awareness", "covered": "partial"},
+    {"question": "Melyik Stollt vedd: 2, 6 vagy 8 kamra?", "source": "SERP query sample (vapesio ranks #1-2)", "stage": "consideration", "covered": true},
+    {"question": "E-cigaretta vagy vape: mi a különbség?", "source": "question-mining fallback (gov/health SERP)", "stage": "awareness", "covered": "page exists, not surfacing"},
+    {"question": "2% / 20 mg/ml nikotin mit jelent?", "source": "keyword discovery + site", "stage": "consideration", "covered": true},
+    {"question": "Ártalmas-e az e-cigaretta? Nikotin hatásai", "source": "question-mining fallback (WHO/AHA/PubMed)", "stage": "awareness", "covered": false, "recommend": false}
+  ],
+  "queries_sampled": [
+    "\"e-cigaretta\" webáruház Magyarország utánvét",
+    "\"eldobható vape\" slukk magyar",
+    "\"e-liquid\" folyadék vape magyar bolt",
+    "Bang King eldobható vape slukk ár",
+    "melyik Stoll vape érdemes 2 6 8 kamra",
+    "\"e-cigaretta\" bolt Budapest",
+    "\"e-cigaretta\" tilos Magyarország szabályok 2026",
+    "elf bar magyarország hol lehet kapni legális",
+    "\"e-cigaretta\" vagy vape különbség",
+    "e-cigaretta hogyan működik mennyibe kerül olcsó",
+    "e-cigaretta ártalmas egészségügyi hatások nikotin"
+  ],
+  "critical_findings": [
+    "No regulatory/legality/origin/tax content; Hungarian SERP on tilos/legális/szabályok dominated by NAV/SZTFH/NNGYK stating flavored disposable vapes and online sales are illegal; site sells flavored disposables with EU warehouse and COD, no age gate.",
+    "No e-liquid / pod / készülék category or products for 30+ discovered keywords whose SERP is product pages."
+  ],
+  "high_findings": [
+    "21/40 crawled product pages missing Product schema; 0 FAQPage, 0 Review/AggregateRating site-wide; CollectionPage lacks ItemList.",
+    "Category and /shop H1s generic ('Shop','Bang','Eldobható'); no category intro/FAQ; templated duplicate meta descriptions.",
+    "Trust leaks: untranslated English Woo price strings, Chinese breadcrumb '首页', tax-exclusive prices, shipping 3 vs 5-10 days mismatch, star ratings without review content, no age gate.",
+    "Informational gaps: no pages for e-cigaretta tilos/szabályok/mennyibe kerül/hogyan működik; 'e-cigaretta vagy vape' article not surfacing.",
+    "Brand+model commercial query 'Bang King ...' absent from sampled top 10; product H1 keyword-stuffed with B2B 'nagykereskedelmi'."
+  ],
+  "medium_findings": [
+    "Homepage H1 lacks 'e-cigaretta'.",
+    "4 internal 404s; indexable /my-account?resz=* duplicates; paginated /cikkek duplicate title/meta.",
+    "City delivery pages mismatch local 'bolt' SERP (no NAP).",
+    "Cute article titles without query terms.",
+    "Image alt missing: homepage 43/43, /cikkek 24/24, products 40-50%."
+  ],
+  "low_findings": [
+    "/cikkek lacks Blog/ItemList schema.",
+    "No author bios/expertise on YMYL-adjacent articles.",
+    "/rolunk (210 words) and /kapcsolat (61 words) thin.",
+    "Keyword-discovery noise (eliquis, liquid asset, Japanese elfbar)."
+  ],
+  "limitations": [
+    "WebSearch is US-localized; bare 'e-cigaretta'/'elfbar'/'e liquid' returned Italian/English/unlocalized results.",
+    "Live PAA/AI Overview/Featured Snippet not observable; questions are question-mining fallback.",
+    "Crawl truncated 120/384 URLs; category/blog body copy inferred from metadata only.",
+    "render_page.py failed (proxy 127.0.0.1 blocked); WebFetch blocked by network policy.",
+    "No search volume / ranking data (unmeasured discovery).",
+    "No legal advice given."
+  ]
+}
