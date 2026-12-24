@@ -1,16 +1,12 @@
 import { randomUUID } from 'node:crypto';
 import {
   asJsonArray,
-  asObject,
   cleanString,
-  defaultSiteKey,
   mapFieldRow,
   mapSlotRow,
   mapTypeRow,
-  isOnePerUserProductEnabled,
   normalizeDomain,
   normalizeTypeKey,
-  readableData,
 } from './content-schema.js';
 
 /** 站点 */
@@ -43,26 +39,6 @@ export async function resolveSiteByHost(database, host) {
     .andWhere({ enabled: true })
     .orderBy('date_created', 'asc')
     .first();
-}
-
-/**
- * 列出某站相关渠道（可选映射）。
- * 按产品口径：不维护站点↔渠道白名单；无映射时回退为全部渠道。
- * channel 合法性由前台 URL/市场解析保证，服务端只按 Request 过滤数据。
- */
-export async function listSiteChannels(database, siteKey, env = process.env) {
-  const rows = await database('site_channels')
-    .where({ site_key: siteKey })
-    .select('channel_slug');
-  if (rows.length) return rows.map((row) => row.channel_slug);
-
-  const channels = await database('channels').select('slug').orderBy('date_created', 'asc');
-  return channels.map((row) => row.slug);
-}
-
-/** @deprecated 内容 API 不再做白名单校验；保留恒 true 以免旧调用方报错 */
-export async function isChannelAllowed(_database, _siteKey, _channelSlug, _env = process.env) {
-  return true;
 }
 
 /**
@@ -103,25 +79,6 @@ export async function rememberTypeDomain(database, typeId, domain) {
   await database('content_types')
     .where({ id: typeId })
     .update({ domains: JSON.stringify(domains), date_updated: database.fn.now() });
-}
-
-/** 列出全局内容类型（含迁移期站点残留，去重按 key） */
-export async function listContentTypes(database, { siteKey } = {}) {
-  const rows = await database('content_types')
-    .where({ enabled: true })
-    .andWhere(function whereSite() {
-      this.whereNull('site_key');
-      if (siteKey) this.orWhere('site_key', siteKey);
-    })
-    .orderBy('key', 'asc');
-  const seen = new Set();
-  const out = [];
-  for (const row of rows) {
-    if (seen.has(row.key)) continue;
-    seen.add(row.key);
-    out.push(mapTypeRow(row));
-  }
-  return out;
 }
 
 export async function listContentFields(database, typeId) {
@@ -181,123 +138,6 @@ export async function listContentSlots(
     out.push(mapSlotRow(row));
   }
   return out;
-}
-
-export function mapEntryRow(row, type, fields, options = {}) {
-  const raw = asObject(row.data);
-  const data = readableData(fields, raw, options);
-  const likes = Number(raw.likes);
-  return {
-    id: row.id,
-    type: type.key,
-    status: row.status,
-    created_at: row.date_created,
-    updated_at: row.date_updated,
-    published_at: row.published_at || null,
-    publish_at: row.publish_at || null,
-    channel: row.channel_slug,
-    productSku: row.product_sku,
-    locale: row.locale,
-    author: {
-      kind: row.author_kind || (row.author_id ? 'user' : 'admin'),
-      id: row.author_id || row.author_admin_id || null,
-      name: row.author_name,
-      avatar: row.author_avatar,
-    },
-    data,
-    ...(Number.isFinite(likes) ? { likes } : {}),
-  };
-}
-
-function applyEntryFilters(query, { typeId, siteKey, channel, productSku, siteWide, locale }) {
-  query.where('type_id', typeId).andWhere(function wherePublished() {
-    this.where('status', 'published').orWhere(function whereScheduled() {
-      this.where('status', 'scheduled').whereRaw('publish_at IS NOT NULL AND publish_at <= NOW()');
-    });
-  });
-  if (siteKey) query.where('site_key', siteKey);
-  if (channel) {
-    query.andWhere(function whereChannel() {
-      this.where('channel_slug', channel).orWhereNull('channel_slug');
-    });
-  }
-  if (siteWide) {
-    query.whereNull('product_sku');
-  } else if (productSku) {
-    query.andWhere(function whereProduct() {
-      this.where('product_sku', productSku).orWhereNull('product_sku');
-    });
-  }
-  if (locale) {
-    query.andWhere(function whereLocale() {
-      this.where('locale', locale).orWhereNull('locale');
-    });
-  }
-  return query;
-}
-
-export async function listContentEntries(
-  database,
-  {
-    type,
-    fields,
-    siteKey,
-    channel,
-    productSku,
-    siteWide = false,
-    locale,
-    page = 1,
-    pageSize = 20,
-    canReadPrivate = false,
-  },
-) {
-  const offset = (page - 1) * pageSize;
-  const base = applyEntryFilters(
-    database('content_entries'),
-    { typeId: type.id, siteKey, channel, productSku, siteWide, locale },
-  );
-
-  const countRow = await base
-    .clone()
-    .count({ count: '*' })
-    .first();
-  const total = Number(countRow?.count ?? 0);
-
-  const rows = await base
-    .clone()
-    .orderByRaw('COALESCE(published_at, date_created) DESC')
-    .limit(pageSize)
-    .offset(offset);
-
-  let stats = { count: total };
-  const ratingField = fields.find(
-    (field) => field.key === 'rating' && field.enabled !== false,
-  );
-  if (ratingField) {
-    const statQuery = applyEntryFilters(
-      database('content_entries'),
-      { typeId: type.id, siteKey, channel, productSku, siteWide, locale },
-    );
-    const statRow = await statQuery
-      .select(
-        database.raw("COUNT(*)::int AS count"),
-        database.raw(
-          "AVG(CASE WHEN data->>'rating' ~ '^[0-9]+([.][0-9]+){0,1}$' THEN (data->>'rating')::numeric END)::float AS avg_rating",
-        ),
-      )
-      .first();
-    stats = {
-      count: Number(statRow?.count ?? total),
-      avg_rating: statRow?.avg_rating ?? null,
-      rating_scale: Number(ratingField.options?.max) || 10,
-    };
-  }
-
-  return {
-    entries: rows.map((row) => mapEntryRow(row, type, fields, { canReadPrivate })),
-    total,
-    stats,
-  };
 }
 
 export async function createContentEntry(
@@ -371,35 +211,3 @@ export async function createContentEntry(
     return null;
   }
 }
-
-export async function countUserEntries(database, { typeId, siteKey, authorId, productSku = null }) {
-  const query = database('content_entries')
-    .where({ type_id: typeId, site_key: siteKey, author_id: authorId })
-    .whereIn('status', ['pending', 'published']);
-  if (productSku) query.where({ product_sku: productSku });
-  const row = await query.count({ count: '*' }).first();
-  return Number(row?.count ?? 0);
-}
-
-export async function touchType(database, typeId) {
-  await database('content_types').where({ id: typeId }).update({ date_updated: database.fn.now() });
-}
-
-export function normalizePagination(query) {
-  const page = Math.max(Number(query?.page) || 1, 1);
-  const pageSize = Math.min(Math.max(Number(query?.pageSize) || 20, 1), 100);
-  return { page, pageSize, offset: (page - 1) * pageSize };
-}
-
-export function trimParam(value, max = 255) {
-  return cleanString(value, max);
-}
-
-/** 旧表评论被删除时同步删镜像 entries（按 source_ref） */
-export async function deleteMirroredEntries(database, legacyIds) {
-  const ids = (Array.isArray(legacyIds) ? legacyIds : [legacyIds]).filter(Boolean);
-  if (!ids.length) return 0;
-  return database('content_entries').whereIn('source_ref', ids).del();
-}
-
-export { asJsonArray };

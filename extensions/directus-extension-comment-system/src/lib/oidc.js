@@ -123,34 +123,6 @@ async function verifyLogtoToken(database, env, token) {
   };
 }
 
-export async function resolveUserFromToken(database, env, token) {
-  const { email, sub } = await verifyLogtoToken(database, env, token);
-
-  if (!email) throw new Error('无法从 Token 获取用户邮箱');
-
-  let user = await database('comment_users').where({ email }).first();
-  if (!user && sub) {
-    user = await database('comment_users').where({ oidc_sub: sub }).first();
-  }
-  if (!user) {
-    const [created] = await database('comment_users')
-      .insert({
-        email,
-        oidc_sub: sub ?? null,
-        user_account: String(email || sub || '').trim() || null,
-        is_ai_user: false,
-      })
-      .returning('*');
-    user = created;
-  } else if (sub && !user.oidc_sub) {
-    await database('comment_users').where({ id: user.id }).update({ oidc_sub: sub });
-    user.oidc_sub = sub;
-  }
-
-  return user;
-}
-
-
 /** 用户模块账号变更时，同步内容条目 account 字段，保持内容与用户账号的匹配关系。 */
 async function syncContentEntryAccounts(database, previousAccount, nextAccount) {
   if (!previousAccount || !nextAccount || previousAccount === nextAccount) return;

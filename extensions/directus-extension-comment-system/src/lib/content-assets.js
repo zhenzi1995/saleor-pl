@@ -1,4 +1,5 @@
 import { asObject, cleanString } from './content-schema.js';
+import { ContentError } from './content-error.js';
 
 function normalizeFolder(value) {
   let folder = cleanString(value || '/', 255) || '/';
@@ -111,7 +112,7 @@ export async function upsertTextAsset(
     date_updated: database.fn.now(),
   };
   if (!payload.body.trim()) {
-    throw new Error('文本内容不能为空');
+    throw new ContentError(400, '文本内容不能为空');
   }
   if (id) {
     await database('content_text_assets').where({ id }).update(payload);

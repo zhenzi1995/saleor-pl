@@ -72,6 +72,3 @@ export function readSingleMedia(req) {
     req.pipe(busboy);
   });
 }
-
-/** @deprecated 旧名字兼容；现在也允许视频。 */
-export const readSingleImage = readSingleMedia;

@@ -23,26 +23,3 @@ export function encryptSecret(env, plain) {
   const tag = cipher.getAuthTag();
   return `v1:${iv.toString('base64')}:${tag.toString('base64')}:${enc.toString('base64')}`;
 }
-
-export function decryptSecret(env, value) {
-  const text = String(value ?? '').trim();
-  if (!text) return null;
-  // 旧明文：透传（下次保存时会被加密）
-  if (!text.startsWith('v1:')) return text;
-  const parts = text.split(':');
-  if (parts.length !== 4) return null;
-  try {
-    const decipher = crypto.createDecipheriv(
-      'aes-256-gcm',
-      deriveKey(env),
-      Buffer.from(parts[1], 'base64'),
-    );
-    decipher.setAuthTag(Buffer.from(parts[2], 'base64'));
-    return Buffer.concat([
-      decipher.update(Buffer.from(parts[3], 'base64')),
-      decipher.final(),
-    ]).toString('utf8');
-  } catch {
-    return null;
-  }
-}

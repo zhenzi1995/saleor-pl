@@ -214,11 +214,6 @@ export function readableFields(fields, options = {}) {
   return viewableFields(fields, options).map(publicField);
 }
 
-/** 所有非系统字段都可提交（登录在接口层统一强制） */
-export function submitFields(fields) {
-  return fields.filter((field) => field.enabled !== false && !field.is_system);
-}
-
 /** 对外类型 Key 别名（YAML pinglun → 现网 product_review） */
 const TYPE_KEY_ALIASES = Object.freeze({
   pinglun: 'product_review',
@@ -468,19 +463,6 @@ export function validateSubmission(fields, data) {
 /** v2：所有非系统字段可提交（登录在接口层强制），其余校验一致 */
 export function validateContentData(fields, data) {
   return validateAgainst(fields, data, v2SubmitFields(fields));
-}
-
-
-/** 只返回当前 viewer 可见字段的数据（公开 API 用） */
-export function readableData(fields, data, options = {}) {
-  const source = asObject(data);
-  const out = {};
-  for (const field of viewableFields(fields, options)) {
-    if (Object.prototype.hasOwnProperty.call(source, field.key)) {
-      out[field.key] = source[field.key];
-    }
-  }
-  return out;
 }
 
 export function mapTypeRow(row) {

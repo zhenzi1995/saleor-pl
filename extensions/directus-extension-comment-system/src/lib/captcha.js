@@ -1,5 +1,4 @@
 import { cleanString } from './content-schema.js';
-import { getAppSettings } from './settings.js';
 
 
 function normalizeClientIp(raw) {
@@ -64,18 +63,4 @@ export async function verifyTurnstile(secret, token, remoteIp) {
   } catch {
     return { ok: false, error: '验证码服务不可用，请稍后再试' };
   }
-}
-
-
-/** 统一入口：按后台配置校验验证码；未配置 secret 时跳过（本地开发） */
-export async function verifyRequestCaptcha(database, env, req) {
-  const settings = await getAppSettings(database);
-  const secret = cleanString(settings.captcha_secret_key || env.CONTENT_TURNSTILE_SECRET || '', 255);
-  if (!secret) return { ok: true, skipped: true };
-  const body = req.body || {};
-  const token = cleanString(
-    body['captcha-token'] || body.captchaToken || req.headers['x-captcha-token'] || '',
-    2048,
-  );
-  return verifyTurnstile(secret, token, getCaptchaClientIp(req));
 }
