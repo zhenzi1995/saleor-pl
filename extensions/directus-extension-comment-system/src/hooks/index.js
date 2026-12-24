@@ -15,6 +15,7 @@ import {
 } from '../lib/studio-trim.js';
 
 
+// 注意：与 content-schema.js 的 asObject 同构但语义不同——本函数失败返回 null（调用方依赖 null/{} 区分），别合并
 function asJsonObject(value) {
   if (value && typeof value === 'object' && !Array.isArray(value)) return { ...value };
   if (typeof value === 'string' && value.trim()) {

@@ -19,20 +19,7 @@ import { encryptSecret } from './secret.js';
 import { ensureAiUserPool, pickRandomAiUser } from './ai-users.js';
 import { maskEmailForPublic } from './mask-public.js';
 import { pickAccountField } from './content-account.js';
-
-export class AiJobError extends Error {
-  constructor(message, status = 400, details = []) {
-    super(message);
-    this.name = 'AiJobError';
-    this.status = status;
-    this.details = details;
-  }
-}
-
-function pickRandom(arr) {
-  if (!arr?.length) return null;
-  return arr[Math.floor(Math.random() * arr.length)];
-}
+import { AiJobError } from './content-error.js';
 
 function stableHash(text) {
   let hash = 0;
@@ -294,7 +281,7 @@ function aiEndpointHost(url) {
   }
 }
 
-/** 把底层 fetch/TLS 错误翻成可读中文 */
+/** 把底层 fetch/TLS 错误翻成可读中文；与 content-data-api.js 的 explainFetchError 同构但文案刻意不同，别互相覆盖 */
 function explainFetchError(error, { what, target } = {}) {
   const cause = error?.cause;
   const bits = [error?.message, cause?.message, cause?.code, cause?.errno]
@@ -914,4 +901,4 @@ export async function runDueAiJobs(database, env, logger) {
   return ran;
 }
 
-export { mapJobRow, pickRandom };
+export { mapJobRow };

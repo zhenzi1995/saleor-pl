@@ -18,6 +18,20 @@ export async function getSite(database, siteKey) {
   return database('sites').where({ key: siteKey }).first();
 }
 
+/** 与内容引擎一致的可见性：published 或已到期的 scheduled。唯一真相源，别在别处内联。 */
+export function visibleStatus(query) {
+  query.andWhere(function whereVisible() {
+    this.where('status', 'published').orWhere(function whereScheduled() {
+      this.where('status', 'scheduled').whereRaw('publish_at IS NOT NULL AND publish_at <= NOW()');
+    });
+  });
+  return query;
+}
+
+/** raw SQL 形态的同一规则（knex 构造器不可用的地方用） */
+export const VISIBLE_STATUS_SQL =
+  "(status = 'published' OR (status = 'scheduled' AND publish_at IS NOT NULL AND publish_at <= NOW()))";
+
 /** 请求域名 → sites.domain 对应的站点；多站点前台不依赖构建时 site key。 */
 export async function resolveSiteByHost(database, host) {
   const hostname = normalizeDomain(host)

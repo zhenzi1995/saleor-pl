@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import {
   asObject,
   cleanString,
+  defaultSiteKey,
   listVisibleData,
   entryData,
   normalizeDomain,
@@ -17,6 +18,8 @@ import {
   listContentSlots,
   resolveContentType,
   resolveSiteByHost,
+  visibleStatus,
+  VISIBLE_STATUS_SQL,
 } from '../lib/content-store.js';
 import {
   entryAccountValue,
@@ -29,7 +32,7 @@ import { extractBearerToken, resolveContentUserFromToken } from '../lib/oidc.js'
 import { checkPersistentRateLimit } from '../lib/rate-limit.js';
 import { getCaptchaClientIp, verifyTurnstile } from '../lib/captcha.js';
 import { getAppSettings } from '../lib/settings.js';
-import { ContentError } from '../lib/content-error.js';
+import { httpError, sendError } from '../lib/http-response.js';
 import { verifyPreviewToken } from '../lib/content-preview.js';
 import { readSingleMedia } from '../lib/image-upload.js';
 import { getUploadStorage, mediaUrlForFile } from '../lib/media.js';
@@ -51,18 +54,6 @@ import { Readable } from 'node:stream';
  *   /content-sub          提交（必须带 Logto token；account 字段由登录用户自动写入）
  * 全部 POST（除 captcha-config 为 GET）；挂在 /public-api 下。
  */
-
-function httpError(status, message) {
-  return new ContentError(status, message);
-}
-
-function sendError(res, error, logger) {
-  if (error instanceof ContentError || error?.status) {
-    return res.status(error.status || 400).json({ error: error.message });
-  }
-  logger?.error?.(error);
-  return res.status(500).json({ error: error.message || '服务器错误' });
-}
 
 function normalizePagination(body) {
   const page = Math.max(Number(body?.page) || 1, 1);
@@ -312,16 +303,6 @@ function mapPreviewRow(row, fields, accountInfo) {
     user: accountInfo?.user || null,
     data,
   };
-}
-
-/** 与内容引擎一致的可见性：published 或已到期的 scheduled */
-function visibleStatus(query) {
-  query.andWhere(function whereVisible() {
-    this.where('status', 'published').orWhere(function whereScheduled() {
-      this.where('status', 'scheduled').whereRaw('publish_at IS NOT NULL AND publish_at <= NOW()');
-    });
-  });
-  return query;
 }
 
 async function listQuery(
@@ -634,7 +615,7 @@ export function registerContentV2Routes(router, { database, env, logger, service
       const body = asObject(req.body);
       const site = await resolveRequestSite(database, req, body);
       const siteKey =
-        site?.key || cleanString(body.site, 64) || cleanString(env.DEFAULT_SITE_KEY, 64);
+        site?.key || cleanString(body.site, 64) || defaultSiteKey(env);
       if (!siteKey) throw httpError(400, 'site 必填');
       const scope = ['product', 'category', 'global'].includes(body.scope)
         ? body.scope
@@ -671,7 +652,7 @@ export function registerContentV2Routes(router, { database, env, logger, service
          ),
          date_updated = NOW()
          WHERE id = ? AND type_id = ?
-           AND (status = 'published' OR (status = 'scheduled' AND publish_at IS NOT NULL AND publish_at <= NOW()))
+           AND ${VISIBLE_STATUS_SQL}
          RETURNING id, (data->>'likes')::int AS likes`,
         [delta, id, type.id],
       );

@@ -8,6 +8,7 @@
 export const DEFAULT_SITE_KEY = '24kvape';
 const DEFAULT_SITE_NAME = '24K Vape';
 
+// 与 hooks/index.js 的 asJsonObject 同构但语义不同：本函数失败返回 {}（非 null），别合并
 export function asObject(value) {
   if (value && typeof value === 'object' && !Array.isArray(value)) return value;
   if (typeof value === 'string') {

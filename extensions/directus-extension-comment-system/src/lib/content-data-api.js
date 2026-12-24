@@ -5,9 +5,10 @@
  * language, locale, thumbnail, category, id）。
  * 渠道和域名关系、分类和产品组合由 Saleor 插件负责；这里不校验业务关系。
  */
-import { asObject, cleanString } from './content-schema.js';
+import { asObject, cleanString, normalizeDomain } from './content-schema.js';
 import { langName } from './ai.js';
 import { buildProductAliasId } from './content-products.js';
+import { ContentError } from './content-error.js';
 
 function hostOf(url) {
   try {
@@ -17,6 +18,7 @@ function hostOf(url) {
   }
 }
 
+// 与 content-ai-jobs.js 的 explainFetchError 同构但文案刻意不同（目标不同），改文案时别互相覆盖
 function explainFetchError(error, { what, target, timeoutMs = 60000 } = {}) {
   const cause = error?.cause;
   const bits = [error?.message, cause?.message, cause?.code, cause?.errno]
@@ -46,13 +48,7 @@ function explainFetchError(error, { what, target, timeoutMs = 60000 } = {}) {
   return `${what}失败${where}：${raw || error?.message || '未知错误'}`;
 }
 
-function normalizeDomain(domain) {
-  return cleanString(domain || '', 255)
-    .replace(/^https?:\/\//i, '')
-    .replace(/\/.*$/, '')
-    .toLowerCase();
-}
-
+/** 语言名→码；与 ai.js 的 LANG_NAMES 是同一知识的互逆映射，改一处记得同步另一处 */
 function localeFromLanguage(language, fallback = 'en') {
   const text = String(language || '').trim().toLowerCase();
   if (!text) return fallback;
@@ -94,9 +90,7 @@ export function normalizeDataApiProduct(raw) {
   const name = cleanString(item.name || productSku, 255) || productSku;
   const description = String(item.description ?? '');
   const category = cleanString(item.category || '', 255) || null;
-  const id =
-    cleanString(item.id, 512) ||
-    buildProductAliasId({ domain, channel, productSku });
+  const id = cleanString(item.id, 512) || buildProductAliasId();
   const language = cleanString(item.language || langName(locale), 64);
   const thumbnail = cleanString(item.thumbnail || '', 2000) || null;
   // 白名单 raw：提示词里只能拿到这些字段，未知字段不进入模板上下文。
@@ -160,11 +154,11 @@ export async function fetchProductsFromDataApi({
 } = {}) {
   const endpoint = cleanString(url, 2000);
   if (!endpoint) {
-    throw Object.assign(new Error('未配置统一 AI 数据接口地址'), { status: 400 });
+    throw new ContentError(400, '未配置统一 AI 数据接口地址');
   }
   const secret = cleanString(password, 512);
   if (!secret) {
-    throw Object.assign(new Error('未配置统一 AI 数据接口固定密码'), { status: 400 });
+    throw new ContentError(400, '未配置统一 AI 数据接口固定密码');
   }
   const host = hostOf(endpoint);
   const controller = new AbortController();
@@ -187,19 +181,17 @@ export async function fetchProductsFromDataApi({
       } catch {
         /* ignore */
       }
-      throw Object.assign(
-        new Error(
-          `数据接口返回 HTTP ${response.status}${detail ? `：${detail}` : ''}（${host}）`,
-        ),
-        { status: 502 },
+      throw new ContentError(
+        502,
+        `数据接口返回 HTTP ${response.status}${detail ? `：${detail}` : ''}（${host}）`,
       );
     }
     const payload = await response.json();
     const list = extractItems(payload);
     if (!list) {
-      throw Object.assign(
-        new Error(`数据接口返回格式不对，需要 JSON 数组或 { items: [] }（${host}）`),
-        { status: 502 },
+      throw new ContentError(
+        502,
+        `数据接口返回格式不对，需要 JSON 数组或 { items: [] }（${host}）`,
       );
     }
     // 数组为空是合法结果：本次生成 0 条，不当错误。
@@ -207,17 +199,17 @@ export async function fetchProductsFromDataApi({
       try {
         return normalizeDataApiProduct(row);
       } catch (error) {
-        throw Object.assign(
-          new Error(`数据接口第 ${index + 1} 条不合法：${error.message}（${host}）`),
-          { status: 502 },
+        throw new ContentError(
+          502,
+          `数据接口第 ${index + 1} 条不合法：${error.message}（${host}）`,
         );
       }
     });
   } catch (error) {
     if (error?.status) throw error;
-    throw Object.assign(
-      new Error(explainFetchError(error, { what: '请求数据接口', target: host, timeoutMs })),
-      { status: 502 },
+    throw new ContentError(
+      502,
+      explainFetchError(error, { what: '请求数据接口', target: host, timeoutMs }),
     );
   } finally {
     clearTimeout(timer);

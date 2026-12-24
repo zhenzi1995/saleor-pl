@@ -1,4 +1,5 @@
 import {
+  asObject,
   DEFAULT_SITE_KEY,
   defaultSiteKey,
   defaultSiteName,
@@ -1146,19 +1147,6 @@ async function ensureProductSlot(database, { siteKey, typeId, label = '评论', 
   return inserted[0];
 }
 
-function parseTypeSettings(value) {
-  if (value && typeof value === 'object' && !Array.isArray(value)) return { ...value };
-  if (typeof value === 'string') {
-    try {
-      const parsed = JSON.parse(value || '{}');
-      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
-    } catch {
-      return {};
-    }
-  }
-  return {};
-}
-
 /** 全局字段：新字段 type_id 留空，旧字段按 key 复用。 */
 async function ensureCommunityField(database, def) {
   let field = await database('content_fields')
@@ -1217,7 +1205,7 @@ async function ensureCommunityType(database, siteKey, def, logger) {
   if (!type) type = await database('content_types').where({ key: def.key }).first();
 
   const settings = {
-    ...(type ? parseTypeSettings(type.settings) : {}),
+    ...(type ? asObject(type.settings) : {}),
     source: 'entries',
     moderation: false,
     submitPolicy: 'logged_in',
@@ -1359,7 +1347,7 @@ async function ensureOnePerUserProductDefaults(database, logger) {
   for (const [key, enabled] of Object.entries(defaults)) {
     const types = await database('content_types').where({ key });
     for (const row of types) {
-      const settings = parseTypeSettings(row.settings);
+      const settings = asObject(row.settings);
       if (Object.prototype.hasOwnProperty.call(settings, 'onePerUserProduct')) continue;
       await database('content_types')
         .where({ id: row.id })

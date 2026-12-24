@@ -1,4 +1,5 @@
 import Busboy from 'busboy';
+import { ContentError } from './content-error.js';
 
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 const VIDEO_TYPES = ['video/mp4', 'video/webm', 'video/ogg'];
@@ -8,9 +9,7 @@ const VIDEO_MAX_BYTES = 50 * 1024 * 1024;
 const UPLOAD_MAX_BYTES = Math.max(IMAGE_MAX_BYTES, VIDEO_MAX_BYTES);
 
 function httpUploadError(status, message) {
-  const error = new Error(message);
-  error.status = status;
-  return error;
+  return new ContentError(status, message);
 }
 
 /** 解析 multipart，只收一个图片或视频（类型/大小受限），返回内存 Buffer */

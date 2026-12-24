@@ -6,7 +6,7 @@ import {
 } from '../lib/content-schema.js';
 import { bootstrapContentEngine } from '../lib/content-bootstrap.js';
 import { getSite } from '../lib/content-store.js';
-import { ContentError } from '../lib/content-error.js';
+import { httpError, sendError } from '../lib/http-response.js';
 import { canSignPreview, signPreviewToken } from '../lib/content-preview.js';
 import { getUploadStorage, mediaUrlForFile } from '../lib/media.js';
 import { readSingleMedia } from '../lib/image-upload.js';
@@ -29,7 +29,6 @@ import {
   upsertTextAsset,
 } from '../lib/content-assets.js';
 import {
-  AiJobError,
   deleteAiJob,
   getAiJob,
   listAiJobs,
@@ -37,18 +36,6 @@ import {
   runAiJob,
   upsertAiJob,
 } from '../lib/content-ai-jobs.js';
-
-function httpError(status, message) {
-  return new ContentError(status, message);
-}
-
-function sendError(res, error, logger) {
-  if (error instanceof ContentError || error?.status) {
-    return res.status(error.status || 400).json({ error: error.message });
-  }
-  logger?.error?.(error);
-  return res.status(500).json({ error: error.message || '服务器错误' });
-}
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -386,9 +373,6 @@ export function registerContentRoutes(router, { database, env, logger, services,
       });
       return res.status(201).json({ item });
     } catch (error) {
-      if (error instanceof AiJobError) {
-        return res.status(error.status).json({ error: error.message, details: error.details });
-      }
       return sendError(res, error, logger);
     }
   });
@@ -410,9 +394,6 @@ export function registerContentRoutes(router, { database, env, logger, services,
       });
       return res.json({ item });
     } catch (error) {
-      if (error instanceof AiJobError) {
-        return res.status(error.status).json({ error: error.message, details: error.details });
-      }
       return sendError(res, error, logger);
     }
   });
@@ -466,12 +447,6 @@ export function registerContentRoutes(router, { database, env, logger, services,
       });
       return res.status(202).json({ ok: true, started: true, jobId: job.id, name: job.name });
     } catch (error) {
-      if (error instanceof AiJobError) {
-        return res.status(error.status).json({
-          error: error.message,
-          details: error.details,
-        });
-      }
       return sendError(res, error, logger);
     }
   });
