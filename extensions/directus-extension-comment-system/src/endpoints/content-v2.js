@@ -3,30 +3,31 @@ import {
   asObject,
   cleanString,
   defaultSiteKey,
-  listVisibleData,
-  entryData,
   normalizeDomain,
   normalizeTypeKey,
   isOnePerUserProductEnabled,
   validateContentData,
   readableFields,
   publicRenderFields,
-  publicContentData,
 } from '../lib/content-schema.js';
 import {
   listContentFields,
   listContentSlots,
+  listQuery,
+  loadRowAccountInfo,
+  mapDetailRow,
+  mapListRow,
+  mapPreviewRow,
+  normalizeRatingStats,
+  ratingScaleOf,
   resolveContentType,
   resolveSiteByHost,
+  statsFilterQuery,
+  statsSelect,
   visibleStatus,
   VISIBLE_STATUS_SQL,
 } from '../lib/content-store.js';
-import {
-  entryAccountValue,
-  loadAccountProfiles,
-  pickAccountField,
-} from '../lib/content-account.js';
-import { buildPublicUser } from '../lib/user-public.js';
+import { pickAccountField } from '../lib/content-account.js';
 import { maskAccountForPublic, maskEmailForPublic } from '../lib/mask-public.js';
 import { extractBearerToken, resolveContentUserFromToken } from '../lib/oidc.js';
 import { checkPersistentRateLimit } from '../lib/rate-limit.js';
@@ -153,54 +154,6 @@ function normalizeSlugBatch(body) {
   ].slice(0, 500);
 }
 
-const RATING_VALUE_SQL =
-  "CASE WHEN data->>'rating' ~ '^[0-9]+([.][0-9]+){0,1}$' THEN (data->>'rating')::numeric END";
-
-function normalizeRatingStats(row, ratingScale) {
-  return {
-    count: Number(row?.count) || 0,
-    avg_rating: row?.avg_rating == null ? null : Number(row.avg_rating),
-    rating_scale: ratingScale,
-    rating_distribution: {
-      5: Number(row?.stars_5) || 0,
-      4: Number(row?.stars_4) || 0,
-      3: Number(row?.stars_3) || 0,
-      2: Number(row?.stars_2) || 0,
-      1: Number(row?.stars_1) || 0,
-    },
-    first_review_at: row?.first_review_at || null,
-  };
-}
-
-function ratingScaleOf(fields) {
-  const ratingField = fields.find((field) => field.key === 'rating' && field.enabled !== false);
-  return Number(ratingField?.options?.max) || 10;
-}
-
-function statsFilterQuery(database, type, { domain, channel, slugs }) {
-  const query = database('content_entries')
-    .where({ type_id: type.id })
-    .andWhere(function applyVisibility() {
-      visibleStatus(this);
-    });
-  if (domain) query.where('domain', domain);
-  if (channel) query.where('channel_slug', channel);
-  if (slugs?.length) query.whereIn('product_sku', slugs);
-  return query;
-}
-
-function statsSelect(database) {
-  return [
-    database.raw('COUNT(*)::int AS count'),
-    database.raw(`AVG(${RATING_VALUE_SQL})::float AS avg_rating`),
-    database.raw('MIN(date_created) AS first_review_at'),
-    database.raw(`COUNT(*) FILTER (WHERE ${RATING_VALUE_SQL} >= 9)::int AS stars_5`),
-    database.raw(`COUNT(*) FILTER (WHERE ${RATING_VALUE_SQL} >= 7 AND ${RATING_VALUE_SQL} < 9)::int AS stars_4`),
-    database.raw(`COUNT(*) FILTER (WHERE ${RATING_VALUE_SQL} >= 5 AND ${RATING_VALUE_SQL} < 7)::int AS stars_3`),
-    database.raw(`COUNT(*) FILTER (WHERE ${RATING_VALUE_SQL} >= 3 AND ${RATING_VALUE_SQL} < 5)::int AS stars_2`),
-    database.raw(`COUNT(*) FILTER (WHERE ${RATING_VALUE_SQL} > 0 AND ${RATING_VALUE_SQL} < 3)::int AS stars_1`),
-  ];
-}
 
 async function loadType(database, contentSlug) {
   const key = normalizeTypeKey(contentSlug);
@@ -220,65 +173,7 @@ async function loadFields(database, type) {
  * 批量把内容条目的 account 字段匹配到用户模块。
  * 返回每行对应的 accountField / 去敏账号 / 用户信息。
  */
-async function loadRowAccountInfo(database, rows, fields) {
-  const accountField = pickAccountField(fields);
-  const profiles = accountField
-    ? await loadAccountProfiles(
-        database,
-        rows.map((row) => entryAccountValue(row, accountField)),
-      )
-    : new Map();
 
-  return {
-    accountField,
-    byIndex: rows.map((row) => {
-      if (!accountField) return { user: null, maskedAccount: null, accountField: null };
-      const raw = entryAccountValue(row, accountField);
-      const user = buildPublicUser(raw, profiles.get(raw));
-      return { user, maskedAccount: user?.account || null, accountField };
-    }),
-  };
-}
-
-/** 只返回对外可见列 + 按字段设置过滤的 data */
-function mapListRow(row, fields, accountInfo, type) {
-  const raw = listVisibleData(fields, row.data);
-  if (accountInfo?.maskedAccount && accountInfo.accountField) {
-    raw[accountInfo.accountField.key] = accountInfo.maskedAccount;
-  }
-  const data = publicContentData(type, raw);
-  const slug = row.product_sku || null;
-  const entryUuid = row.slug || null;
-  const renderer = String(type?.renderer || '');
-  // 只返回当前界面实际使用的字段；自定义渲染器不再包通用 item envelope。
-  if (renderer === 'merchant_profile' || type?.key === 'merchant_profile') {
-    return { data };
-  }
-  if (type?.key === 'product_summary') {
-    return { slug, entry_uuid: entryUuid, data };
-  }
-  if (type?.key === 'product_evaluation') {
-    return {
-      content_uuid: row.id,
-      entry_uuid: entryUuid,
-      created_at: row.date_created,
-      user: accountInfo?.user || null,
-      data,
-    };
-  }
-  if (renderer === 'review_list') {
-    return {
-      content_uuid: row.id,
-      entry_uuid: entryUuid,
-      created_at: row.date_created,
-      slug,
-      likes: Number(row?.data?.likes) || 0,
-      user: accountInfo?.user || null,
-      data,
-    };
-  }
-  return { content_uuid: row.id, data };
-}
 
 /** 详情接口：列表隐藏字段也应返回，类型/字段元数据按详情可见范围给出。 */
 function publicDetailMeta(type, fields) {
@@ -288,67 +183,8 @@ function publicDetailMeta(type, fields) {
   };
 }
 
-function mapDetailRow(row, fields, accountInfo, type) {
-  const raw = entryData(fields, row.data);
-  if (accountInfo?.maskedAccount && accountInfo.accountField) {
-    raw[accountInfo.accountField.key] = accountInfo.maskedAccount;
-  }
-  return {
-    content_uuid: row.id,
-    entry_uuid: row.slug || null,
-    created_at: row.date_created,
-    slug: row.product_sku || null,
-    likes: Number(row?.data?.likes) || 0,
-    user: accountInfo?.user || null,
-    data: publicContentData(type, raw),
-  };
-}
 
-/** 管理员预览专用：保留完整字段和值，token 由管理员签发；公开接口不走这里。 */
-function mapPreviewRow(row, fields, accountInfo) {
-  const data = entryData(fields, row.data);
-  if (accountInfo?.maskedAccount && accountInfo.accountField) {
-    data[accountInfo.accountField.key] = accountInfo.maskedAccount;
-  }
-  return {
-    content_uuid: row.id,
-    entry_uuid: row.slug || null,
-    created_at: row.date_created,
-    slug: row.product_sku || null,
-    likes: Number(row?.data?.likes) || 0,
-    user: accountInfo?.user || null,
-    data,
-  };
-}
 
-async function listQuery(
-  database,
-  type,
-  { where, page, pageSize, publishAfter, publishBefore, accountFilter },
-) {
-  const base = database('content_entries')
-    .where({ type_id: type.id })
-    .andWhere(function applyFilters() {
-      visibleStatus(this);
-      for (const [col, value] of Object.entries(where)) {
-        this.where(col, value);
-      }
-      if (accountFilter) this.whereRaw('data->>? = ?', [accountFilter.key, accountFilter.value]);
-      if (publishAfter) this.where('publish_at', '>=', publishAfter);
-      if (publishBefore) this.where('publish_at', '<=', publishBefore);
-    });
-
-  const countRow = await base.clone().count({ count: '*' }).first();
-  const total = Number(countRow?.count ?? 0);
-
-  const rows = await base
-    .clone()
-    .orderByRaw('COALESCE(published_at, date_created) DESC')
-    .limit(pageSize)
-    .offset((page - 1) * pageSize);
-
-  return { rows, total };
-}
 
 export function registerContentV2Routes(router, { database, env, logger, services, getSchema }) {
   // 前台据此决定是否渲染验证码组件

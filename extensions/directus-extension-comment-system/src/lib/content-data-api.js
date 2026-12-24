@@ -9,14 +9,8 @@ import { asObject, cleanString, normalizeDomain } from './content-schema.js';
 import { langName } from './ai.js';
 import { buildProductAliasId } from './content-products.js';
 import { ContentError } from './content-error.js';
+import { hostOf } from './ai-client.js';
 
-function hostOf(url) {
-  try {
-    return new URL(url).host;
-  } catch {
-    return String(url || '').slice(0, 80) || '未配置';
-  }
-}
 
 // 与 content-ai-jobs.js 的 explainFetchError 同构但文案刻意不同（目标不同），改文案时别互相覆盖
 function explainFetchError(error, { what, target, timeoutMs = 60000 } = {}) {
@@ -216,4 +210,3 @@ export async function fetchProductsFromDataApi({
   }
 }
 
-export { hostOf };
