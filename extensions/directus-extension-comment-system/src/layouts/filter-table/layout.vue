@@ -3,7 +3,7 @@
 		<header class="ft-head">
 			<div>
 				<h1 class="ft-title">内容列表</h1>
-				<p class="ft-sub">按类型、站点、状态筛选；勾选后可批量发布、转草稿或删除。点「编辑」打开内容详情抽屉。</p>
+				<p class="ft-sub">按类型、渠道、状态筛选；用户提交待审核，AI 生成直接发布。点「编辑」打开详情。</p>
 			</div>
 			<div class="ft-head-count">
 				<strong>{{ totalCount }}</strong>
@@ -27,9 +27,9 @@
 			</div>
 
 			<div class="ft-toolbar">
-				<input v-model="search" class="ft-search" placeholder="搜索 SKU / Slug / 域名 / 账号…" />
+				<input v-model="search" class="ft-search" placeholder="搜索页面 Slug / UUID / 域名 / 账号…" />
 				<div v-if="isEntries" class="ft-filter-wrap">
-					<v-select v-model="site" :items="siteItems" placeholder="站点" @update:model-value="applyFilters" />
+					<v-select v-model="channel" :items="channelItems" placeholder="全部渠道" @update:model-value="applyFilters" />
 				</div>
 				<div class="ft-filter-wrap">
 					<v-select v-model="typeId" :items="typeItems" placeholder="内容类型" @update:model-value="applyFilters" />
@@ -65,8 +65,8 @@
 							<th v-if="isEntries || isFields" class="ft-check">
 								<input type="checkbox" :checked="allSelected" @change="toggleAll" />
 							</th>
-							<th v-if="isEntries">产品 SKU / 条目定位</th>
-							<th v-if="isEntries">销售渠道</th>
+							<th v-if="isEntries">页面 Slug / UUID</th>
+							<th v-if="isEntries">渠道 Slug</th>
 							<th>内容类型</th>
 							<th v-if="isEntries">用户账号</th>
 							<th v-if="isEntries">状态</th>
@@ -95,8 +95,7 @@
 							</td>
 							<td v-if="isEntries">
 								<div class="ft-product">{{ row.product_sku || '—' }}</div>
-								<div v-if="row.slug" class="ft-product-meta"><span>条目 Slug</span>{{ row.slug }}</div>
-								<div v-if="row.domain" class="ft-product-meta"><span>站点域名</span>{{ row.domain }}</div>
+								<div v-if="row.slug" class="ft-product-meta"><span>UUID</span>{{ row.slug }}</div>
 							</td>
 							<td v-if="isEntries">{{ row.channel_slug || '—' }}</td>
 							<td>
@@ -184,11 +183,11 @@ export default {
 		return {
 			rows: [],
 			types: [],
-			sites: [],
+			channels: [],
 			fieldsByType: {},
 			detailEntry: null,
 			typeId: '',
-			site: '',
+			channel: '',
 			status: '',
 			selected: [],
 			loading: false,
@@ -220,8 +219,14 @@ export default {
 		typeItems() {
 			return [{ text: '全部类型', value: '' }, ...this.types.map((t) => ({ text: `${t.name} (${t.key})`, value: t.id }))];
 		},
-		siteItems() {
-			return [{ text: '全部站点', value: '' }, ...this.sites.map((s) => ({ text: `${s.name} (${s.key})`, value: s.key }))];
+		channelItems() {
+			return [
+				{ text: '全部渠道', value: '' },
+				...this.channels.map((c) => ({
+					text: c.name && c.name !== c.slug ? `${c.name} (${c.slug})` : c.slug,
+					value: c.slug,
+				})),
+			];
 		},
 		statusItems() {
 			return [
@@ -265,7 +270,7 @@ export default {
 		collection(next, prev) {
 			if (!next || next === prev) return;
 			this.typeId = '';
-			this.site = '';
+			this.channel = '';
 			this.status = '';
 			this.selected = [];
 			this.rows = [];
@@ -285,9 +290,9 @@ export default {
 	},
 	methods: {
 		async loadMeta() {
-			const [types, sites, fields, bindings] = await Promise.all([
+			const [types, channels, fields, bindings, channelValues] = await Promise.all([
 				this.api.get('/items/content_types', { params: { limit: -1, sort: 'key', fields: 'id,key,name' } }),
-				this.api.get('/items/sites', { params: { limit: -1, sort: 'key', fields: 'key,name' } }),
+				this.api.get('/items/channels', { params: { limit: -1, sort: 'slug', fields: 'slug,name' } }),
 				this.api.get('/items/content_fields', {
 					params: {
 						limit: -1,
@@ -298,9 +303,26 @@ export default {
 				this.api.get('/items/content_type_fields', {
 					params: { limit: -1, fields: 'type_id,field_id,position' },
 				}),
+				this.isEntries
+					? this.api.get('/items/content_entries', {
+							params: {
+								limit: -1,
+								fields: 'channel_slug',
+							},
+						})
+					: Promise.resolve({ data: { data: [] } }),
 			]);
 			this.types = types.data.data || [];
-			this.sites = sites.data.data || [];
+			const channelMap = new Map();
+			for (const row of channels.data.data || []) {
+				const slug = String(row.slug || '').trim();
+				if (slug) channelMap.set(slug, { slug, name: row.name || slug });
+			}
+			for (const row of channelValues.data.data || []) {
+				const slug = String(row.channel_slug || '').trim();
+				if (slug && !channelMap.has(slug)) channelMap.set(slug, { slug, name: slug });
+			}
+			this.channels = [...channelMap.values()].sort((a, b) => String(a.slug).localeCompare(String(b.slug)));
 
 			const fieldRows = fields.data.data || [];
 			const fieldsById = new Map(fieldRows.map((field) => [field.id, field]));
@@ -355,7 +377,7 @@ export default {
 		async baseFilter() {
 			const filter = {};
 			if (this.typeId) filter.type_id = { _eq: this.typeId };
-			if (this.isEntries && this.site) filter.site_key = { _eq: this.site };
+			if (this.isEntries && this.channel) filter.channel_slug = { _eq: this.channel };
 			const keyword = this.search.trim();
 			if (keyword) {
 				if (this.isEntries) {
@@ -389,7 +411,7 @@ export default {
 					page: this.isEntries ? this.page : 1,
 					meta: 'filter_count,total_count',
 					fields: this.isEntries
-						? 'id,type_id,status,product_sku,slug,domain,channel_slug,site_key,data,date_updated,publish_at,parent_uuid'
+						? 'id,type_id,status,product_sku,slug,domain,channel_slug,data,date_updated,publish_at,parent_uuid'
 						: '*',
 					sort: this.isEntries ? '-date_updated' : 'position,key',
 					filter: Object.keys(filter).length ? filter : undefined,

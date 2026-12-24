@@ -1,18 +1,22 @@
+import { randomUUID } from 'node:crypto';
 import {
   asObject,
   cleanString,
-  entryStatusFromSettings,
   listVisibleData,
   entryData,
   normalizeDomain,
   normalizeTypeKey,
+  isOnePerUserProductEnabled,
   validateContentData,
   readableFields,
+  publicRenderFields,
+  publicContentData,
 } from '../lib/content-schema.js';
 import {
   listContentFields,
   listContentSlots,
   resolveContentType,
+  resolveSiteByHost,
 } from '../lib/content-store.js';
 import {
   entryAccountValue,
@@ -27,16 +31,17 @@ import { getCaptchaClientIp, verifyTurnstile } from '../lib/captcha.js';
 import { getAppSettings } from '../lib/settings.js';
 import { ContentError } from '../lib/content-error.js';
 import { verifyPreviewToken } from '../lib/content-preview.js';
-import { readSingleImage } from '../lib/image-upload.js';
+import { readSingleMedia } from '../lib/image-upload.js';
 import { getUploadStorage, mediaUrlForFile } from '../lib/media.js';
 import { Readable } from 'node:stream';
 
 /**
  * 内容平台 v2：
- *   /content-list         按 domain/channel/slug + content-slug 分页列表（带 type/fields）
- *   /content-stats        按 slug 批量/整体聚合评分统计
+ *   /content-list         按 domain/channel/页面 Slug + content-slug 分页列表（带 type/fields）
+ *   /content-stats        按页面 Slug 批量/整体聚合评分统计
  *   /content-uuid-list    按父级 content-uuid + content-slug 分页列表
  *   /content-user-list    按 user-account + content-slug 分页列表
+ *   /content-user-sync    登录后同步用户档案到 comment_users（Logto token）
  *   /content-my-list      我的内容（Logto token 决定账号，可读待审/草稿）
  *   /content-detail       按 content-uuid 查详情
  *   /content-slots        内容位布局
@@ -66,17 +71,62 @@ function normalizePagination(body) {
 }
 
 function publicType(type) {
+  // 公开接口只返回定位/渲染所需的类型信息；type.settings 含审核策略和 AI 提示词，不能外泄。
   return {
     key: type.key,
     name: type.name,
     scope: type.scope,
     renderer: type.renderer,
-    settings: type.settings || {},
+  };
+}
+
+/** 通用渲染器才需要 type/字段 schema；自定义界面不带这些元数据。 */
+function publicMeta(type, fields) {
+  const fieldView = publicRenderFields(type, fields);
+  if (!fieldView) return {};
+  return {
+    type: publicType(type),
+    fields: fieldView,
   };
 }
 
 function requestLogtoToken(req) {
   return cleanString(req.headers?.['x-logto-access-token'], 2048) || extractBearerToken(req);
+}
+
+/** 多站点：浏览器 Host（BFF 透传）或服务端预取传入的 storefront-host。 */
+function requestStorefrontHost(req, body = {}) {
+  return cleanString(
+    req.headers?.['x-storefront-host'] ||
+      req.headers?.['x-forwarded-host'] ||
+      body?.['storefront-host'] ||
+      body?.storefrontHost ||
+      '',
+    255,
+  );
+}
+
+/**
+ * 按 Host → sites.domain 解析站点；Host 不命中时回退 body.domain / body.site。
+ * 这样 24kvape.ceshi1.store 这类测试域（未登记在 sites.domain）仍能用 body.domain 工作。
+ */
+async function resolveRequestSite(database, req, body = {}) {
+  const host = requestStorefrontHost(req, body);
+  if (host) {
+    const byHost = await resolveSiteByHost(database, host);
+    if (byHost) return byHost;
+  }
+  const domain = normalizeDomain(body?.domain);
+  if (domain) {
+    const byDomain = await resolveSiteByHost(database, domain);
+    if (byDomain) return byDomain;
+  }
+  const siteKey = cleanString(body?.site, 64);
+  if (siteKey) {
+    const row = await database('sites').where({ key: siteKey }).first();
+    if (row) return row;
+  }
+  return null;
 }
 
 function normalizeSlugBatch(body) {
@@ -128,7 +178,7 @@ function statsFilterQuery(database, type, { domain, channel, slugs }) {
     });
   if (domain) query.where('domain', domain);
   if (channel) query.where('channel_slug', channel);
-  if (slugs?.length) query.whereIn('slug', slugs);
+  if (slugs?.length) query.whereIn('product_sku', slugs);
   return query;
 }
 
@@ -184,36 +234,80 @@ async function loadRowAccountInfo(database, rows, fields) {
 }
 
 /** 只返回对外可见列 + 按字段设置过滤的 data */
-function mapListRow(row, fields, accountInfo) {
-  const data = listVisibleData(fields, row.data);
+function mapListRow(row, fields, accountInfo, type) {
+  const raw = listVisibleData(fields, row.data);
   if (accountInfo?.maskedAccount && accountInfo.accountField) {
-    data[accountInfo.accountField.key] = accountInfo.maskedAccount;
+    raw[accountInfo.accountField.key] = accountInfo.maskedAccount;
   }
+  const data = publicContentData(type, raw);
+  const slug = row.product_sku || null;
+  const entryUuid = row.slug || null;
+  const renderer = String(type?.renderer || '');
+  // 只返回当前界面实际使用的字段；自定义渲染器不再包通用 item envelope。
+  if (renderer === 'merchant_profile' || type?.key === 'merchant_profile') {
+    return { data };
+  }
+  if (type?.key === 'product_summary') {
+    return { slug, entry_uuid: entryUuid, data };
+  }
+  if (type?.key === 'product_evaluation') {
+    return {
+      content_uuid: row.id,
+      entry_uuid: entryUuid,
+      created_at: row.date_created,
+      user: accountInfo?.user || null,
+      data,
+    };
+  }
+  if (renderer === 'review_list') {
+    return {
+      content_uuid: row.id,
+      entry_uuid: entryUuid,
+      created_at: row.date_created,
+      slug,
+      likes: Number(row?.data?.likes) || 0,
+      user: accountInfo?.user || null,
+      data,
+    };
+  }
+  return { content_uuid: row.id, data };
+}
+
+/** 详情接口：列表隐藏字段也应返回，类型/字段元数据按详情可见范围给出。 */
+function publicDetailMeta(type, fields) {
   return {
-    content_uuid: row.id,
-    parent_uuid: row.parent_uuid || null,
-    created_at: row.date_created,
-    updated_at: row.date_updated,
-    status: row.status,
-    slug: row.slug || row.product_sku || null,
-    likes: Number(row?.data?.likes) || 0,
-    user: accountInfo?.user || null,
-    data,
+    type: publicType(type),
+    fields: readableFields(fields),
   };
 }
 
-function mapDetailRow(row, fields, accountInfo) {
+function mapDetailRow(row, fields, accountInfo, type) {
+  const raw = entryData(fields, row.data);
+  if (accountInfo?.maskedAccount && accountInfo.accountField) {
+    raw[accountInfo.accountField.key] = accountInfo.maskedAccount;
+  }
+  return {
+    content_uuid: row.id,
+    entry_uuid: row.slug || null,
+    created_at: row.date_created,
+    slug: row.product_sku || null,
+    likes: Number(row?.data?.likes) || 0,
+    user: accountInfo?.user || null,
+    data: publicContentData(type, raw),
+  };
+}
+
+/** 管理员预览专用：保留完整字段和值，token 由管理员签发；公开接口不走这里。 */
+function mapPreviewRow(row, fields, accountInfo) {
   const data = entryData(fields, row.data);
   if (accountInfo?.maskedAccount && accountInfo.accountField) {
     data[accountInfo.accountField.key] = accountInfo.maskedAccount;
   }
   return {
     content_uuid: row.id,
-    parent_uuid: row.parent_uuid || null,
+    entry_uuid: row.slug || null,
     created_at: row.date_created,
-    updated_at: row.date_updated,
-    status: row.status,
-    slug: row.slug || row.product_sku || null,
+    slug: row.product_sku || null,
     likes: Number(row?.data?.likes) || 0,
     user: accountInfo?.user || null,
     data,
@@ -264,7 +358,7 @@ export function registerContentV2Routes(router, { database, env, logger, service
   router.get('/captcha-config', async (req, res) => {
     try {
       const settings = await getAppSettings(database);
-      const siteKey = cleanString(settings.captcha_site_key || env.CONTENT_TURNSTILE_SITE_KEY || '', 255);
+      const siteKey = cleanString(env.CONTENT_TURNSTILE_SITE_KEY || settings.captcha_site_key || '', 255);
       const limit = Math.max(
         Number(settings.sub_limit_per_minute || env.CONTENT_SUB_PER_MINUTE || 3) || 3,
         1,
@@ -283,10 +377,13 @@ export function registerContentV2Routes(router, { database, env, logger, service
       const fields = await loadFields(database, type);
       const { page, pageSize } = normalizePagination(body);
 
+      const site = await resolveRequestSite(database, req, body);
       const filters = {};
-      if (body.domain) filters.domain = normalizeDomain(body.domain);
+      const domainFilter = site?.domain ? normalizeDomain(site.domain) : normalizeDomain(body.domain);
+      if (domainFilter) filters.domain = domainFilter;
       if (body.channel) filters.channel_slug = cleanString(body.channel, 128);
-      if (body.slug) filters.slug = cleanString(body.slug, 255);
+      const pageSlug = cleanString(body.slug, 255);
+      if (pageSlug) filters.product_sku = pageSlug;
       if (body.status) filters.status = cleanString(body.status, 16);
       const publishAfter = cleanString(body['publish-after'] ?? body.publish_after ?? '', 32) || null;
       const publishBefore = cleanString(body['publish-before'] ?? body.publish_before ?? '', 32) || null;
@@ -300,9 +397,8 @@ export function registerContentV2Routes(router, { database, env, logger, service
       });
       const accountInfo = await loadRowAccountInfo(database, rows, fields);
       return res.json({
-        type: publicType(type),
-        fields: readableFields(fields),
-        items: rows.map((row, index) => mapListRow(row, fields, accountInfo.byIndex[index])),
+        ...publicMeta(type, fields),
+        items: rows.map((row, index) => mapListRow(row, fields, accountInfo.byIndex[index], type)),
         total,
         page,
         pageSize,
@@ -320,7 +416,8 @@ export function registerContentV2Routes(router, { database, env, logger, service
       if (!cleanString(body['content-slug'], 64)) throw httpError(400, 'content-slug 必填');
       const type = await loadType(database, body['content-slug']);
       const fields = await loadFields(database, type);
-      const domain = body.domain ? normalizeDomain(body.domain) : null;
+      const site = await resolveRequestSite(database, req, body);
+      const domain = site?.domain ? normalizeDomain(site.domain) : body.domain ? normalizeDomain(body.domain) : null;
       const channel = cleanString(body.channel, 128) || null;
       const slugs = normalizeSlugBatch(body);
       const query = statsFilterQuery(database, type, { domain, channel, slugs });
@@ -329,12 +426,12 @@ export function registerContentV2Routes(router, { database, env, logger, service
       const groupedRows = slugs.length
         ? await query
             .clone()
-            .select('slug', ...select)
-            .groupBy('slug')
+            .select('product_sku', ...select)
+            .groupBy('product_sku')
         : [];
       const scale = ratingScaleOf(fields);
       const statsBySlug = new Map(
-        groupedRows.map((row) => [cleanString(row.slug, 255), normalizeRatingStats(row, scale)]),
+        groupedRows.map((row) => [cleanString(row.product_sku, 255), normalizeRatingStats(row, scale)]),
       );
       const emptyStats = normalizeRatingStats(null, scale);
       const items = slugs.map((slug) => ({
@@ -343,8 +440,6 @@ export function registerContentV2Routes(router, { database, env, logger, service
       }));
       const stats = normalizeRatingStats(aggregateRow, scale);
       return res.json({
-        type: publicType(type),
-        fields: readableFields(fields),
         stats,
         total: stats.count,
         items,
@@ -371,14 +466,31 @@ export function registerContentV2Routes(router, { database, env, logger, service
       });
       const accountInfo = await loadRowAccountInfo(database, rows, fields);
       return res.json({
-        type: publicType(type),
-        fields: readableFields(fields),
-        items: rows.map((row, index) => mapListRow(row, fields, accountInfo.byIndex[index])),
+        ...publicMeta(type, fields),
+        items: rows.map((row, index) => mapListRow(row, fields, accountInfo.byIndex[index], type)),
         total,
         page,
         pageSize,
         totalPages: Math.ceil(total / pageSize) || 0,
       });
+    } catch (error) {
+      return sendError(res, error, logger);
+    }
+  });
+
+  // 前台登录后立即调用：只做 Logto token 校验 + 用户 upsert，不读取任何评论内容。
+  // 让后台「用户管理」不再依赖用户先打开「我的评论」或提交内容才出现登录账号。
+  router.post('/content-user-sync', async (req, res) => {
+    try {
+      const token = requestLogtoToken(req);
+      if (!token) throw httpError(401, '请先登录');
+      let user;
+      try {
+        user = await resolveContentUserFromToken(database, env, token);
+      } catch (error) {
+        throw httpError(401, error.message || '登录状态无效');
+      }
+      return res.json({ ok: true });
     } catch (error) {
       return sendError(res, error, logger);
     }
@@ -402,7 +514,8 @@ export function registerContentV2Routes(router, { database, env, logger, service
       const accountField = pickAccountField(fields);
       if (!accountField) throw httpError(400, '该内容类型未配置 account 字段，无法查询我的内容');
       const { page, pageSize } = normalizePagination(body);
-      const domain = body.domain ? normalizeDomain(body.domain) : null;
+      const site = await resolveRequestSite(database, req, body);
+      const domain = site?.domain ? normalizeDomain(site.domain) : body.domain ? normalizeDomain(body.domain) : null;
       const channel = cleanString(body.channel, 128) || null;
       const slug = cleanString(body.slug, 255) || null;
       let base = database('content_entries')
@@ -410,7 +523,7 @@ export function registerContentV2Routes(router, { database, env, logger, service
         .whereRaw('data->>? = ?', [accountField.key, user.user_account]);
       if (domain) base = base.where('domain', domain);
       if (channel) base = base.where('channel_slug', channel);
-      if (slug) base = base.where('slug', slug);
+      if (slug) base = base.where('product_sku', slug);
       const countRow = await base.clone().count({ count: '*' }).first();
       const total = Number(countRow?.count ?? 0);
       const rows = await base
@@ -420,9 +533,8 @@ export function registerContentV2Routes(router, { database, env, logger, service
         .offset((page - 1) * pageSize);
       const accountInfo = await loadRowAccountInfo(database, rows, fields);
       return res.json({
-        type: publicType(type),
-        fields: readableFields(fields),
-        items: rows.map((row, index) => mapListRow(row, fields, accountInfo.byIndex[index])),
+        ...publicMeta(type, fields),
+        items: rows.map((row, index) => mapListRow(row, fields, accountInfo.byIndex[index], type)),
         total,
         page,
         pageSize,
@@ -455,9 +567,8 @@ export function registerContentV2Routes(router, { database, env, logger, service
       });
       const accountInfo = await loadRowAccountInfo(database, rows, fields);
       return res.json({
-        type: publicType(type),
-        fields: readableFields(fields),
-        items: rows.map((row, index) => mapListRow(row, fields, accountInfo.byIndex[index])),
+        ...publicMeta(type, fields),
+        items: rows.map((row, index) => mapListRow(row, fields, accountInfo.byIndex[index], type)),
         total,
         page,
         pageSize,
@@ -474,16 +585,15 @@ export function registerContentV2Routes(router, { database, env, logger, service
       const uuid = cleanString(body['content-uuid'], 64);
       if (!uuid) throw httpError(400, 'content-uuid 必填');
 
-      const row = await database('content_entries').where({ id: uuid }).first();
+      const row = await visibleStatus(database('content_entries').where({ id: uuid })).first();
       if (!row) throw httpError(404, '内容不存在');
       const type = await database('content_types').where({ id: row.type_id }).first();
       if (!type) throw httpError(404, '内容类型不存在');
       const fields = await loadFields(database, { id: row.type_id });
       const accountInfo = await loadRowAccountInfo(database, [row], fields);
       return res.json({
-        type: publicType(type),
-        fields: readableFields(fields),
-        ...mapDetailRow(row, fields, accountInfo.byIndex[0]),
+        ...publicDetailMeta(type, fields),
+        ...mapDetailRow(row, fields, accountInfo.byIndex[0], type),
       });
     } catch (error) {
       return sendError(res, error, logger);
@@ -503,7 +613,7 @@ export function registerContentV2Routes(router, { database, env, logger, service
       if (!type) throw httpError(404, '内容类型不存在');
       const fields = await loadFields(database, { id: row.type_id });
       const accountInfo = await loadRowAccountInfo(database, [row], fields);
-      const item = mapDetailRow(row, fields, accountInfo.byIndex[0]);
+      const item = mapPreviewRow(row, fields, accountInfo.byIndex[0]);
       return res.json({
         type: publicType(type),
         fields: readableFields(fields),
@@ -522,8 +632,9 @@ export function registerContentV2Routes(router, { database, env, logger, service
   router.post('/content-slots', async (req, res) => {
     try {
       const body = asObject(req.body);
+      const site = await resolveRequestSite(database, req, body);
       const siteKey =
-        cleanString(body.site, 64) || cleanString(env.DEFAULT_SITE_KEY, 64);
+        site?.key || cleanString(body.site, 64) || cleanString(env.DEFAULT_SITE_KEY, 64);
       if (!siteKey) throw httpError(400, 'site 必填');
       const scope = ['product', 'category', 'global'].includes(body.scope)
         ? body.scope
@@ -596,7 +707,7 @@ export function registerContentV2Routes(router, { database, env, logger, service
       if (!contentType.toLowerCase().startsWith('multipart/form-data')) {
         throw httpError(400, '需要 multipart/form-data');
       }
-      const file = await readSingleImage(req);
+      const file = await readSingleMedia(req);
       const filesService = new services.FilesService({
         schema: await getSchema(),
         accountability: null,
@@ -611,8 +722,6 @@ export function registerContentV2Routes(router, { database, env, logger, service
       return res.json({
         id,
         url: mediaUrlForFile(env, fileRow),
-        key: fileRow?.filename_disk ?? null,
-        storage,
       });
     } catch (error) {
       return sendError(res, error, logger);
@@ -626,7 +735,7 @@ export function registerContentV2Routes(router, { database, env, logger, service
       // 验证码（配置了 secret 才校验；先于登录，挡住无差别脚本）
       const settings = await getAppSettings(database);
       const captchaSecret = cleanString(
-        settings.captcha_secret_key || env.CONTENT_TURNSTILE_SECRET || '',
+        env.CONTENT_TURNSTILE_SECRET || settings.captcha_secret_key || '',
         255,
       );
       if (captchaSecret) {
@@ -651,7 +760,8 @@ export function registerContentV2Routes(router, { database, env, logger, service
         throw httpError(401, error.message || '登录状态无效');
       }
 
-      const domain = normalizeDomain(body.domain);
+      const site = await resolveRequestSite(database, req, body);
+      const domain = site?.domain ? normalizeDomain(site.domain) : normalizeDomain(body.domain);
       if (!domain) throw httpError(400, 'domain 必填');
       const channel = cleanString(body.channel, 128);
       if (!channel) throw httpError(400, 'channel 必填');
@@ -670,6 +780,26 @@ export function registerContentV2Routes(router, { database, env, logger, service
       if (parentUuid) {
         const parent = await database('content_entries').where({ id: parentUuid }).first();
         if (!parent) throw httpError(404, '父级内容不存在');
+      }
+
+      // 单评限制，由内容类型 settings.onePerUserProduct 控制。
+      // 在服务端强制校验，直接调用 API 也不能重复提交。
+      if (isOnePerUserProductEnabled(type.settings)) {
+        if (!accountField) {
+          throw httpError(400, '该内容类型未配置用户账号字段，无法执行单评限制');
+        }
+        let duplicateQuery = database('content_entries')
+          .where({ type_id: type.id, product_sku: slug })
+          .whereRaw('data->>? = ?', [accountField.key, user.user_account]);
+        if (site?.key) {
+          duplicateQuery = duplicateQuery.andWhere({ site_key: site.key });
+        } else if (domain) {
+          duplicateQuery = duplicateQuery.andWhere({ domain });
+        }
+        const existingEntry = await duplicateQuery.first('id');
+        if (existingEntry) {
+          throw httpError(409, '该产品你已经提交过，不能重复提交');
+        }
       }
 
       // 每账号每分钟上限（可配置，默认 3 次/分钟）
@@ -699,12 +829,12 @@ export function registerContentV2Routes(router, { database, env, logger, service
         checked.data[accountField.key] = user.user_account;
       }
 
-      const status = entryStatusFromSettings(asObject(type.settings), type);
-      const now = new Date().toISOString();
+      // 真实用户提交一律待审核；AI 任务在 content-ai-jobs 内直接发布。
+      const status = 'pending';
       const [created] = await database('content_entries')
         .insert({
           type_id: type.id,
-          site_key: null,
+          site_key: site?.key || null,
           channel_slug: channel,
           product_sku: slug, // 旧列兼容：老读路径按 product 过滤时也能命中
           locale: null,
@@ -714,10 +844,10 @@ export function registerContentV2Routes(router, { database, env, logger, service
           author_name: maskEmailForPublic(user.email) || maskAccountForPublic(user.user_account),
           author_avatar: user.avatar || null,
           status,
-          published_at: status === 'published' ? now : null,
+          published_at: null,
           publish_at: null,
           domain,
-          slug,
+          slug: randomUUID(),
           parent_uuid: parentUuid,
           content_slug: type.key,
           data: JSON.stringify(checked.data),
@@ -726,7 +856,10 @@ export function registerContentV2Routes(router, { database, env, logger, service
         .returning('*');
 
       const accountInfo = await loadRowAccountInfo(database, [created], fields);
-      return res.status(201).json(mapDetailRow(created, fields, accountInfo.byIndex[0]));
+      return res.status(201).json({
+        ...mapListRow(created, fields, accountInfo.byIndex[0], type),
+        updated_at: created.date_updated,
+      });
     } catch (error) {
       return sendError(res, error, logger);
     }

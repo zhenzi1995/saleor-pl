@@ -2,7 +2,7 @@
 	<div class="md-page">
 		<header class="md-head">
 			<h1 class="md-title">媒体库</h1>
-			<p class="md-sub">上传并管理图片素材；AI 任务的「媒体文件」字段会从这里随机抽取。</p>
+			<p class="md-sub">上传并管理图片/视频素材；AI 任务的「媒体文件」字段会从这里随机抽取。</p>
 		</header>
 
 		<div class="md-card">
@@ -14,30 +14,37 @@
 				</select>
 				<span class="md-grow" />
 				<span class="md-count">{{ items.length }} 个文件</span>
-				<input ref="fileInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="md-file" @change="onFile" />
+				<input ref="fileInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/ogg" class="md-file" @change="onFile" />
 				<button type="button" class="md-btn md-btn-primary" :disabled="uploading" @click="chooseFile">
-					{{ uploading ? '上传中…' : '＋ 上传图片' }}
+					{{ uploading ? '上传中…' : '＋ 上传素材' }}
 				</button>
 			</div>
-			<p class="md-hint">支持 jpg / png / webp / gif，单张最大 5MB；上传到当前选择的文件夹（未选则上传到根目录）。</p>
+			<p class="md-hint">支持 jpg / png / webp / gif 和 mp4 / webm / ogg；图片最大 5MB，视频最大 50MB；上传到当前选择的文件夹（未选则上传到根目录）。</p>
 
 			<div v-if="loading" class="md-empty">加载中…</div>
 			<div v-else-if="!items.length" class="md-empty">
 				<div class="md-empty-title">还没有图片</div>
-				<div class="md-empty-sub">点击右上角「上传图片」添加素材</div>
+				<div class="md-empty-sub">点击右上角「上传素材」添加素材</div>
 			</div>
 			<div v-else class="md-grid">
 				<article v-for="m in items" :key="m.id" class="md-item">
-					<a class="md-thumb" :href="m.url" target="_blank" rel="noreferrer">
+					<div v-if="m.type === 'video'" class="md-thumb md-video-thumb">
+						<video :src="m.url" controls preload="metadata" playsinline></video>
+					</div>
+					<a v-else class="md-thumb" :href="m.url" target="_blank" rel="noreferrer">
 						<img :src="m.url" :alt="m.title || 'media'" loading="lazy" />
 					</a>
 					<div class="md-meta">
-						<div class="md-name" :title="m.title || ''">{{ m.title || '未命名' }}</div>
+						<div class="md-name" :title="displayTitle(m.title)">{{ displayTitle(m.title) }}</div>
 						<div class="md-tags">
+							<span class="md-tag">{{ m.type === 'video' ? '视频' : '图片' }}</span>
 							<span class="md-tag">{{ m.folder }}</span>
 							<span class="md-muted">{{ fmtDate(m.date_created) }}</span>
 						</div>
-						<button type="button" class="md-copy" @click="copyUrl(m)">复制地址</button>
+						<div class="md-actions">
+							<button type="button" class="md-copy" @click="copyUrl(m)">复制地址</button>
+							<button type="button" class="md-copy md-danger" @click="removeMedia(m)">删除</button>
+						</div>
 					</div>
 				</article>
 			</div>
@@ -91,12 +98,15 @@ export default {
 			const file = event.target.files?.[0];
 			event.target.value = '';
 			if (!file) return;
-			if (!/^image\/(jpeg|png|webp|gif)$/.test(file.type)) {
-				alert('只支持 jpg / png / webp / gif 图片');
+			const isImage = /^image\/(jpeg|png|webp|gif)$/.test(file.type);
+			const isVideo = /^video\/(mp4|webm|ogg)$/.test(file.type);
+			if (!isImage && !isVideo) {
+				alert('只支持 jpg / png / webp / gif 图片或 mp4 / webm / ogg 视频');
 				return;
 			}
-			if (file.size > 5 * 1024 * 1024) {
-				alert('图片不能超过 5MB');
+			const maxBytes = isVideo ? 50 * 1024 * 1024 : 5 * 1024 * 1024;
+			if (file.size > maxBytes) {
+				alert(isVideo ? '视频不能超过 50MB' : '图片不能超过 5MB');
 				return;
 			}
 			this.uploading = true;
@@ -112,6 +122,23 @@ export default {
 				this.uploading = false;
 			}
 		},
+		async removeMedia(m) {
+			if (!m?.id) return;
+			try {
+				const impactRes = await this.api.get(`/public-api/content/admin/media/${m.id}/delete-impact`);
+				const impact = impactRes.data || {};
+				if (impact.blocked) {
+					alert(`不能删除：${(impact.reasons || []).join('；') || '仍被引用'}`);
+					return;
+				}
+				const label = this.displayTitle(m.title) || m.url;
+				if (!confirm(`删除媒体「${label}」？会同时删除直接关联的 Directus 文件，删除后不可恢复。`)) return;
+				await this.api.delete(`/public-api/content/admin/media/${m.id}`);
+				await this.reload();
+			} catch (error) {
+				alert(this.err(error));
+			}
+		},
 		async copyUrl(m) {
 			try {
 				await navigator.clipboard.writeText(m.url);
@@ -119,6 +146,21 @@ export default {
 			} catch {
 				alert(m.url);
 			}
+		},
+		displayTitle(value) {
+			const text = String(value || '').trim();
+			if (!text) return '未命名';
+			// 旧文件标题可能是 UTF-8 被按 latin1 解析后的乱码，显示时尝试还原。
+			if (/[ÃÂÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûüýþÿ]/.test(text)) {
+				try {
+					const bytes = Uint8Array.from(Array.from(text, (ch) => ch.charCodeAt(0) & 0xff));
+					const decoded = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+					if (decoded && !decoded.includes('\uFFFD')) return decoded;
+				} catch {
+					/* keep original */
+				}
+			}
+			return text;
 		},
 		fmtDate(v) {
 			if (!v) return '—';
@@ -163,7 +205,10 @@ export default {
 .md-tags { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 .md-tag { padding: 1px 7px; border-radius: 999px; font-size: 10.5px; border: 1px solid var(--theme--border-color); color: var(--theme--foreground-subdued); background: var(--theme--background-subdued); }
 .md-muted { font-size: 11px; color: var(--theme--foreground-subdued); }
-.md-copy { width: 100%; height: 28px; border-radius: 8px; border: 1px solid var(--theme--border-color); background: transparent; color: var(--theme--foreground-subdued); font-size: 12px; cursor: pointer; }
+.md-actions { display: flex; gap: 6px; }
+.md-copy { flex: 1; width: 100%; height: 28px; border-radius: 8px; border: 1px solid var(--theme--border-color); background: transparent; color: var(--theme--foreground-subdued); font-size: 12px; cursor: pointer; }
+.md-copy.md-danger:hover { color: #ef4444; border-color: rgba(239,68,68,.5); }
+.md-video-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
 .md-copy:hover { color: var(--theme--foreground); border-color: var(--theme--foreground-subdued); }
 .md-empty { padding: 50px 20px; text-align: center; color: var(--theme--foreground-subdued); }
 .md-empty-title { font-size: 15px; font-weight: 600; color: var(--theme--foreground); margin-bottom: 6px; }

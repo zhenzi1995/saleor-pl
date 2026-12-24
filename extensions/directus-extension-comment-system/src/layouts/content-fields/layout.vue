@@ -41,10 +41,24 @@
 							<h2 class="cf-card-title">{{ selected.label }}</h2>
 							<code class="cf-key lg">{{ selected.key }}</code>
 						</div>
-						<button type="button" class="cf-btn cf-btn-primary" :disabled="saving" @click="saveField">
-							{{ saving ? '保存中…' : '保存' }}
-						</button>
+						<div class="cf-card-actions">
+							<button type="button" class="cf-btn cf-btn-primary" :disabled="saving" @click="saveField">
+								{{ saving ? '保存中…' : '保存' }}
+							</button>
+							<button
+								type="button"
+								class="cf-btn cf-btn-danger"
+								:disabled="saving || deleting || deleteImpactLoading || !deleteImpact || deleteImpact.blocked"
+								:title="deleteImpact?.blocked ? (deleteImpact.reasons || []).join('；') : '删除内容字段'"
+								@click="removeField"
+							>
+								{{ deleting ? '删除中…' : '删除' }}
+							</button>
+						</div>
 					</div>
+					<p v-if="deleteImpact?.blocked" class="cf-delete-reason">
+						禁止删除：{{ (deleteImpact.reasons || []).join('；') }}
+					</p>
 
 					<div class="cf-form">
 						<label class="cf-field">
@@ -146,6 +160,9 @@ export default {
 		return {
 			fields: [],
 			selectedId: null,
+			deleteImpact: null,
+			deleteImpactLoading: false,
+			deleting: false,
 			search: '',
 			form: {
 				label: '',
@@ -201,6 +218,38 @@ export default {
 				optionsText: JSON.stringify(f.options || {}, null, 2),
 			};
 			this.savedNote = '';
+			this.deleteImpact = null;
+			void this.loadFieldImpact(f.id);
+		},
+		async loadFieldImpact(fieldId) {
+			this.deleteImpactLoading = true;
+			try {
+				const { data } = await this.api.get(`/public-api/content/admin/fields/${fieldId}/delete-impact`);
+				if (this.selectedId === fieldId) this.deleteImpact = data || null;
+			} catch {
+				if (this.selectedId === fieldId) this.deleteImpact = null;
+			} finally {
+				this.deleteImpactLoading = false;
+			}
+		},
+		async removeField() {
+			if (!this.selected || !this.deleteImpact || this.deleteImpact.blocked) return;
+			const label = `${this.selected.label || ''} (${this.selected.key || ''})`;
+			const counts = this.deleteImpact.counts || {};
+			const message = `删除字段「${label}」？\n` +
+				`绑定数：${counts.bindings || 0}，包含该字段的内容：${counts.contentValues || 0}。删除后不可恢复。`;
+			if (!confirm(message)) return;
+			this.deleting = true;
+			try {
+				await this.api.delete(`/public-api/content/admin/fields/${this.selected.id}`);
+				this.selectedId = null;
+				this.deleteImpact = null;
+				await this.loadAll();
+			} catch (error) {
+				alert(this.err(error));
+			} finally {
+				this.deleting = false;
+			}
 		},
 		parseOptions(text) {
 			const t = String(text || '').trim();
@@ -319,6 +368,11 @@ export default {
 .cf-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
 .cf-card-title-wrap { min-width: 0; }
 .cf-card-title { margin: 0; font-size: 17px; font-weight: 650; }
+.cf-card-actions { display: flex; align-items: center; gap: 8px; }
+.cf-btn-danger { border-color: rgba(239,68,68,.45); color: #ef4444; }
+.cf-btn-danger:hover:not(:disabled) { border-color: #ef4444; background: rgba(239,68,68,.08); }
+.cf-btn:disabled { opacity: .45; cursor: not-allowed; }
+.cf-delete-reason { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: rgba(239,68,68,.08); color: #fca5a5; font-size: 12px; line-height: 1.5; }
 .cf-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .cf-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .cf-label { font-size: 12px; font-weight: 600; color: var(--theme--foreground-subdued); }

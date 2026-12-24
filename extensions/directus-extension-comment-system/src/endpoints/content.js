@@ -8,8 +8,18 @@ import { bootstrapContentEngine } from '../lib/content-bootstrap.js';
 import { getSite } from '../lib/content-store.js';
 import { ContentError } from '../lib/content-error.js';
 import { canSignPreview, signPreviewToken } from '../lib/content-preview.js';
-import { mediaUrlForFile } from '../lib/media.js';
-import { readSingleImage } from '../lib/image-upload.js';
+import { getUploadStorage, mediaUrlForFile } from '../lib/media.js';
+import { readSingleMedia } from '../lib/image-upload.js';
+import {
+  contentTypeDeletionImpact,
+  deleteContentField,
+  deleteContentSite,
+  deleteContentType,
+  fieldDeletionImpact,
+  mediaDeletionImpact,
+  resolveMediaDirectusFile,
+  siteDeletionImpact,
+} from '../lib/content-admin-delete.js';
 import {
   deleteTextAsset,
   insertMediaFile,
@@ -38,6 +48,12 @@ function sendError(res, error, logger) {
   }
   logger?.error?.(error);
   return res.status(500).json({ error: error.message || '服务器错误' });
+}
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+function isUuid(value) {
+  return UUID_RE.test(String(value || ''));
 }
 
 function parseSite(req, env) {
@@ -118,8 +134,8 @@ export function registerContentRoutes(router, { database, env, logger, services,
       }
       const siteKey = parseSite(req, env);
       const folder = cleanString(req.query?.folder || req.headers['x-media-folder'], 255) || '/';
-      const file = await readSingleImage(req);
-      const storage = cleanString(env.MEDIA_STORAGE || 'local', 32);
+      const file = await readSingleMedia(req);
+      const storage = getUploadStorage(env);
       const filesService = new services.FilesService({
         schema: await getSchema(),
         accountability: null,
@@ -133,7 +149,8 @@ export function registerContentRoutes(router, { database, env, logger, services,
       const url = mediaUrlForFile(env, fileRow);
       const item = await insertMediaFile(database, {
         url,
-        type: 'image',
+        fileId: id,
+        type: String(file.mimeType || '').startsWith('video/') ? 'video' : 'image',
         title: file.filename,
         folder,
         siteKey,
@@ -141,10 +158,126 @@ export function registerContentRoutes(router, { database, env, logger, services,
       return res.status(201).json({
         id,
         url,
-        key: fileRow?.filename_disk ?? null,
         folder: item?.folder || folder,
         item,
       });
+    } catch (error) {
+      return sendError(res, error, logger);
+    }
+  });
+
+  // 管理员删除：类型/字段/媒体/站点。有内容禁止删除，无强制删除。
+  router.get('/content/admin/types/:id/delete-impact', async (req, res) => {
+    if (!req.accountability?.admin) return res.status(403).json({ error: '需要 Directus 管理员权限' });
+    try {
+      if (!isUuid(req.params.id)) throw httpError(400, '内容类型 ID 不合法');
+      const impact = await contentTypeDeletionImpact(database, req.params.id);
+      if (!impact) throw httpError(404, '内容类型不存在');
+      return res.json(impact);
+    } catch (error) {
+      return sendError(res, error, logger);
+    }
+  });
+
+  router.delete('/content/admin/types/:id', async (req, res) => {
+    if (!req.accountability?.admin) return res.status(403).json({ error: '需要 Directus 管理员权限' });
+    try {
+      if (!isUuid(req.params.id)) throw httpError(400, '内容类型 ID 不合法');
+      const impact = await contentTypeDeletionImpact(database, req.params.id);
+      if (!impact) throw httpError(404, '内容类型不存在');
+      if (impact.blocked) return res.status(409).json({ error: impact.reasons.join('；'), impact });
+      await deleteContentType(database, req.params.id);
+      return res.json({ ok: true });
+    } catch (error) {
+      return sendError(res, error, logger);
+    }
+  });
+
+  router.get('/content/admin/fields/:id/delete-impact', async (req, res) => {
+    if (!req.accountability?.admin) return res.status(403).json({ error: '需要 Directus 管理员权限' });
+    try {
+      if (!isUuid(req.params.id)) throw httpError(400, '内容字段 ID 不合法');
+      const impact = await fieldDeletionImpact(database, req.params.id);
+      if (!impact) throw httpError(404, '内容字段不存在');
+      return res.json(impact);
+    } catch (error) {
+      return sendError(res, error, logger);
+    }
+  });
+
+  router.delete('/content/admin/fields/:id', async (req, res) => {
+    if (!req.accountability?.admin) return res.status(403).json({ error: '需要 Directus 管理员权限' });
+    try {
+      if (!isUuid(req.params.id)) throw httpError(400, '内容字段 ID 不合法');
+      const impact = await fieldDeletionImpact(database, req.params.id);
+      if (!impact) throw httpError(404, '内容字段不存在');
+      if (impact.blocked) return res.status(409).json({ error: impact.reasons.join('；'), impact });
+      await deleteContentField(database, req.params.id);
+      return res.json({ ok: true });
+    } catch (error) {
+      return sendError(res, error, logger);
+    }
+  });
+
+  router.get('/content/admin/sites/:id/delete-impact', async (req, res) => {
+    if (!req.accountability?.admin) return res.status(403).json({ error: '需要 Directus 管理员权限' });
+    try {
+      if (!isUuid(req.params.id)) throw httpError(400, '站点 ID 不合法');
+      const impact = await siteDeletionImpact(database, env, req.params.id);
+      if (!impact) throw httpError(404, '站点不存在');
+      return res.json(impact);
+    } catch (error) {
+      return sendError(res, error, logger);
+    }
+  });
+
+  router.delete('/content/admin/sites/:id', async (req, res) => {
+    if (!req.accountability?.admin) return res.status(403).json({ error: '需要 Directus 管理员权限' });
+    try {
+      if (!isUuid(req.params.id)) throw httpError(400, '站点 ID 不合法');
+      const impact = await siteDeletionImpact(database, env, req.params.id);
+      if (!impact) throw httpError(404, '站点不存在');
+      if (impact.blocked) return res.status(409).json({ error: impact.reasons.join('；'), impact });
+      await deleteContentSite(database, env, req.params.id);
+      return res.json({ ok: true });
+    } catch (error) {
+      return sendError(res, error, logger);
+    }
+  });
+
+  router.get('/content/admin/media/:id/delete-impact', async (req, res) => {
+    if (!req.accountability?.admin) return res.status(403).json({ error: '需要 Directus 管理员权限' });
+    try {
+      if (!isUuid(req.params.id)) throw httpError(400, '媒体 ID 不合法');
+      const impact = await mediaDeletionImpact(database, req.params.id);
+      if (!impact) throw httpError(404, '媒体不存在');
+      return res.json(impact);
+    } catch (error) {
+      return sendError(res, error, logger);
+    }
+  });
+
+  router.delete('/content/admin/media/:id', async (req, res) => {
+    if (!req.accountability?.admin) return res.status(403).json({ error: '需要 Directus 管理员权限' });
+    try {
+      if (!isUuid(req.params.id)) throw httpError(400, '媒体 ID 不合法');
+      const impact = await mediaDeletionImpact(database, req.params.id);
+      if (!impact) throw httpError(404, '媒体不存在');
+      if (impact.blocked) return res.status(409).json({ error: impact.reasons.join('；'), impact });
+      const mediaRow = await database('media_files').where({ id: req.params.id }).first();
+      const file = await resolveMediaDirectusFile(database, mediaRow);
+      if (file) {
+        if (!services?.FilesService || !getSchema) {
+          return res.status(503).json({ error: 'Directus FilesService 不可用' });
+        }
+        const filesService = new services.FilesService({
+          schema: await getSchema(),
+          accountability: null,
+        });
+        await filesService.deleteOne(file.id);
+      }
+      await database('media_files').where({ id: req.params.id }).del();
+      return res.json({ ok: true, fileDeleted: Boolean(file) });
     } catch (error) {
       return sendError(res, error, logger);
     }
@@ -231,11 +364,11 @@ export function registerContentRoutes(router, { database, env, logger, services,
     }
   });
 
-  // AI 工作流（不绑站/渠：靠任务上的数据接口拉产品）
+  // AI 工作流（必须选站点；以站点 domain 为准，数据接口只提供商品）
   router.get('/content/admin/ai-jobs', async (req, res) => {
     if (!req.accountability?.admin) return res.status(403).json({ error: '需要 Directus 管理员权限' });
     try {
-      return res.json({ items: await listAiJobs(database, {}) });
+      return res.json({ items: await listAiJobs(database) });
     } catch (error) {
       return sendError(res, error, logger);
     }
@@ -249,17 +382,7 @@ export function registerContentRoutes(router, { database, env, logger, services,
         typeId: req.body?.typeId || req.body?.type_id,
         enabled: Boolean(req.body?.enabled),
         fieldConfig: req.body?.fieldConfig || req.body?.field_config,
-        productSource: req.body?.productSource || req.body?.product_source,
-        dataApiUrl: req.body?.dataApiUrl ?? req.body?.data_api_url,
-        dataApiPassword: req.body?.dataApiPassword ?? req.body?.data_api_password,
-        sampleCount:
-          req.body?.sampleCount ??
-          req.body?.sample_count ??
-          req.body?.count ??
-          req.body?.productSource?.count,
-        scheduleCron: req.body?.scheduleCron || req.body?.schedule_cron,
-        dailyLimit: req.body?.dailyLimit || req.body?.daily_limit,
-        autoPublish: Boolean(req.body?.autoPublish ?? req.body?.auto_publish),
+        scheduleTime: req.body?.scheduleTime ?? req.body?.schedule_time ?? null,
       });
       return res.status(201).json({ item });
     } catch (error) {
@@ -275,8 +398,6 @@ export function registerContentRoutes(router, { database, env, logger, services,
     try {
       const existing = await getAiJob(database, req.params.id);
       if (!existing) return res.status(404).json({ error: '任务不存在' });
-      const passwordRaw =
-        req.body?.dataApiPassword ?? req.body?.data_api_password;
       const item = await upsertAiJob(database, env, {
         id: existing.id,
         name: req.body?.name ?? existing.name,
@@ -284,25 +405,8 @@ export function registerContentRoutes(router, { database, env, logger, services,
         enabled:
           typeof req.body?.enabled === 'boolean' ? req.body.enabled : existing.enabled,
         fieldConfig: req.body?.fieldConfig || req.body?.field_config || existing.fieldConfig,
-        productSource:
-          req.body?.productSource || req.body?.product_source || existing.productSource,
-        dataApiUrl:
-          req.body?.dataApiUrl ??
-          req.body?.data_api_url ??
-          existing.dataApiUrl,
-        // undefined = 不改密码；字符串（含空）= 更新
-        dataApiPassword: passwordRaw === undefined ? undefined : String(passwordRaw),
-        sampleCount:
-          req.body?.sampleCount ??
-          req.body?.sample_count ??
-          req.body?.count ??
-          existing.sampleCount,
-        scheduleCron:
-          req.body?.scheduleCron ?? req.body?.schedule_cron ?? existing.scheduleCron,
-        dailyLimit:
-          req.body?.dailyLimit ?? req.body?.daily_limit ?? existing.dailyLimit,
-        autoPublish:
-          req.body?.autoPublish ?? req.body?.auto_publish ?? existing.autoPublish,
+        scheduleTime:
+          req.body?.scheduleTime ?? req.body?.schedule_time ?? existing.scheduleTime ?? null,
       });
       return res.json({ item });
     } catch (error) {
@@ -348,10 +452,16 @@ export function registerContentRoutes(router, { database, env, logger, services,
 
       // 后台跑：立刻返回，前端轮询列表里的「上次结果」看进度
       runAiJob(database, env, job.id, { force, logger }).catch(async (error) => {
+        const message = String(error?.message || error).slice(0, 1000);
         logger?.error?.(error, `AI 工作流手动运行失败：${job.name}`);
         await database('content_ai_jobs')
           .where({ id: job.id })
-          .update({ last_error: String(error?.message || error).slice(0, 1000) })
+          .update({ last_error: message })
+          .catch(() => {});
+        await database('content_ai_runs')
+          .where({ job_id: job.id, status: 'running' })
+          .where('started_at', '>', database.raw("NOW() - INTERVAL '30 minutes'"))
+          .update({ status: 'failed', error: message, finished_at: database.fn.now() })
           .catch(() => {});
       });
       return res.status(202).json({ ok: true, started: true, jobId: job.id, name: job.name });

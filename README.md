@@ -80,6 +80,7 @@ POST /public-api/content-stats         # 评分统计（整体或按 slug 批量
 POST /public-api/content-slots         # 产品/分类/全局内容位
 POST /public-api/content-uuid-list     # 按内容 ID 读取
 POST /public-api/content-user-list     # 按账号读取
+POST /public-api/content-user-sync     # 登录后同步用户档案（Logto token）
 POST /public-api/content-my-list       # 我的内容（Logto token 决定账号）
 POST /public-api/content-detail        # 读取详情
 POST /public-api/content-like          # 点赞/取消点赞

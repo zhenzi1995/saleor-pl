@@ -13,60 +13,114 @@ async function getJwks(jwksUrl) {
   return jwksCache;
 }
 
+function isCompactJwt(token) {
+  return typeof token === 'string' && token.split('.').length === 3;
+}
+
+async function fetchOidcUserInfo(userInfoUrl, token) {
+  if (!userInfoUrl) return null;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 10000);
+  try {
+    const res = await fetch(userInfoUrl, {
+      headers: { Authorization: `Bearer ${token}` },
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      console.warn('[oidc] UserInfo 校验失败，status=', res.status, 'url=', userInfoUrl);
+      return null;
+    }
+    const info = await res.json();
+    return info && typeof info === 'object' ? info : null;
+  } catch (error) {
+    console.warn('[oidc] UserInfo 请求失败，url=', userInfoUrl, 'error=', error?.message || String(error));
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function sameOrigin(a, b) {
+  try {
+    return new URL(a).origin === new URL(b).origin;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * 选择 UserInfo 地址。OIDC 配置里可能残留 .env 示例占位符（your-tenant.logto.app），
+ * 这时优先使用真实 issuer 推出的 Logto 标准地址 `${issuer}/me`，避免校验 opaque token 时打到假域名。
+ */
+function resolveUserInfoUrl(settings, env, issuer) {
+  const configured = [settings.oidc_userinfo_url, env.OIDC_USERINFO_URL]
+    .map((value) => String(value || '').trim())
+    .filter(Boolean);
+  const derived = issuer ? `${issuer.replace(/\/+$/, '')}/me` : '';
+  if (!issuer) return configured[0] || '';
+  const matching = configured.find((url) => sameOrigin(url, issuer));
+  return matching || derived || configured[0] || '';
+}
+
 /**
  * 验签 Logto token 并取用户信息。
- * clientId 配置后（OIDC_CLIENT_ID / app_settings.oidc_client_id）校验 client_id/aud，
- * 仅在显式不匹配时拒绝（某些 token 不带该 claim 时放行，保证不误伤）。
+ *
+ * Logto 在没带 resource 时发的 access token 是 opaque token，不能拿 JWKS 做 JWT 验签；
+ * 这类 token 使用 OIDC UserInfo 端点校验并取用户资料。带三段式 JWT 的 token 仍走 JWKS，
+ * clientId 配置后（OIDC_CLIENT_ID / app_settings.oidc_client_id）校验 client_id/aud。
  */
 async function verifyLogtoToken(database, env, token) {
   const settings = await getAppSettings(database);
   const jwksUrl = settings.oidc_jwks_url || env.OIDC_JWKS_URL || '';
-  const userInfoUrl = settings.oidc_userinfo_url || env.OIDC_USERINFO_URL || '';
   const issuer = settings.oidc_issuer || env.OIDC_ISSUER || undefined;
+  const userInfoUrl = resolveUserInfoUrl(settings, env, issuer);
   const clientId = (settings.oidc_client_id || env.OIDC_CLIENT_ID || '').trim();
+  const compactJwt = isCompactJwt(token);
 
-  const jwks = await getJwks(jwksUrl);
-  const { payload } = await jwtVerify(token, jwks, { issuer });
+  let claims = null;
+  if (compactJwt) {
+    const jwks = await getJwks(jwksUrl);
+    const { payload } = await jwtVerify(token, jwks, { issuer });
 
-  if (clientId) {
-    const tokenClient = payload.client_id || payload.aud;
-    if (tokenClient && tokenClient !== clientId) {
-      throw new Error('Token 不属于本站应用');
-    }
-  }
-
-  let email = payload.email;
-  let sub = payload.sub;
-  let username = payload.username || payload.preferred_username || '';
-  let name = payload.name || '';
-  let avatar = payload.picture || '';
-
-  if (userInfoUrl) {
-    try {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 10000);
-      try {
-        const res = await fetch(userInfoUrl, {
-          headers: { Authorization: `Bearer ${token}` },
-          signal: controller.signal,
-        });
-        if (res.ok) {
-          const info = await res.json();
-          email = info.email ?? email;
-          sub = info.sub ?? sub;
-          username = info.username ?? info.preferred_username ?? username;
-          name = info.name ?? name;
-          avatar = info.picture ?? avatar;
-        }
-      } finally {
-        clearTimeout(timer);
+    if (clientId) {
+      const tokenClient = payload.client_id || payload.aud;
+      if (tokenClient && tokenClient !== clientId) {
+        throw new Error('Token 不属于本站应用');
       }
-    } catch {
-      // userinfo 失败/超时：沿用 token 声明
     }
+
+    claims = {
+      email: payload.email,
+      sub: payload.sub,
+      username: payload.username || payload.preferred_username || '',
+      name: payload.name || '',
+      avatar: payload.picture || '',
+    };
+  } else if (!userInfoUrl) {
+    throw new Error('登录凭证需要 OIDC UserInfo URL 才能校验');
   }
 
-  return { email, sub, username, name, avatar };
+  const info = await fetchOidcUserInfo(userInfoUrl, token);
+
+  if (!compactJwt) {
+    if (!info) throw new Error('登录状态无效');
+    if (!info.sub) throw new Error('UserInfo 未返回用户标识');
+    return {
+      email: info.email,
+      sub: info.sub,
+      username: info.username || info.preferred_username || '',
+      name: info.name || '',
+      avatar: info.picture || '',
+    };
+  }
+
+  return {
+    email: info?.email ?? claims.email,
+    sub: info?.sub ?? claims.sub,
+    username: info?.username ?? info?.preferred_username ?? claims.username,
+    name: info?.name ?? claims.name,
+    avatar: info?.picture ?? claims.avatar,
+  };
 }
 
 export async function resolveUserFromToken(database, env, token) {

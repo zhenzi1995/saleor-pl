@@ -121,6 +121,13 @@ export async function ensureContentSchema(database) {
   `);
 
   await database.raw(`
+    CREATE TABLE IF NOT EXISTS content_engine_migrations (
+      name VARCHAR(128) PRIMARY KEY,
+      applied_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )
+  `);
+
+  await database.raw(`
     CREATE TABLE IF NOT EXISTS content_entries (
       id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
       type_id UUID NOT NULL REFERENCES content_types(id) ON DELETE CASCADE,
@@ -169,6 +176,34 @@ export async function ensureContentSchema(database) {
   await database.raw(`
     CREATE INDEX IF NOT EXISTS content_entries_v2_parent_idx
       ON content_entries (parent_uuid, content_slug, date_created DESC)
+  `);
+  // 条目 slug 是系统生成的随机 UUID；页面定位改为 product_sku（页面 Slug）。
+  await database.raw(`
+    ALTER TABLE content_entries
+      ALTER COLUMN slug SET DEFAULT gen_random_uuid()::text
+  `);
+  await database.raw(`
+    CREATE INDEX IF NOT EXISTS content_entries_v2_page_idx
+      ON content_entries (domain, channel_slug, product_sku, content_slug, status, date_created DESC)
+  `);
+  await database.raw(`
+    CREATE OR REPLACE FUNCTION content_entries_slug_uuid()
+    RETURNS trigger AS $$
+    BEGIN
+      IF NEW.slug IS NULL OR btrim(NEW.slug) = '' THEN
+        NEW.slug := gen_random_uuid()::text;
+      END IF;
+      RETURN NEW;
+    END;
+    $$ LANGUAGE plpgsql
+  `);
+  await database.raw(`
+    DROP TRIGGER IF EXISTS content_entries_slug_uuid_trg ON content_entries
+  `);
+  await database.raw(`
+    CREATE TRIGGER content_entries_slug_uuid_trg
+      BEFORE INSERT ON content_entries
+      FOR EACH ROW EXECUTE FUNCTION content_entries_slug_uuid()
   `);
   // 内容提交限流：按账号全局固定窗口，多进程/重启共享；不再使用进程内 Map。
   await database.raw(`
@@ -260,15 +295,55 @@ export async function ensureContentSchema(database) {
       target_id VARCHAR(255),
       type_id UUID NOT NULL REFERENCES content_types(id) ON DELETE CASCADE,
       label VARCHAR(255),
+      label_i18n JSONB NOT NULL DEFAULT '{}'::jsonb,
       position INTEGER NOT NULL DEFAULT 0,
       display_mode VARCHAR(16) NOT NULL DEFAULT 'tab',
       enabled BOOLEAN NOT NULL DEFAULT TRUE
     )
   `);
   await database.raw(`
+    ALTER TABLE content_slots
+      ADD COLUMN IF NOT EXISTS label_i18n JSONB NOT NULL DEFAULT '{}'::jsonb
+  `);
+  await database.raw(`
     CREATE UNIQUE INDEX IF NOT EXISTS content_slots_unique_idx
       ON content_slots (site_key, scope, COALESCE(target_id, ''), type_id)
   `);
+
+  // 老数据迁移：问答内容位以前只有一个中文 label；给已有行补一份多语言标题。
+  // 之后的新站点/新类型直接从后台上传 label_i18n，不再依赖前端硬编码翻译。
+  const qaType = await database('content_types').where({ key: 'product_qa' }).first('id');
+  if (qaType) {
+    const qaLabels = {
+      en: 'Questions & Answers',
+      ja: 'よくある質問',
+      sl: 'Vprašanja in odgovori',
+      sk: 'Otázky a odpovede',
+      cs: 'Otázky a odpovědi',
+      pl: 'Pytania i odpowiedzi',
+      hu: 'Kérdések és válaszok',
+      hr: 'Pitanja i odgovori',
+      ro: 'Întrebări și răspunsuri',
+      bg: 'Въпроси и отговори',
+      de: 'Fragen und Antworten',
+      fr: 'Questions et réponses',
+      es: 'Preguntas y respuestas',
+      it: 'Domande e risposte',
+      pt: 'Perguntas e respostas',
+    };
+    const qaSlots = await database('content_slots')
+      .where({ type_id: qaType.id })
+      .select('id', 'label_i18n');
+    for (const slot of qaSlots) {
+      const existing = slot.label_i18n && typeof slot.label_i18n === 'object' && !Array.isArray(slot.label_i18n)
+        ? slot.label_i18n
+        : {};
+      const merged = { ...qaLabels, ...existing };
+      if (Object.keys(merged).length !== Object.keys(existing).length) {
+        await database('content_slots').where({ id: slot.id }).update({ label_i18n: merged });
+      }
+    }
+  }
 
   await database.raw(`
     CREATE INDEX IF NOT EXISTS content_entries_type_site_date_idx
@@ -300,7 +375,7 @@ export async function ensureContentSchema(database) {
       ON content_entries (site_key, type_id, published_at DESC)
   `);
 
-  // Saleor 商品展示信息；Phase 1 先留列，后续 saleor-sync 填
+  // 旧 Saleor 商品同步已移除；历史列继续保留兼容
   await database.raw(
     `ALTER TABLE content_fields ADD COLUMN IF NOT EXISTS enabled BOOLEAN NOT NULL DEFAULT TRUE`,
   );
@@ -323,9 +398,16 @@ export async function ensureContentSchema(database) {
   await database.raw(
     `ALTER TABLE media_files ADD COLUMN IF NOT EXISTS site_key VARCHAR(64)`,
   );
+  await database.raw(
+    `ALTER TABLE media_files ADD COLUMN IF NOT EXISTS file_id UUID`,
+  );
   await database.raw(`
     CREATE INDEX IF NOT EXISTS media_files_folder_idx
       ON media_files (site_key, folder, date_created DESC)
+  `);
+  await database.raw(`
+    CREATE INDEX IF NOT EXISTS media_files_file_id_idx
+      ON media_files (file_id)
   `);
 
   await database.raw(`
@@ -368,6 +450,7 @@ export async function ensureContentSchema(database) {
       data_api_password TEXT,
       sample_count INTEGER NOT NULL DEFAULT 5,
       schedule_cron VARCHAR(64),
+      schedule_time VARCHAR(5),
       daily_limit INTEGER NOT NULL DEFAULT 50,
       last_run_at TIMESTAMPTZ,
       last_error TEXT,
@@ -378,6 +461,10 @@ export async function ensureContentSchema(database) {
   await database.raw(`
     ALTER TABLE content_ai_jobs
       ADD COLUMN IF NOT EXISTS daily_limit INTEGER NOT NULL DEFAULT 50
+  `);
+  await database.raw(`
+    ALTER TABLE content_ai_jobs
+      ADD COLUMN IF NOT EXISTS schedule_time VARCHAR(5)
   `);
   // AI 任务生成后是否直接发布（默认草稿）
   await database.raw(`
@@ -446,16 +533,6 @@ const REVIEW_FIELDS = [
     options: {},
   },
   {
-    key: 'created_at',
-    label: '时间',
-    field_type: 'datetime',
-    required: false,
-    position: 2,
-    ai_enabled: false,
-    is_system: true,
-    options: {},
-  },
-  {
     key: 'rating',
     label: '评分',
     field_type: 'rating',
@@ -512,6 +589,212 @@ const SUMMARY_FIELDS = [
     },
   },
 ];
+
+// 社区内容类型：用户问答、用户长评测、全站使用教程。
+// 新字段统一用独立 key + AI 关闭，避免复用评论/摘要字段时继承 AI 允许标记。
+const COMMUNITY_FIELD_DEFS = {
+  question: {
+    key: 'question',
+    label: '问题',
+    field_type: 'text',
+    required: true,
+    position: 2,
+    ai_enabled: false,
+    is_system: false,
+    options: { maxLength: 500 },
+  },
+  answer: {
+    key: 'answer',
+    label: '回答',
+    field_type: 'textarea',
+    required: true,
+    position: 3,
+    ai_enabled: false,
+    is_system: false,
+    options: { maxLength: 5000 },
+  },
+  evaluation_title: {
+    key: 'evaluation_title',
+    label: '评测标题',
+    field_type: 'text',
+    required: true,
+    position: 2,
+    ai_enabled: false,
+    is_system: false,
+    options: { maxLength: 180 },
+  },
+  evaluation_rating: {
+    key: 'evaluation_rating',
+    label: '评测评分',
+    field_type: 'rating',
+    required: true,
+    position: 3,
+    ai_enabled: false,
+    is_system: false,
+    options: { min: 1, max: 10 },
+  },
+  evaluation_content: {
+    key: 'evaluation_content',
+    label: '评测正文',
+    field_type: 'rich_text',
+    required: true,
+    position: 4,
+    ai_enabled: false,
+    is_system: false,
+    options: { maxLength: 10000, allowHtml: false },
+  },
+  evaluation_pros: {
+    key: 'evaluation_pros',
+    label: '优点',
+    field_type: 'textarea',
+    required: false,
+    position: 5,
+    ai_enabled: false,
+    is_system: false,
+    options: { maxLength: 2000 },
+  },
+  evaluation_cons: {
+    key: 'evaluation_cons',
+    label: '缺点',
+    field_type: 'textarea',
+    required: false,
+    position: 6,
+    ai_enabled: false,
+    is_system: false,
+    options: { maxLength: 2000 },
+  },
+  evaluation_media: {
+    key: 'evaluation_media',
+    label: '评测图片/视频',
+    field_type: 'media_list',
+    required: false,
+    position: 7,
+    ai_enabled: false,
+    is_system: false,
+    options: { maxItems: 6 },
+  },
+  tutorial_title: {
+    key: 'tutorial_title',
+    label: '教程标题',
+    field_type: 'text',
+    required: true,
+    position: 2,
+    ai_enabled: false,
+    is_system: false,
+    options: { maxLength: 180 },
+  },
+  tutorial_content: {
+    key: 'tutorial_content',
+    label: '教程正文',
+    field_type: 'rich_text',
+    required: true,
+    position: 3,
+    ai_enabled: false,
+    is_system: false,
+    options: { maxLength: 20000, allowHtml: false },
+  },
+  tutorial_media: {
+    key: 'tutorial_media',
+    label: '教程图片/视频',
+    field_type: 'media_list',
+    required: false,
+    position: 4,
+    ai_enabled: false,
+    is_system: false,
+    options: { maxItems: 10 },
+  },
+};
+
+const COMMUNITY_TYPE_DEFS = [
+  {
+    key: 'product_qa',
+    name: '产品问答',
+    scope: 'product',
+    renderer: 'faq_list',
+    fields: ['question', 'answer'],
+    legacyKeys: [],
+    slot: { label: '产品问答', position: 10, i18n: 'qa' },
+  },
+  {
+    key: 'product_evaluation',
+    name: '产品评测',
+    scope: 'product',
+    renderer: 'rich_text',
+    fields: [
+      'evaluation_title',
+      'evaluation_rating',
+      'evaluation_content',
+      'evaluation_pros',
+      'evaluation_cons',
+      'evaluation_media',
+    ],
+    legacyKeys: ['summaries', 'media'],
+    slot: { label: '产品评测', position: 20, i18n: 'evaluation' },
+  },
+  {
+    key: 'usage_tutorial',
+    name: '使用教程',
+    scope: 'global',
+    renderer: 'rich_text',
+    fields: ['tutorial_title', 'tutorial_content', 'tutorial_media'],
+    legacyKeys: ['media'],
+    slot: { label: '使用教程', position: 20, i18n: 'tutorial' },
+  },
+];
+
+const COMMUNITY_SLOT_LABELS = {
+  qa: {
+    bg: 'Въпроси и отговори',
+    cs: 'Otázky a odpovědi',
+    de: 'Fragen und Antworten',
+    en: 'Questions & Answers',
+    es: 'Preguntas y respuestas',
+    fr: 'Questions et réponses',
+    hr: 'Pitanja i odgovori',
+    hu: 'Kérdések és válaszok',
+    it: 'Domande e risposte',
+    ja: 'よくある質問',
+    pl: 'Pytania i odpowiedzi',
+    pt: 'Perguntas e respostas',
+    ro: 'Întrebări și răspunsuri',
+    sk: 'Otázky a odpovede',
+    sl: 'Vprašanja in odgovori',
+  },
+  evaluation: {
+    bg: 'Оценки на продукти',
+    cs: 'Hodnocení produktů',
+    de: 'Produktbewertungen',
+    en: 'Product Reviews',
+    es: 'Evaluaciones de productos',
+    fr: 'Évaluations de produits',
+    hr: 'Recenzije proizvoda',
+    hu: 'Termékértékelések',
+    it: 'Recensioni dei prodotti',
+    ja: '製品レビュー',
+    pl: 'Recenzje produktów',
+    pt: 'Avaliações de produtos',
+    ro: 'Evaluări de produse',
+    sk: 'Hodnotenia produktov',
+    sl: 'Ocene izdelkov',
+  },
+  tutorial: {
+    bg: 'Ръководство за употреба',
+    cs: 'Návod k použití',
+    de: 'Gebrauchsanleitung',
+    en: 'Usage Guide',
+    es: 'Guía de uso',
+    fr: "Guide d'utilisation",
+    hr: 'Upute za korištenje',
+    hu: 'Használati útmutató',
+    it: "Guida all'uso",
+    ja: '使用ガイド',
+    pl: 'Instrukcja obsługi',
+    pt: 'Guia de uso',
+    ro: 'Ghid de utilizare',
+    sk: 'Návod na použitie',
+    sl: 'Navodila za uporabo',
+  },
+};
 
 const MERCHANT_FIELDS = [
   { key: 'legal_name', label: '法定主体名称', field_type: 'text', required: true, position: 1 },
@@ -863,6 +1146,321 @@ async function ensureProductSlot(database, { siteKey, typeId, label = '评论', 
   return inserted[0];
 }
 
+function parseTypeSettings(value) {
+  if (value && typeof value === 'object' && !Array.isArray(value)) return { ...value };
+  if (typeof value === 'string') {
+    try {
+      const parsed = JSON.parse(value || '{}');
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+    } catch {
+      return {};
+    }
+  }
+  return {};
+}
+
+/** 全局字段：新字段 type_id 留空，旧字段按 key 复用。 */
+async function ensureCommunityField(database, def) {
+  let field = await database('content_fields')
+    .where({ key: def.key })
+    .orderByRaw('CASE WHEN type_id IS NULL THEN 0 ELSE 1 END')
+    .orderBy('date_created', 'asc')
+    .first();
+  if (!field) {
+    const inserted = await database('content_fields')
+      .insert({
+        type_id: null,
+        key: def.key,
+        label: def.label,
+        field_type: def.field_type,
+        required: Boolean(def.required),
+        position: 0,
+        ai_enabled: false,
+        is_system: false,
+        enabled: true,
+        options: JSON.stringify(def.options || {}),
+        validation: JSON.stringify({}),
+      })
+      .returning('*');
+    field = inserted[0];
+  } else {
+    const patch = {
+      ai_enabled: false,
+      required: Boolean(def.required),
+      enabled: true,
+    };
+    // 只同步新类型要求的字段开关，不覆盖运营改过的 label/options。
+    await database('content_fields').where({ id: field.id }).update(patch);
+    field = { ...field, ...patch };
+  }
+  return field;
+}
+
+async function bindCommunityField(database, typeId, field, position) {
+  const existing = await database('content_type_fields')
+    .where({ type_id: typeId, field_id: field.id })
+    .first();
+  if (existing) {
+    if (!Number(existing.position) && position) {
+      await database('content_type_fields').where({ id: existing.id }).update({ position });
+    }
+    return;
+  }
+  await database('content_type_fields')
+    .insert({ type_id: typeId, field_id: field.id, position: position || 1 })
+    .onConflict(['type_id', 'field_id'])
+    .ignore();
+}
+
+async function ensureCommunityType(database, siteKey, def, logger) {
+  let type = await database('content_types').where({ key: def.key }).whereNull('site_key').first();
+  if (!type) type = await database('content_types').where({ key: def.key }).first();
+
+  const settings = {
+    ...(type ? parseTypeSettings(type.settings) : {}),
+    source: 'entries',
+    moderation: false,
+    submitPolicy: 'logged_in',
+    writeComments: false,
+    onePerUserProduct: def.key === 'product_evaluation',
+  };
+
+  if (!type) {
+    const inserted = await database('content_types')
+      .insert({
+        site_key: null,
+        key: def.key,
+        name: def.name,
+        scope: def.scope,
+        renderer: def.renderer,
+        settings: JSON.stringify(settings),
+        domains: JSON.stringify([]),
+        moderation: false,
+        enabled: true,
+      })
+      .returning('*');
+    type = inserted[0];
+  } else {
+    const patch = {
+      moderation: false,
+      settings: JSON.stringify(settings),
+      date_updated: database.fn.now(),
+    };
+    if (def.key === 'usage_tutorial' && type.scope !== 'global') patch.scope = 'global';
+    if (!type.name) patch.name = def.name;
+    if (!type.renderer) patch.renderer = def.renderer;
+    await database('content_types').where({ id: type.id }).update(patch);
+    type = { ...type, ...patch };
+  }
+
+  const fields = [];
+  for (const key of def.fields) {
+    fields.push(await ensureCommunityField(database, COMMUNITY_FIELD_DEFS[key]));
+  }
+  for (let i = 0; i < fields.length; i += 1) {
+    await bindCommunityField(database, type.id, fields[i], i + 2);
+  }
+
+  const marker = Number(settings.communityContentVersion) || 0;
+  if (marker < 2 && def.legacyKeys.length) {
+    const entries = await database('content_entries').where({ type_id: type.id }).count({ count: '*' }).first();
+    if (Number(entries?.count || 0) === 0) {
+      const legacyFields = await database('content_fields').whereIn('key', def.legacyKeys).select('id', 'key');
+      if (legacyFields.length) {
+        await database('content_type_fields')
+          .where({ type_id: type.id })
+          .whereIn('field_id', legacyFields.map((row) => row.id))
+          .del();
+      }
+    } else {
+      logger?.warn?.({
+        typeKey: def.key,
+        entries: Number(entries?.count || 0),
+        message: '社区内容类型有内容，保留旧字段绑定',
+      });
+    }
+  }
+
+  await database('content_types')
+    .where({ id: type.id })
+    .update({
+      settings: JSON.stringify({ ...settings, communityContentVersion: 2 }),
+    });
+
+  if (def.slot) {
+    const slotScope = type.scope === 'global' ? 'global' : 'product';
+    const existingSlot = await database('content_slots')
+      .where({ site_key: siteKey, type_id: type.id, scope: slotScope })
+      .whereNull('target_id')
+      .first();
+    if (!existingSlot) {
+      const labelI18n = COMMUNITY_SLOT_LABELS[def.slot.i18n] || {};
+      const inserted = await database('content_slots')
+        .insert({
+          site_key: siteKey,
+          scope: slotScope,
+          target_id: null,
+          type_id: type.id,
+          label: def.slot.label,
+          label_i18n: JSON.stringify(labelI18n),
+          position: def.slot.position,
+          display_mode: 'section',
+          enabled: true,
+        })
+        .returning('*');
+      logger?.info?.(`已补充内容位：${def.slot.label} (${def.key})`);
+      return { type, slot: inserted[0] };
+    }
+  }
+  return { type };
+}
+
+/**
+ * 新社区内容类型与字段：只迁移一次；迁移完成后用户删除类型/字段不会被下次启动重建。
+ * 有内容的旧类型不清理字段绑定。
+ */
+const COMMUNITY_MIGRATION = 'community_content_types_v1';
+async function ensureCommunityContentTypes(database, siteKey, logger) {
+  const applied = await database('content_engine_migrations')
+    .where({ name: COMMUNITY_MIGRATION })
+    .first();
+  if (applied) return;
+  for (const def of COMMUNITY_TYPE_DEFS) {
+    await ensureCommunityType(database, siteKey, def, logger);
+  }
+  // 问答字段关闭 AI：即使以前误开了，也不应生成 AI 问答。
+  await database('content_fields')
+    .whereIn('key', ['question', 'answer'])
+    .update({ ai_enabled: false });
+  await database('content_engine_migrations')
+    .insert({ name: COMMUNITY_MIGRATION })
+    .onConflict('name')
+    .ignore();
+}
+
+/**
+ * 单评限制（旧称一人一产品）的默认值迁移：
+ * - product_review / product_evaluation 默认开启
+ * - product_qa 默认允许多条，可在内容类型页面手动开启
+ * 只补没有该设置的现有类型，不覆盖运营手动改过的值。
+ */
+const ONE_PER_USER_PRODUCT_MIGRATION = 'community_one_per_user_product_v1';
+async function ensureOnePerUserProductDefaults(database, logger) {
+  const applied = await database('content_engine_migrations')
+    .where({ name: ONE_PER_USER_PRODUCT_MIGRATION })
+    .first();
+  if (applied) return;
+
+  const defaults = {
+    product_review: true,
+    product_evaluation: true,
+    product_qa: false,
+  };
+  for (const [key, enabled] of Object.entries(defaults)) {
+    const types = await database('content_types').where({ key });
+    for (const row of types) {
+      const settings = parseTypeSettings(row.settings);
+      if (Object.prototype.hasOwnProperty.call(settings, 'onePerUserProduct')) continue;
+      await database('content_types')
+        .where({ id: row.id })
+        .update({
+          settings: JSON.stringify({ ...settings, onePerUserProduct: enabled }),
+          date_updated: database.fn.now(),
+        });
+    }
+  }
+  await database('content_engine_migrations')
+    .insert({ name: ONE_PER_USER_PRODUCT_MIGRATION })
+    .onConflict('name')
+    .ignore();
+  logger?.info?.('已补齐单评限制默认设置');
+}
+
+const ENTRY_IDENTITY_MIGRATION = 'content_entry_identity_uuid_v1';
+/**
+ * 条目 slug 从「页面 slug 副本」改为独立 UUID，页面定位改用 product_sku。
+ * 一次性迁移：先保留旧 slug 到 product_sku，再把非 UUID 的老 slug 替换掉。
+ */
+async function ensureEntryIdentityMigration(database, logger) {
+  const applied = await database('content_engine_migrations')
+    .where({ name: ENTRY_IDENTITY_MIGRATION })
+    .first();
+  if (applied) return;
+
+  await database.raw(`
+    UPDATE content_entries
+       SET product_sku = slug
+     WHERE (product_sku IS NULL OR btrim(product_sku) = '')
+       AND slug IS NOT NULL AND btrim(slug) <> ''
+       AND slug !~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+  `);
+  const result = await database.raw(`
+    UPDATE content_entries
+       SET slug = gen_random_uuid()::text
+     WHERE slug IS NULL
+        OR btrim(slug) = ''
+        OR slug !~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+  `);
+  await database('content_engine_migrations')
+    .insert({ name: ENTRY_IDENTITY_MIGRATION })
+    .onConflict('name')
+    .ignore();
+  logger?.info?.({ changed: Array.isArray(result) ? result.length : undefined }, '条目 UUID / 页面 Slug 身份迁移完成');
+}
+
+/** 评论不再维护手填 created_at 字段，统一用系统 date_created / date_updated。 */
+async function ensureReviewTimeFieldMigration(database, logger) {
+  // 每次放在旧绑定回填之后执行，防止 created_at 被 legacy content_fields.type_id 再次带回。
+  await database.raw(`
+    DELETE FROM content_type_fields ctf
+     USING content_types t, content_fields f
+     WHERE ctf.type_id = t.id
+       AND ctf.field_id = f.id
+       AND t.key = 'product_review'
+       AND f.key = 'created_at'
+  `);
+  await database.raw(`
+    UPDATE content_ai_jobs
+       SET field_config = field_config - 'created_at'
+     WHERE type_id IN (SELECT id FROM content_types WHERE key = 'product_review')
+       AND jsonb_exists(field_config, 'created_at')
+  `);
+  logger?.info?.('产品评论已改为使用系统时间字段');
+}
+
+const AI_DIRECT_PUBLISH_MIGRATION = 'content_ai_direct_publish_v1';
+/** AI 生成内容全部直接发布；一次性把存量 AI 草稿放出。 */
+async function ensureAiDirectPublishMigration(database, logger) {
+  const applied = await database('content_engine_migrations')
+    .where({ name: AI_DIRECT_PUBLISH_MIGRATION })
+    .first();
+  if (applied) return;
+
+  await database('content_ai_jobs').update({ auto_publish: true });
+
+  const updated = await database.raw(`
+    UPDATE content_entries e
+       SET status = 'published',
+           published_at = COALESCE(e.published_at, e.date_created, NOW()),
+           date_updated = NOW()
+     WHERE e.status IN ('draft', 'scheduled')
+       AND (
+         e.author_kind = 'workflow'
+         OR EXISTS (
+           SELECT 1 FROM comment_users u
+            WHERE u.id = e.author_id
+              AND u.is_ai_user = TRUE
+         )
+       )
+    RETURNING e.id
+  `);
+  await database('content_engine_migrations')
+    .insert({ name: AI_DIRECT_PUBLISH_MIGRATION })
+    .onConflict('name')
+    .ignore();
+  logger?.info?.({ published: Array.isArray(updated) ? updated.length : undefined }, 'AI 生成内容已改为直接发布');
+}
+
 async function ensureReviewType(database, siteKey) {
   const type = await ensureGlobalType(database, {
     key: 'product_review',
@@ -877,6 +1475,7 @@ async function ensureReviewType(database, siteKey) {
       moderation: true,
       submitPolicy: 'logged_in',
       onePerUser: false,
+      onePerUserProduct: true,
       verifiedPurchaseRequired: false,
       verifiedPurchaseOnly: false,
     },
@@ -950,8 +1549,8 @@ async function backfillV2Columns(database, logger) {
     WHERE e.type_id = t.id AND e.content_slug IS NULL
   `);
   await database.raw(`
-    UPDATE content_entries SET slug = product_sku
-    WHERE slug IS NULL AND product_sku IS NOT NULL
+    UPDATE content_entries SET slug = gen_random_uuid()::text
+    WHERE slug IS NULL OR btrim(slug) = ''
   `);
   await database.raw(`
     UPDATE content_entries e
@@ -1118,7 +1717,12 @@ export async function seedDefaultContent(database, env = process.env, logger) {
   const type = await ensureReviewType(database, siteKey);
   await ensureProductSummaryType(database);
   await ensureMerchantProfileType(database);
+  await ensureCommunityContentTypes(database, siteKey, logger);
+  await ensureOnePerUserProductDefaults(database, logger);
+  await ensureEntryIdentityMigration(database, logger);
+  await ensureAiDirectPublishMigration(database, logger);
   await backfillFieldTypeBindings(database);
+  await ensureReviewTimeFieldMigration(database, logger);
   await cleanupLegacyContentFields(database, logger);
   await ensureAccountFieldBindings(database, logger);
   await backfillV2Columns(database, logger);
@@ -1131,9 +1735,31 @@ export async function seedDefaultContent(database, env = process.env, logger) {
   return { siteKey, typeId: type.id };
 }
 
+/** 评论图片使用 /assets/{id} 公开地址；Directus 默认 Public 策略没有 directus_files 权限会返回 403。 */
+async function ensurePublicFileReadPermission(database, logger) {
+  try {
+    await database.raw(`
+      INSERT INTO directus_permissions (collection, action, fields, policy)
+      SELECT 'directus_files', 'read', '*', a.policy
+      FROM directus_access a
+      WHERE a.role IS NULL AND a."user" IS NULL
+        AND NOT EXISTS (
+          SELECT 1 FROM directus_permissions p
+          WHERE p.collection = 'directus_files'
+            AND p.action = 'read'
+            AND p.policy = a.policy
+        )
+    `);
+  } catch (error) {
+    logger?.warn?.(`公开文件权限补齐失败：${error.message}`);
+  }
+}
+
 export async function bootstrapContentEngine(database, env = process.env, logger) {
   await ensureContentSchema(database);
-  return seedDefaultContent(database, env, logger);
+  const seeded = await seedDefaultContent(database, env, logger);
+  await ensurePublicFileReadPermission(database, logger);
+  return seeded;
 }
 
 export { DEFAULT_SITE_KEY, REVIEW_FIELDS };

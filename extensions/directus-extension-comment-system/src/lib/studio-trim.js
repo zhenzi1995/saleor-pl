@@ -31,6 +31,15 @@ export const STUDIO_TRIM_CSS = `
 #app button:has(i[data-icon="notifications_active"]) {
   display: none !important;
 }
+/* 内容页面右侧 Directus 布局栏（布局选项/自动刷新/导入导出）占空间且无业务用途，整块隐藏 */
+body.pl-on-content .sidebar-outlet,
+body.pl-on-content aside.sidebar {
+  display: none !important;
+}
+/* 侧栏内容隐藏后，Splitpanes 仍给它保留了右侧轨道；把第三列压到 0，内容区占满 */
+body.pl-on-content .main-split {
+  grid-template-columns: minmax(0, 1fr) 0px 0px !important;
+}
 /* 内容模型 / AI运行记录是自定义 layout 的承载集合，没有业务字段；隐藏「新建」入口 */
 #app a[href*="/content/content_models/+"],
 #app a[href*="/content/content_ai_logs/+"],
@@ -209,38 +218,11 @@ body.pl-on-settings [data-field="custom_aspect_ratios"] {
   padding-top: 0 !important;
   padding-bottom: 0 !important;
 }
-/* 产品 SKU、系统配置渠道等：保证多行输入框高度（线上未跑 migrate 时仍可用） */
-#app [data-field="sku"] textarea,
-#app [data-field="ai_comment_channel_slug"] textarea,
-#app [data-field="comment_prompt"] textarea,
-#app [data-field="summary_prompt"] textarea {
+/* 保证产品 SKU 多行输入框高度（线上未跑 migrate 时仍可用） */
+#app [data-field="sku"] textarea {
   min-height: 140px !important;
   resize: vertical;
 }
-/* 产品列表：Saleor 同步按钮 */
-#pl-saleor-sync-btn {
-  display: inline-flex !important;
-  align-items: center;
-  gap: 6px;
-  margin-right: 8px;
-  padding: 0 12px;
-  height: 44px;
-  border-radius: 999px;
-  border: 1px solid var(--theme--primary);
-  color: var(--theme--primary);
-  background: var(--theme--background);
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  font-family: inherit;
-  line-height: 1;
-}
-#pl-saleor-sync-btn:hover {
-  background: var(--theme--primary-background);
-}
-
 /* ============ 全局视觉统一（所有界面） ============ */
 /* 输入控件：统一圆角 + 聚焦光圈 */
 #app .v-input .input,
@@ -424,21 +406,15 @@ body { background-color: #0a0c13 !important; }
 #app #module-navigation .v-list-item {
   font-size: 13px;
 }
-/* 模块栏品牌标识：用聊天气泡替代 Directus 默认 logo */
-#app .module-bar-logo {
-  background: linear-gradient(140deg, #7c5cff 0%, #4f7cff 100%) !important;
-}
-#app .module-bar-logo .logo {
+/* 模块栏：隐藏顶部大 logo 和侧栏收合按钮（保留侧栏折叠后的展开按钮） */
+#app .module-bar-logo,
+#app .nav-toggle:has(i[data-icon="left_panel_close"]) {
   display: none !important;
 }
-#app .module-bar-logo::after {
-  content: "";
-  width: 24px;
-  height: 24px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z'/%3E%3C/svg%3E");
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
+
+/* 自定义抽屉内的 v-select 下拉菜单要高于 cm-drawer-overlay(1000)，否则菜单被抽屉遮住看不见 */
+.v-menu-popper {
+  z-index: 3000 !important;
 }
 
 /* 自定义布局页：隐藏原生头部，页面更清爽 */
@@ -460,202 +436,57 @@ export const STUDIO_TRIM_JS = `
   if (window.__plStudioTrim) return;
   window.__plStudioTrim = true;
 
-  function hideNoiseButtons(root) {
-    const icons = new Set([
-      'notifications',
-      'notifications_active',
-      'forum',
-      'chat',
-      'chat_bubble',
-      'smart_toy',
-    ]);
-    root.querySelectorAll('button').forEach((btn) => {
-      const icon = btn.querySelector('i[data-icon]');
-      const name = icon?.getAttribute('data-icon') || '';
-      if (icons.has(name)) btn.style.setProperty('display', 'none', 'important');
-    });
-  }
+  var frame = 0;
+  var lastPath = '';
 
   function toggleLogout() {
-    const el = document.getElementById('pl-logout');
+    var el = document.getElementById('pl-logout');
     if (!el) return;
     // 只有存在模块栏（已登录）时才显示退出按钮，登录页不显示
-    const loggedIn = !!document.querySelector('#app .module-bar');
+    var loggedIn = !!document.querySelector('#app .module-bar');
     el.style.setProperty('display', loggedIn ? 'flex' : 'none', 'important');
   }
 
-  function isProductsListPage() {
-    var path = location.pathname.replace(/\\/+$/, '');
-    return path.indexOf('/content/') !== -1 && /\\/products$/.test(path);
-  }
-
-  function plAuthHeaders() {
-    var headers = { 'Content-Type': 'application/json' };
-    try {
-      var raw = localStorage.getItem('directus-auth');
-      if (raw) {
-        var auth = JSON.parse(raw);
-        if (auth && auth.access_token) {
-          headers['Authorization'] = 'Bearer ' + auth.access_token;
-        }
-      }
-    } catch (e) {}
-    return headers;
-  }
-
-  function runSaleorSync(btn) {
-    if (!confirm('从 Saleor 同步商品？新 SKU 会追加到「产品」和 AI Comment Skus。')) return;
-    btn.disabled = true;
-    var oldText = btn.textContent;
-    btn.textContent = '同步中…';
-    fetch('/public-api/admin/sync-saleor-products', {
-      method: 'POST',
-      headers: plAuthHeaders(),
-      credentials: 'include',
-    })
-      .then(function (res) {
-        return res.json().then(function (data) {
-          return { ok: res.ok, data: data };
-        });
-      })
-      .then(function (res) {
-        if (res.data && res.data.ok) {
-          alert(
-            '同步完成\\n新增产品: ' +
-              res.data.productsCreated +
-              '\\nAI Comment Skus 追加: ' +
-              (res.data.aiCommentSkusAppended || 0) +
-              ' 个',
-          );
-          location.reload();
-        } else {
-          alert('同步失败: ' + ((res.data && res.data.reason) || res.data.error || '未知错误'));
-        }
-      })
-      .catch(function (e) {
-        alert('同步失败: ' + e.message);
-      })
-      .finally(function () {
-        btn.disabled = false;
-        btn.textContent = oldText;
-      });
-  }
-
-  function createSaleorSyncBtn(id) {
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.id = id;
-    btn.title = '从 Saleor 同步商品（追加到产品与 AI Comment Skus）';
-    btn.textContent = 'Saleor 同步';
-    btn.onclick = function () {
-      runSaleorSync(btn);
-    };
-    return btn;
-  }
-
-  function findProductsAddControl() {
-    var linkSelectors = [
-      'a[href*="/content/products/+"], a[href$="/content/products/+"]',
-      'a[href*="/products/+"], a[href$="/products/+"]',
-    ];
-    for (var i = 0; i < linkSelectors.length; i++) {
-      var link = document.querySelector(linkSelectors[i]);
-      if (link) return link;
-    }
-    var bars = document.querySelectorAll('.header-bar');
-    for (var b = 0; b < bars.length; b++) {
-      var icon = bars[b].querySelector('[data-icon="add"], i[data-icon="add"]');
-      if (!icon) continue;
-      return icon.closest('button, a, [role="button"]') || icon.parentElement;
-    }
-    return null;
-  }
-
-  function findProductsHeaderActions() {
-    var selectors = [
-      '.header-bar .cell.end .actions',
-      '.header-bar .actions',
-      '#main-content .header-bar .actions',
-      '#main-content header .actions',
-      '.private-view .header-bar .actions',
-      '#app .header-bar .actions',
-    ];
-    for (var i = 0; i < selectors.length; i++) {
-      var el = document.querySelector(selectors[i]);
-      if (el) return el;
-    }
-    return null;
-  }
-
-  function cleanupSaleorSyncBtn() {
-    var btn = document.getElementById('pl-saleor-sync-btn');
-    if (btn) btn.remove();
-    var wrap = document.getElementById('pl-saleor-sync-wrap');
-    if (wrap) wrap.remove();
-  }
-
-  function mountSaleorSyncBtn(btn) {
-    var addCtrl = findProductsAddControl();
-    if (addCtrl && addCtrl.parentElement) {
-      addCtrl.parentElement.insertBefore(btn, addCtrl);
-      return true;
-    }
-    var actions = findProductsHeaderActions();
-    if (actions) {
-      var primary = actions.querySelector('.primary') || actions;
-      primary.insertBefore(btn, primary.firstChild);
-      return true;
-    }
-    var cellEnd = document.querySelector('.header-bar .cell.end');
-    if (cellEnd) {
-      cellEnd.insertBefore(btn, cellEnd.firstChild);
-      return true;
-    }
-    return false;
-  }
-
-  function injectProductBulkLink() {
-    if (!isProductsListPage()) {
-      cleanupSaleorSyncBtn();
-      return;
-    }
-    if (document.getElementById('pl-saleor-sync-btn')) return;
-    mountSaleorSyncBtn(createSaleorSyncBtn('pl-saleor-sync-btn'));
-  }
-
-  function onDomUpdate() {
-    hideNoiseButtons(document);
-    toggleLogout();
-    injectProductBulkLink();
+  function syncRoute() {
+    var path = location.pathname;
     // 标记是否在设置路由，配合 CSS 隐藏设置导航里的分隔线
-    document.body.classList.toggle(
-      'pl-on-settings',
-      location.pathname.indexOf('/settings') !== -1,
-    );
+    document.body.classList.toggle('pl-on-settings', path.indexOf('/settings') !== -1);
+    document.body.classList.toggle('pl-on-content', path.indexOf('/content') !== -1);
+    if (path === lastPath) return;
+    lastPath = path;
     // 设置模块只保留「设置」页：进入数据模型/角色/策略/书签时跳到项目设置。
     // 优先走 SPA 客户端跳转（点击导航里的「设置」链接），避免整页重载导致的闪烁。
-    var p = location.pathname;
     var needSettingsRedirect =
-      /\\/settings\\/(data-model|roles|policies|presets)\\b/.test(p) ||
-      /\\/settings\\/?$/.test(p);
-    if (needSettingsRedirect) {
-      if (!window.__plSettingsRedirecting) {
-        window.__plSettingsRedirecting = true;
-        var link = document.querySelector('a[href$="/settings/project"]');
-        if (link) {
-          link.click();
-        } else {
-          location.replace('/admin/settings/project');
-        }
-      }
-    } else {
+      /\\/settings\\/(data-model|roles|policies|presets)\\b/.test(path) ||
+      /\\/settings\\/?$/.test(path);
+    if (!needSettingsRedirect) {
       window.__plSettingsRedirecting = false;
+      return;
     }
+    if (window.__plSettingsRedirecting) return;
+    window.__plSettingsRedirecting = true;
+    var link = document.querySelector('a[href$="/settings/project"]');
+    if (link) link.click();
+    else location.replace('/admin/settings/project');
   }
 
-  const observer = new MutationObserver(onDomUpdate);
-  observer.observe(document.documentElement, { childList: true, subtree: true });
-  onDomUpdate();
+  function update() {
+    frame = 0;
+    toggleLogout();
+    syncRoute();
+  }
+
+  // DOM 变化经常成批发生；合并到下一帧，避免每次 mutation 都扫描整页。
+  function scheduleUpdate() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+
+  new MutationObserver(scheduleUpdate).observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+  });
+  window.addEventListener('popstate', scheduleUpdate);
+  scheduleUpdate();
 })();
 `;
 

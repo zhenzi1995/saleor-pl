@@ -127,9 +127,9 @@ const ITEMS = [
     translation: '用户管理',
   },
 
-  // 系统配置：OIDC + AI 接口；站点/渠道不绑内容模型，侧栏隐藏
+  // 系统配置：OIDC + AI 接口；站点管理入口下线（sites 数据保留兼容），渠道仍隐藏
   { collection: 'app_settings', group: 'content_sys', sort: 1, translation: 'OIDC / AI' },
-  { collection: 'sites', group: 'content_sys', sort: 2, translation: '站点列表', hidden: true },
+  { collection: 'sites', group: 'content_sys', sort: 2, translation: '站点管理', hidden: true },
   { collection: 'channels', group: 'content_sys', sort: 3, translation: '渠道', hidden: true },
 
   // 旧评论产品表继续保留给 Saleor 同步使用，但不在菜单露出

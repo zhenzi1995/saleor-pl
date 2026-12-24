@@ -58,6 +58,8 @@ services:
       CONTENT_PREVIEW_SECRET: ${CONTENT_PREVIEW_SECRET:-}
       # 允许扩展注入的内联脚本执行（裁剪/重定向脚本）
       CONTENT_SECURITY_POLICY_DIRECTIVES__SCRIPT_SRC: "'self' 'unsafe-eval' 'unsafe-inline'"
+      # 管理员/用户头像来自 Logto/Google 等外部域名；否则后台头像会被 CSP 拦截
+      CONTENT_SECURITY_POLICY_DIRECTIVES__IMG_SRC: "'self' data: blob: https:"
       # 关闭 BSL 许可/项目所有者提示横幅
       ACCEPT_TERMS: 'true'
       PROJECT_OWNER: ${ADMIN_EMAIL:-admin@example.com}

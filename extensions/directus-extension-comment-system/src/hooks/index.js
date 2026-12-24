@@ -1,6 +1,5 @@
 import { decodeJwt } from 'jose';
 import { ensureAiUserPool } from '../lib/ai-users.js';
-import { syncSaleorProducts } from '../lib/saleor-sync.js';
 import { bootstrapContentLayouts, bootstrapStudioFields } from '../lib/studio-bootstrap.js';
 import { bootstrapContentEngine, bindAccountFieldToType } from '../lib/content-bootstrap.js';
 import { bootstrapContentNav } from '../lib/nav-bootstrap.js';
@@ -104,6 +103,7 @@ export default (
       { method: 'POST', path: '/public-api/content-sub' },
       { method: 'POST', path: '/public-api/content-upload' },
       { method: 'POST', path: '/public-api/content-my-list' },
+      { method: 'POST', path: '/public-api/content-user-sync' },
     ];
     const needsBypass = LOGTO_BYPASS.some(
       (rule) => method === rule.method && path === rule.path,
@@ -131,9 +131,6 @@ export default (
     'ai_api_url',
     'ai_api_key',
     'ai_model',
-    'comment_prompt',
-    'summary_prompt',
-    'ai_comment_channel_slug',
   ];
 
   function normalizeAppSettingsPayload(payload) {
@@ -316,12 +313,6 @@ export default (
     } catch (error) {
       logger?.warn?.(error, '启动时补足 AI 用户池失败');
     }
-
-    try {
-      await syncSaleorProducts(database, env, logger);
-    } catch (error) {
-      logger?.warn?.(error, '启动时 Saleor 商品同步失败');
-    }
   });
 
   action('items.create', async ({ collection, payload }) => {
@@ -337,16 +328,6 @@ export default (
       }
     } catch (error) {
       logger?.warn?.(error, '渠道 → 站点映射写入失败');
-    }
-  });
-
-  action('items.update', async ({ collection, payload }) => {
-    if (collection !== 'app_settings') return;
-    if (payload?.saleor_sync_enabled !== true) return;
-    try {
-      await syncSaleorProducts(database, env, logger, { force: true });
-    } catch (error) {
-      logger?.error?.(error, '保存系统配置后 Saleor 同步失败');
     }
   });
 
@@ -422,14 +403,6 @@ export default (
       await runDueAiJobs(database, env, logger);
     } catch (error) {
       logger?.error?.(error, '内容 AI 工作流定时任务失败');
-    }
-  });
-
-  schedule('5 0 * * *', async () => {
-    try {
-      await syncSaleorProducts(database, env, logger);
-    } catch (error) {
-      logger?.error?.(error, 'Saleor 商品定时同步失败');
     }
   });
 

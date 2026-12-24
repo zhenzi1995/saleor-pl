@@ -14,7 +14,7 @@ export async function listMediaFiles(
   { siteKey, folder, search, limit = 60 } = {},
 ) {
   let q = database('media_files')
-    .select('id', 'url', 'type', 'title', 'folder', 'site_key', 'date_created')
+    .select('id', 'url', 'type', 'title', 'folder', 'file_id', 'date_created')
     .orderBy('date_created', 'desc')
     .limit(Math.min(Math.max(Number(limit) || 60, 1), 200));
 
@@ -46,17 +46,18 @@ export async function listMediaFolders(database, { siteKey } = {}) {
 
 export async function insertMediaFile(
   database,
-  { url, type = 'image', title, folder = '/Media', siteKey = null },
+  { url, fileId = null, type = 'image', title, folder = '/Media', siteKey = null },
 ) {
   const result = await database('media_files')
     .insert({
       url,
+      file_id: fileId || null,
       type,
       title: title || null,
       folder: normalizeFolder(folder),
       site_key: siteKey || null,
     })
-    .returning(['id', 'url', 'type', 'title', 'folder', 'site_key', 'date_created']);
+    .returning(['id', 'url', 'type', 'title', 'folder', 'file_id', 'date_created']);
   return result[0] || null;
 }
 
@@ -79,7 +80,7 @@ export async function listTextAssets(
   { siteKey, search, limit = 100 } = {},
 ) {
   let q = database('content_text_assets')
-    .select('id', 'site_key', 'slug', 'title', 'body', 'enabled', 'date_created', 'date_updated')
+    .select('id', 'slug', 'title', 'body', 'enabled', 'date_updated')
     .orderBy('date_updated', 'desc')
     .limit(Math.min(Math.max(Number(limit) || 100, 1), 500));
 
@@ -114,14 +115,16 @@ export async function upsertTextAsset(
   }
   if (id) {
     await database('content_text_assets').where({ id }).update(payload);
-    return database('content_text_assets').where({ id }).first();
+    return database('content_text_assets')
+      .where({ id })
+      .first('id', 'slug', 'title', 'body', 'enabled', 'date_updated');
   }
   const result = await database('content_text_assets')
     .insert({
       ...payload,
       date_created: database.fn.now(),
     })
-    .returning('*');
+    .returning(['id', 'slug', 'title', 'body', 'enabled', 'date_updated']);
   return result[0];
 }
 

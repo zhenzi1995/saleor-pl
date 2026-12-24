@@ -32,24 +32,24 @@
 
 					<div class="ed-grid">
 						<label class="ed-field">
-							<span class="ed-label">产品 SKU</span>
-							<input v-model="form.product_sku" class="ed-input" placeholder="产品自己的编号" />
-							<span class="ed-hint">产品 SKU 是产品的编号；不是下面这条内容自己的标识</span>
+							<span class="ed-label">页面 Slug</span>
+							<input v-model="form.product_sku" class="ed-input" placeholder="例如：bang-leader-6" />
+							<span class="ed-hint">用于定位产品页面，不是这条内容自己的标识</span>
 						</label>
 						<label class="ed-field">
-							<span class="ed-label">条目 Slug</span>
-							<input v-model="form.slug" class="ed-input" placeholder="例如：bang-leader-6" />
-							<span class="ed-hint">条目 Slug 是这条内容自己的标识，用来生成访问地址；不是上方的产品编号</span>
+							<span class="ed-label">UUID</span>
+							<input v-model="form.slug" class="ed-input" readonly />
+							<span class="ed-hint">系统自动生成，不需要修改</span>
 						</label>
 						<label class="ed-field">
-							<span class="ed-label">站点域名</span>
+							<span class="ed-label">域名</span>
 							<input v-model="form.domain" class="ed-input" placeholder="例如 24kvape.com" />
-							<span class="ed-hint">这条内容放在哪个网站</span>
+							<span class="ed-hint">这条内容所属的域名</span>
 						</label>
 						<label class="ed-field">
-							<span class="ed-label">销售渠道</span>
+							<span class="ed-label">渠道 Slug</span>
 							<input v-model="form.channel_slug" class="ed-input" placeholder="例如 jp-market" />
-							<span class="ed-hint">这条内容面向的销售渠道</span>
+							<span class="ed-hint">这条内容面向的渠道标识</span>
 						</label>
 						<label class="ed-field">
 							<span class="ed-label">状态</span>
@@ -135,7 +135,29 @@
 							</template>
 
 							<template v-else-if="field.field_type === 'media_list'">
+								<div v-if="mediaList(field.key).length" class="ed-media-grid">
+									<a
+										v-for="(mediaUrl, index) in mediaList(field.key)"
+										:key="`${field.key}-${index}-${mediaUrl}`"
+										class="ed-media-thumb"
+										:href="adminMediaUrl(mediaUrl)"
+										target="_blank"
+										rel="noreferrer"
+									>
+										<img :src="adminMediaUrl(mediaUrl)" alt="" />
+									</a>
+								</div>
+								<details v-if="mediaList(field.key).length" class="ed-media-edit">
+									<summary>编辑媒体地址</summary>
+									<textarea
+										v-model="values[field.key]"
+										class="ed-textarea ed-mono"
+										rows="4"
+										placeholder="每行一个媒体 URL"
+									></textarea>
+								</details>
 								<textarea
+									v-else
 									v-model="values[field.key]"
 									class="ed-textarea ed-mono"
 									rows="4"
@@ -212,10 +234,10 @@
 							</template>
 
 							<template v-else-if="field.field_type === 'media'">
-								<input v-model="values[field.key]" class="ed-input" placeholder="媒体 URL" />
 								<div v-if="mediaPreview(values[field.key])" class="ed-media-preview">
-									<img :src="values[field.key]" alt="" />
+									<img :src="adminMediaUrl(values[field.key])" alt="" />
 								</div>
+								<input v-model="values[field.key]" class="ed-input" placeholder="媒体 URL" />
 							</template>
 
 							<template v-else>
@@ -481,6 +503,22 @@ export default {
 			if (field.field_type === 'media') return '填写媒体 URL';
 			return '';
 		},
+		adminMediaUrl(value) {
+			const raw = String(value || '').trim();
+			if (!raw) return '';
+			// 后台直接显示 Directus /assets；storefront 的 /api/pl-file 前缀在 review 域名下不存在。
+			if (raw.startsWith('/api/pl-file/')) return raw.replace(/^\/api\/pl-file/, '');
+			if (raw.startsWith('assets/')) return `/${raw}`;
+			return raw;
+		},
+		mediaList(key) {
+			const value = this.values[key];
+			if (Array.isArray(value)) return value.map((item) => String(item || '').trim()).filter(Boolean);
+			return String(value || '')
+				.split(/\r?\n/)
+				.map((item) => item.trim())
+				.filter(Boolean);
+		},
 		mediaPreview(value) {
 			const text = String(value || '').trim();
 			if (!text) return false;
@@ -605,7 +643,6 @@ export default {
 
 			const payload = {
 				product_sku: this.form.product_sku.trim() || null,
-				slug: this.form.slug.trim() || null,
 				domain: this.form.domain.trim() || null,
 				channel_slug: this.form.channel_slug.trim() || null,
 				status: this.form.status || 'draft',
@@ -700,7 +737,12 @@ select.ed-input { padding-right: 30px; }
 .ed-choice, .ed-switch { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--theme--foreground); cursor: pointer; }
 .ed-choice input, .ed-switch input { width: 15px; height: 15px; accent-color: var(--theme--primary); }
 .ed-media-preview { margin-top: 2px; padding: 6px; border: 1px solid var(--theme--border-color); border-radius: 8px; background: var(--theme--background); }
-.ed-media-preview img { display: block; max-width: 100%; max-height: 130px; border-radius: 5px; }
+.ed-media-preview img { display: block; max-width: 100%; max-height: 180px; border-radius: 5px; }
+.ed-media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin-bottom: 8px; }
+.ed-media-thumb { display: block; aspect-ratio: 1 / 1; border: 1px solid var(--theme--border-color); border-radius: 8px; background: var(--theme--background); overflow: hidden; }
+.ed-media-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ed-media-edit { margin-top: 4px; }
+.ed-media-edit summary { cursor: pointer; font-size: 12px; color: var(--theme--foreground-subdued); margin-bottom: 6px; }
 .ed-empty { padding: 16px; text-align: center; color: var(--theme--foreground-subdued); font-size: 12.5px; }
 .ed-user { display: flex; align-items: flex-start; gap: 14px; padding: 14px; border: 1px solid var(--theme--border-color); border-radius: 12px; background: var(--theme--background); }
 .ed-avatar { flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%; object-fit: cover; background: var(--theme--background-subdued); }

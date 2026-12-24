@@ -186,11 +186,8 @@ OIDC_JWKS_URL=https://auth.你的域名/oidc/jwks
 OIDC_USERINFO_URL=https://auth.你的域名/oidc/me
 OIDC_ISSUER=https://auth.你的域名/oidc
 
-# Saleor 商品同步（评论里的 SKU = 商品 slug；问负责 Saleor 的人要 GraphQL 地址）
-SALEOR_API_URL=https://你的前台域名/graphql/
+# 默认内容渠道（首次初始化 channels 时使用）
 SALEOR_CHANNELS=global-market,jp-market
-# 本地站多的话可写成：global-market,jp-market,pl-market,hu-market
-SALEOR_SYNC_ON_START=true
 
 填完保存。不要把 .env 提交到公开地方。
 

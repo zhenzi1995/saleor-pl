@@ -1,12 +1,9 @@
 /**
- * AI 任务：按对方口径不绑站/渠，定时请求「数据接口」拿产品 JSON。
- * 期望单条大致形态：
- * {
- *   id: "domain-channel-productSlug",
- *   domain, channel, product|productSku|sku,
- *   name?, title?, description|des?, Specifications|specifications?,
- *   language?, locale?
- * }
+ * AI 任务唯一数据接口的客户端。
+ * 接口返回数组；数组每项必须有 domain / channel / product。
+ * 其余可选字段仅按白名单读取（name, description, specifications,
+ * language, locale, thumbnail, category, id）。
+ * 渠道和域名关系、分类和产品组合由 Saleor 插件负责；这里不校验业务关系。
  */
 import { asObject, cleanString } from './content-schema.js';
 import { langName } from './ai.js';
@@ -80,37 +77,57 @@ function localeFromLanguage(language, fallback = 'en') {
 }
 
 /** 把数据接口返回的一条 JSON 规范成工作流内部产品上下文 */
-function normalizeDataApiProduct(raw) {
+export function normalizeDataApiProduct(raw) {
   const item = asObject(raw);
+  // 只读白名单字段；未知字段不进入生成上下文。
   const domain = normalizeDomain(item.domain);
-  const channel = cleanString(item.channel || item.channel_slug || '', 128);
-  const productSku = cleanString(
-    item.product || item.productSku || item.product_sku || item.sku || '',
-    255,
-  );
+  const channel = cleanString(item.channel, 128);
+  const productSku = cleanString(item.product, 255);
+  // 结构校验只保证字段存在和基本格式；不校验渠道/域名/产品归属关系。
+  if (!domain) throw new Error('数据接口数组项缺少 domain');
+  if (!channel) throw new Error('数据接口数组项缺少 channel');
+  if (!productSku) throw new Error('数据接口数组项缺少 product');
   const locale =
-    cleanString(item.locale || item.lang || '', 16) ||
+    cleanString(item.locale || '', 16) ||
     localeFromLanguage(item.language, 'en');
-  const specs = asObject(item.Specifications ?? item.specifications);
-  const name = cleanString(item.name || item.title || productSku, 255) || productSku;
-  const description = String(item.description ?? item.des ?? '');
+  const specs = asObject(item.specifications ?? item.Specifications);
+  const name = cleanString(item.name || productSku, 255) || productSku;
+  const description = String(item.description ?? '');
+  const category = cleanString(item.category || '', 255) || null;
   const id =
     cleanString(item.id, 512) ||
     buildProductAliasId({ domain, channel, productSku });
+  const language = cleanString(item.language || langName(locale), 64);
+  const thumbnail = cleanString(item.thumbnail || '', 2000) || null;
+  // 白名单 raw：提示词里只能拿到这些字段，未知字段不进入模板上下文。
+  const allowedRaw = {
+    id,
+    domain,
+    channel,
+    product: productSku,
+    name,
+    description,
+    specifications: specs,
+    language,
+    locale,
+    thumbnail,
+    category,
+  };
 
   return {
     id,
     domain,
     name,
     title: name,
-    thumbnail: item.thumbnail || null,
+    thumbnail,
     description,
     des: description,
     Specifications: specs,
     specifications: specs,
-    language: item.language || langName(locale),
+    language,
     locale,
     channel,
+    category,
     product: productSku,
     productSku,
     sku: productSku,
@@ -120,7 +137,7 @@ function normalizeDataApiProduct(raw) {
       productSku,
       locale,
     },
-    raw: item,
+    raw: allowedRaw,
   };
 }
 
@@ -133,76 +150,36 @@ function extractItems(payload) {
 }
 
 /**
- * 请求任务配置的数据接口，拿 N 条产品。
- * 支持 POST { count } + 密码头；也兼容 GET ?n=
+ * 请求唯一数据接口。POST 空 JSON；固定密码放 X-Content-Data-Key。
+ * 返回数组长度就是本次生成目标数，不传 count，也不截断。
  */
 export async function fetchProductsFromDataApi({
   url,
   password,
-  count = 5,
   timeoutMs = 60000,
 } = {}) {
   const endpoint = cleanString(url, 2000);
   if (!endpoint) {
-    throw Object.assign(new Error('未配置数据接口地址'), { status: 400 });
+    throw Object.assign(new Error('未配置统一 AI 数据接口地址'), { status: 400 });
   }
-  const n = Math.min(Math.max(Number(count) || 5, 1), 50);
+  const secret = cleanString(password, 512);
+  if (!secret) {
+    throw Object.assign(new Error('未配置统一 AI 数据接口固定密码'), { status: 400 });
+  }
   const host = hostOf(endpoint);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
-
-  const headers = {
-    Accept: 'application/json',
-    'Content-Type': 'application/json',
-  };
-  const secret = cleanString(password, 512);
-  if (secret) {
-    headers['X-Internal-Key'] = secret;
-    headers.Authorization = `Bearer ${secret}`;
-  }
-
   try {
-    let response = null;
-    let lastError = null;
-    try {
-      response = await fetch(endpoint, {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({ count: n }),
-        signal: controller.signal,
-      });
-    } catch (error) {
-      lastError = error;
-    }
-
-    // POST 网络失败 / 405/404 时再试 GET
-    if (
-      !response ||
-      response.status === 404 ||
-      response.status === 405 ||
-      response.status === 501
-    ) {
-      try {
-        const sep = endpoint.includes('?') ? '&' : '?';
-        response = await fetch(`${endpoint}${sep}n=${n}&count=${n}`, {
-          method: 'GET',
-          headers: {
-            Accept: 'application/json',
-            ...(secret
-              ? { 'X-Internal-Key': secret, Authorization: `Bearer ${secret}` }
-              : {}),
-          },
-          signal: controller.signal,
-        });
-      } catch (error) {
-        lastError = error;
-      }
-    }
-
-    if (!response) {
-      throw lastError || new Error('数据接口无响应');
-    }
-
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        'X-Content-Data-Key': secret,
+      },
+      body: JSON.stringify({}),
+      signal: controller.signal,
+    });
     if (!response.ok) {
       let detail = '';
       try {
@@ -217,7 +194,6 @@ export async function fetchProductsFromDataApi({
         { status: 502 },
       );
     }
-
     const payload = await response.json();
     const list = extractItems(payload);
     if (!list) {
@@ -226,24 +202,17 @@ export async function fetchProductsFromDataApi({
         { status: 502 },
       );
     }
-    if (!list.length) {
-      throw Object.assign(new Error(`数据接口返回空列表（${host}）`), { status: 404 });
-    }
-
-    const products = list
-      .slice(0, n)
-      .map((row) => normalizeDataApiProduct(row))
-      .filter((row) => row.productSku && row.domain);
-
-    if (!products.length) {
-      throw Object.assign(
-        new Error(
-          `数据接口有数据但缺必填字段（需要 domain + product/channel；${host}）`,
-        ),
-        { status: 502 },
-      );
-    }
-    return products;
+    // 数组为空是合法结果：本次生成 0 条，不当错误。
+    return list.map((row, index) => {
+      try {
+        return normalizeDataApiProduct(row);
+      } catch (error) {
+        throw Object.assign(
+          new Error(`数据接口第 ${index + 1} 条不合法：${error.message}（${host}）`),
+          { status: 502 },
+        );
+      }
+    });
   } catch (error) {
     if (error?.status) throw error;
     throw Object.assign(

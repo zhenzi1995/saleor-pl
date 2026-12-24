@@ -1,7 +1,6 @@
 import {
   asObject,
   cleanString,
-  normalizeDomain,
   validateSubmission,
 } from './content-schema.js';
 import {
@@ -12,12 +11,11 @@ import { fetchProductsFromDataApi } from './content-data-api.js';
 import {
   createContentEntry,
   listContentFields,
-  rememberTypeDomain,
   resolveContentType,
 } from './content-store.js';
 import { getAppSettings } from './settings.js';
 import { langName } from './ai.js';
-import { decryptSecret, encryptSecret } from './secret.js';
+import { encryptSecret } from './secret.js';
 import { ensureAiUserPool, pickRandomAiUser } from './ai-users.js';
 import { maskEmailForPublic } from './mask-public.js';
 import { pickAccountField } from './content-account.js';
@@ -58,26 +56,14 @@ function aiEnabledFields(fields) {
 
 function mapJobRow(row) {
   if (!row) return null;
-  const productSource = asObject(row.product_source);
-  const sampleCount =
-    Number(row.sample_count) ||
-    Number(productSource.count) ||
-    5;
   return {
     id: row.id,
-    // 遗留字段：任务本身不再绑站；仅兼容旧数据
-    siteKey: row.site_key || null,
     name: row.name,
     typeId: row.type_id,
     enabled: Boolean(row.enabled),
     fieldConfig: asObject(row.field_config),
-    productSource,
-    dataApiUrl: row.data_api_url || productSource.url || null,
-    dataApiPasswordSet: Boolean(row.data_api_password || productSource.password),
-    sampleCount,
-    scheduleCron: row.schedule_cron || null,
-    dailyLimit: Number(row.daily_limit) || 50,
-    autoPublish: Boolean(row.auto_publish),
+    scheduleTime: row.schedule_time || null,
+    autoPublish: true,
     lastRunAt: row.last_run_at,
     lastError: row.last_error,
     dateCreated: row.date_created,
@@ -85,15 +71,8 @@ function mapJobRow(row) {
   };
 }
 
-export async function listAiJobs(database, { siteKey = null } = {}) {
-  let query = database('content_ai_jobs').orderBy('date_updated', 'desc');
-  // 兼容：若传 site 只看该站遗留任务 + 全局任务
-  if (siteKey) {
-    query = query.where(function filterSite() {
-      this.whereNull('site_key').orWhere('site_key', siteKey);
-    });
-  }
-  const rows = await query;
+export async function listAiJobs(database) {
+  const rows = await database('content_ai_jobs').orderBy('date_updated', 'desc');
   const jobs = rows.map(mapJobRow);
   if (!jobs.length) return jobs;
 
@@ -184,19 +163,6 @@ export async function getAiJob(database, id) {
   return mapJobRow(await database('content_ai_jobs').where({ id }).first());
 }
 
-async function getAiJobSecrets(database, env, id) {
-  const row = await database('content_ai_jobs').where({ id }).first();
-  if (!row) return null;
-  const source = asObject(row.product_source);
-  return {
-    dataApiUrl: row.data_api_url || source.url || null,
-    // 新值已加密（v1:）；旧明文/旧 product_source.password 透传
-    dataApiPassword:
-      decryptSecret(env, row.data_api_password) || decryptSecret(env, source.password) || null,
-    sampleCount: Number(row.sample_count) || Number(source.count) || 5,
-  };
-}
-
 export async function upsertAiJob(
   database,
   env,
@@ -206,45 +172,28 @@ export async function upsertAiJob(
     typeId,
     enabled = false,
     fieldConfig = {},
-    productSource = {},
-    dataApiUrl = null,
-    dataApiPassword = undefined,
-    sampleCount = 5,
-    scheduleCron = null,
-    dailyLimit = 50,
-    autoPublish = false,
+    scheduleTime = null,
   },
 ) {
-  const url = cleanString(dataApiUrl, 2000);
-  const count = Math.min(Math.max(Number(sampleCount) || 5, 1), 50);
-  const source = {
-    ...asObject(productSource),
-    count,
-    ...(url ? { url } : {}),
-  };
-  // 密码只存加密列；不再写入 product_source JSON
-  delete source.password;
+  let time = cleanString(scheduleTime, 5) || null;
+  if (time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) {
+    throw new AiJobError('每天运行时间格式应为 HH:MM', 400);
+  }
+  if (enabled && !time) {
+    throw new AiJobError('启用自动运行时请设置每天运行时间', 400);
+  }
   const payload = {
-    site_key: null,
     name: cleanString(name, 255),
     type_id: typeId,
     enabled: Boolean(enabled),
     field_config: JSON.stringify(asObject(fieldConfig)),
-    product_source: JSON.stringify(source),
-    data_api_url: url || null,
-    sample_count: count,
-    schedule_cron: cleanString(scheduleCron, 64) || null,
-    daily_limit: Math.min(Math.max(Number(dailyLimit) || 50, 1), 1000),
-    auto_publish: Boolean(autoPublish),
+    schedule_time: time,
+    // AI 生成内容统一直接发布；旧列保留以兼容历史数据。
+    auto_publish: true,
     date_updated: database.fn.now(),
   };
-  // 密码：未传则保留原值；传空串可清空；写入前加密
-  if (typeof dataApiPassword === 'string') {
-    payload.data_api_password = encryptSecret(env, cleanString(dataApiPassword, 512));
-  }
   if (!payload.name) throw new AiJobError('任务名称必填');
   if (!payload.type_id) throw new AiJobError('内容类型必填');
-  if (!payload.data_api_url) throw new AiJobError('请配置数据接口地址（不绑站/渠，靠接口拉产品）');
 
   if (id) {
     await database('content_ai_jobs').where({ id }).update(payload);
@@ -327,7 +276,7 @@ function buildTagContext(product, locale) {
   const raw = asObject(product?.raw);
   for (const source of [raw, product || {}]) {
     for (const [key, value] of Object.entries(source)) {
-      if (key in ctx || key === 'raw' || key === 'entryKey') continue;
+      if (key in ctx || key === 'raw' || key === 'entryKey' || key === 'thumbnail') continue;
       if (value == null) continue;
       if (['string', 'number', 'boolean'].includes(typeof value)) {
         ctx[key] = value;
@@ -693,8 +642,8 @@ ${aiFields
 }
 
 /**
- * 跑一次 AI 工作流：抽 N 个产品 → 各写一条 draft。
- * 绝不 published。
+ * 跑一次 AI 工作流：请求唯一数据接口，返回数组有几条就生成几条。
+ * 每条使用自己的 domain / channel / product，不校验渠道域名关系；结果直接发布。
  */
 export async function runAiJob(database, env, jobId, { force = false, logger } = {}) {
   const job = await getAiJob(database, jobId);
@@ -713,22 +662,15 @@ export async function runAiJob(database, env, jobId, { force = false, logger } =
   if (!aiEnabledFields(fields).length) {
     throw new AiJobError('该内容类型没有标记「允许 AI 生成」的字段', 400);
   }
-  const secrets = await getAiJobSecrets(database, env, job.id);
-  const dailyLimit = Math.min(Math.max(Number(job.dailyLimit) || 50, 1), 1000);
-  const usedRow = await database('content_ai_runs')
-    .where({ job_id: job.id })
-    .where('started_at', '>=', database.raw("date_trunc('day', NOW())"))
-    .sum({ used: database.raw('(created + failed)') })
-    .first();
-  const usedToday = Number(usedRow?.used) || 0;
-  if (usedToday >= dailyLimit) {
-    throw new AiJobError(`该任务今日已达到上限（${dailyLimit} 条）`, 429);
+  const settings = await getAppSettings(database);
+  const dataApiUrl = cleanString(settings.ai_data_api_url || env.CONTENT_AI_DATA_URL || '', 2000);
+  const dataApiPassword = cleanString(settings.ai_data_api_password || env.CONTENT_AI_DATA_PASSWORD || '', 512);
+  if (!dataApiUrl) {
+    throw new AiJobError('未配置统一 AI 数据接口 URL：请到「系统配置 → OIDC / AI」填写', 400);
   }
-  const n = Math.min(
-    Math.max(Number(secrets?.sampleCount || job.sampleCount) || 5, 1),
-    20,
-    dailyLimit - usedToday,
-  );
+  if (!dataApiPassword) {
+    throw new AiJobError('未配置统一 AI 数据接口固定密码：请到「系统配置 → OIDC / AI」填写', 400);
+  }
 
   const runResult = await database('content_ai_runs')
     .insert({ job_id: job.id, status: 'running' })
@@ -737,17 +679,12 @@ export async function runAiJob(database, env, jobId, { force = false, logger } =
 
   let products;
   try {
-    if (!secrets?.dataApiUrl) {
-      throw Object.assign(new Error('任务未配置数据接口地址'), { status: 400 });
-    }
     products = await fetchProductsFromDataApi({
-      url: secrets.dataApiUrl,
-      // 界面已不再维护单任务密码：优先使用服务端全局密钥，兼容旧任务密码
-      password: env.CONTENT_PRODUCTS_INTERNAL_KEY || secrets.dataApiPassword || '',
-      count: n,
+      url: dataApiUrl,
+      password: dataApiPassword,
     });
   } catch (error) {
-    const msg = `拉取产品数据失败：${error.message || '未知错误'}。请检查数据接口地址与 CONTENT_PRODUCTS_INTERNAL_KEY。`;
+    const msg = `拉取产品数据失败：${error.message || '未知错误'}`;
     await database('content_ai_jobs')
       .where({ id: job.id })
       .update({ last_error: msg, date_updated: database.fn.now() });
@@ -799,22 +736,17 @@ export async function runAiJob(database, env, jobId, { force = false, logger } =
           }
         }
       }
-      const domain = normalizeDomain(product.domain);
-      // v2 口径：domain 直接存 host，不再要求匹配站点；缺 domain 时照常生成，管理员可事后补
-      if (!domain) logger?.warn?.(`AI 任务 ${job.name}：数据接口未提供 domain，条目 ${sku} 将不带 domain`);
-      if (product.domain) {
-        await rememberTypeDomain(database, type.id, product.domain);
-      }
+      // 直接信任接口每条返回的 domain / channel；不查站点/渠道，不校验对应关系。
+      const domain = product.domain || null;
       const row = await createContentEntry(database, {
         type,
         siteKey: null,
         channel,
         productSku: sku,
         locale,
-        status: job.autoPublish ? 'published' : 'draft',
+        status: 'published',
         data,
-        publishedAt: job.autoPublish ? new Date().toISOString() : null,
-        sourceRef: product.id || null,
+        publishedAt: new Date().toISOString(),
         author: autoAiUser
           ? { kind: 'user', id: autoAiUser.id, name: autoAiName, avatar: null }
           : {
@@ -822,8 +754,7 @@ export async function runAiJob(database, env, jobId, { force = false, logger } =
               name: accountField ? data[accountField.key] : `workflow:${job.name}`,
               avatar: null,
             },
-        domain: domain || null,
-        slug: sku,
+        domain,
         contentSlug: type.key,
       });
       if (!row) {
@@ -890,21 +821,40 @@ export async function runAiJob(database, env, jobId, { force = false, logger } =
 }
 
 /* ------------------------------------------------------------------ *
- * 自动运行：不再用 cron。
- * 勾了「启用」的任务，每天在自己的随机时间点（按任务 id + 日期哈希）跑一次；
- * 不勾就只能手动跑（手动接口带 force）。
+ * 自动运行：每天按任务设置的北京时间运行一次。
+ * 未设置时间的老任务保留旧的随机时间兜底；不勾「启用」就只能手动跑（手动接口带 force）。
  * ------------------------------------------------------------------ */
 
 const pad2 = (n) => String(n).padStart(2, '0');
+// AI 任务页的时间统一按北京时间展示和调度（服务器容器可能是 UTC）。
+const SCHEDULE_TZ_OFFSET_MS = 8 * 60 * 60 * 1000;
 
-function dayKeyOf(value) {
+function chinaPartsOf(value) {
   const d = value instanceof Date ? value : new Date(value);
   if (Number.isNaN(d.getTime())) return null;
-  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  const shifted = new Date(d.getTime() + SCHEDULE_TZ_OFFSET_MS);
+  return {
+    dayKey: shifted.toISOString().slice(0, 10),
+    minuteOfDay: shifted.getUTCHours() * 60 + shifted.getUTCMinutes(),
+  };
+}
+
+function dayKeyOf(value) {
+  return chinaPartsOf(value)?.dayKey || null;
+}
+
+function minuteOfDayOf(value) {
+  return chinaPartsOf(value)?.minuteOfDay ?? null;
 }
 
 function formatMinute(minute) {
   return `${pad2(Math.floor(minute / 60))}:${pad2(minute % 60)}`;
+}
+
+function parseScheduleTime(value) {
+  const match = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(String(value || '').trim());
+  if (!match) return null;
+  return Number(match[1]) * 60 + Number(match[2]);
 }
 
 /** 32 位整数混合（splitmix32），避免相邻 id/日期算出相邻时间 */
@@ -921,10 +871,7 @@ export function randomMinuteForJob(jobId, dayKey) {
   return mix32(seed ^ 0x9e3779b9) % 1440;
 }
 
-/**
- * 每分钟被 hook 调用：启用且今天还没跑过、且已过当天随机时间点的任务跑一次。
- * 新建/当天跑过的任务当天不再自动跑，避免"一建就跑"和重复执行。
- */
+/** 每分钟被 hook 调用：启用、今天未跑过、已到设定时间的任务跑一次。 */
 /** 到点后允许执行的窗口（分钟）：错过就等明天，不会半夜补跑 */
 const AI_JOB_RUN_WINDOW = 30;
 
@@ -934,12 +881,14 @@ export async function runDueAiJobs(database, env, logger) {
 
   const now = new Date();
   const dayKey = dayKeyOf(now);
-  const minuteOfDay = now.getHours() * 60 + now.getMinutes();
+  const minuteOfDay = minuteOfDayOf(now);
+  if (!dayKey || minuteOfDay == null) return 0;
   let ran = 0;
 
   for (const row of rows) {
     const job = mapJobRow(row);
-    const target = randomMinuteForJob(job.id, dayKey);
+    // 有具体时间用具体时间；老任务未设置时间时保留原来的随机时间兜底。
+    const target = parseScheduleTime(job.scheduleTime) ?? randomMinuteForJob(job.id, dayKey);
 
     if (minuteOfDay < target) continue;
     if (minuteOfDay - target > AI_JOB_RUN_WINDOW) continue;
@@ -951,7 +900,7 @@ export async function runDueAiJobs(database, env, logger) {
       ran += 1;
       logger?.info?.(
         `内容 AI 工作流 ${job.name}：创建 ${result.created}，失败 ${result.failed}` +
-          `（今日随机时间点 ${formatMinute(target)}）`,
+          `（${job.scheduleTime ? '每天' : '今日随机'} ${formatMinute(target)}，北京时间）`,
       );
     } catch (error) {
       // 失败也记一次运行时间，避免这一分钟内反复重试到晚上

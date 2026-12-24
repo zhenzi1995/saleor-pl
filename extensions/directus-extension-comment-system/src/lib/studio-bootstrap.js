@@ -1,91 +1,10 @@
 import { MODULE_BAR } from './studio-trim.js';
 
-/**
- * 「系统配置 → OIDC / AI」页里的旧版 AI 字段。
- * 整组默认 hidden（旧版评论生成已由「工作流 → AI生成」取代，界面不再露出）；
- * 想临时露出来改值，把对应项的 hidden 改成 false 重启即可。
- */
-const AI_SETTINGS_FIELDS = [
-  {
-    field: 'ai_comment_enabled',
-    hidden: true,
-    interface: 'boolean',
-    width: 'half',
-    sort: 21,
-    label: 'AI 自动评论',
-    note: '开启后每天上午、下午各随机一个时间点跑一轮（按日期固定，重启不会变）。关闭只影响后续生成，存量评论不动',
-  },
-  {
-    field: 'ai_comment_daily_count',
-    hidden: true,
-    interface: 'input',
-    width: 'half',
-    sort: 22,
-    label: '每轮每个渠道条数',
-    note: '每个渠道条目每轮各生成这么多条，一天两轮。例：12 个渠道条目 × 10 条 × 2 轮 = 240 条/天',
-  },
-  {
-    field: 'ai_comment_channel_slug',
-    hidden: true,
-    interface: 'input-multiline',
-    width: 'full',
-    sort: 23,
-    label: 'AI 评论渠道（渠道:语言）',
-    note: '每行一个或逗号分隔，格式「渠道slug:语言码」。语言码用 ISO 639-1：sl 斯洛文尼亚、hr 克罗地亚、pl 波兰、hu 匈牙利、sk 斯洛伐克、ja 日语、en 英语。注意 si 是僧伽罗语，斯洛文尼亚要写 sl（写 si 会自动按 sl 处理）',
-  },
-  {
-    field: 'ai_comment_skus',
-    hidden: true,
-    interface: 'input-code',
-    width: 'full',
-    sort: 24,
-    label: 'AI Comment SKUs',
-    note: '参与自动评论的 SKU 池（JSON 数组），需同时存在于 Saleor 对应渠道',
-    options: { language: 'json' },
-  },
-  {
-    field: 'comment_prompt',
-    hidden: true,
-    interface: 'input-multiline',
-    width: 'full',
-    sort: 25,
-    label: '评论 Prompt',
-    note: '支持 {lang}（语言名）与 {sku} 占位符',
-  },
-  {
-    field: 'ai_summary_enabled',
-    hidden: true,
-    interface: 'boolean',
-    width: 'half',
-    sort: 26,
-    label: 'AI 摘要（旧）',
-    note: '按下面的时间点自动刷新商品摘要',
-  },
-  {
-    field: 'ai_summary_times',
-    hidden: true,
-    interface: 'input-code',
-    width: 'full',
-    sort: 27,
-    label: '摘要运行时间',
-    note: 'JSON 数组，例：["09:00","18:00"]（服务器时区）',
-    options: { language: 'json' },
-  },
-  {
-    field: 'summary_prompt',
-    hidden: true,
-    interface: 'input-multiline',
-    width: 'full',
-    sort: 28,
-    label: '摘要 Prompt',
-    note: '生成 3 条短标签用的提示词',
-  },
-];
-
 // 内容集合的自定义布局（需要在 directus_presets 里为每个用户写入）
 const CONTENT_LAYOUTS = {
   content_entries: 'filter-table',
   content_ai_runs: 'ai-logs',
+  sites: 'site-manage',
   comment_users: 'comment-users',
   content_text_assets: 'content-texts',
   media_files: 'media-library',
@@ -124,8 +43,8 @@ export async function bootstrapContentLayouts(database, logger) {
 export async function bootstrapStudioFields(database, logger) {
   await database.raw(`
     ALTER TABLE app_settings
-      ADD COLUMN IF NOT EXISTS saleor_sync_enabled BOOLEAN NOT NULL DEFAULT FALSE,
-      ADD COLUMN IF NOT EXISTS saleor_skus_by_channel JSONB NOT NULL DEFAULT '{}'::jsonb
+      ADD COLUMN IF NOT EXISTS ai_data_api_url TEXT,
+      ADD COLUMN IF NOT EXISTS ai_data_api_password TEXT
   `);
 
   // 文本库文件夹已从表和接口彻底移除
@@ -143,10 +62,7 @@ export async function bootstrapStudioFields(database, logger) {
       ALTER COLUMN oidc_issuer TYPE TEXT,
       ALTER COLUMN ai_api_url TYPE TEXT,
       ALTER COLUMN ai_api_key TYPE TEXT,
-      ALTER COLUMN ai_model TYPE TEXT,
-      ALTER COLUMN comment_prompt TYPE TEXT,
-      ALTER COLUMN summary_prompt TYPE TEXT,
-      ALTER COLUMN ai_comment_channel_slug TYPE TEXT
+      ALTER COLUMN ai_model TYPE TEXT
   `);
 
   await database.raw(`
@@ -157,109 +73,34 @@ export async function bootstrapStudioFields(database, logger) {
     WHERE collection = 'app_settings'
       AND field IN (
         'oidc_jwks_url', 'oidc_userinfo_url', 'oidc_issuer',
-        'ai_api_url', 'ai_api_key', 'ai_model',
-        'saleor_sync_enabled'
+        'ai_api_url', 'ai_api_key', 'ai_model'
       )
   `);
 
-  // 旧版 AI 评论 / 摘要：字段定义里的 hidden 决定是否显示（渠道/语言、SKU 池、Prompt、摘要隐藏）。
-  for (const def of AI_SETTINGS_FIELDS) {
-    const patch = {
-      hidden: def.hidden === true,
-      readonly: false,
-      required: false,
-      interface: def.interface,
-      width: def.width,
-      sort: def.sort,
-      note: def.note || null,
-      translations: database.raw('?::json', [
-        JSON.stringify([
-          {
-            language: 'zh-CN',
-            translation: def.label,
-            singular: def.label,
-            plural: def.label,
-          },
-        ]),
-      ]),
-      options: def.options ? database.raw('?::json', [JSON.stringify(def.options)]) : null,
-    };
-    const updated = await database('directus_fields')
-      .where({ collection: 'app_settings', field: def.field })
-      .update(patch);
-    if (!updated) {
-      await database('directus_fields').insert({
-        collection: 'app_settings',
-        field: def.field,
-        special: null,
-        ...patch,
-      });
-    }
-  }
-
+  // 旧版 AI 评论/摘要和 Saleor 自动同步的设置列已没有代码使用。
+  // 必须同时删除旧列和 Directus 字段元数据：只删元数据会让 Directus 把旧列
+  // 重新识别成英文名字的新字段（Saleor Sync Enabled / Saleor Skus by Channel）。
   await database.raw(`
-    INSERT INTO directus_fields (collection, field, interface, hidden, readonly, sort, width)
-    SELECT 'app_settings', 'saleor_skus_by_channel', 'input-code', true, true, 15, 'full'
-    WHERE NOT EXISTS (
-      SELECT 1 FROM directus_fields
-      WHERE collection = 'app_settings' AND field = 'saleor_skus_by_channel'
-    )
+    ALTER TABLE app_settings
+      DROP COLUMN IF EXISTS ai_comment_enabled,
+      DROP COLUMN IF EXISTS ai_comment_daily_count,
+      DROP COLUMN IF EXISTS ai_comment_channel_slug,
+      DROP COLUMN IF EXISTS ai_comment_skus,
+      DROP COLUMN IF EXISTS comment_prompt,
+      DROP COLUMN IF EXISTS ai_summary_enabled,
+      DROP COLUMN IF EXISTS ai_summary_times,
+      DROP COLUMN IF EXISTS summary_prompt,
+      DROP COLUMN IF EXISTS saleor_sync_enabled,
+      DROP COLUMN IF EXISTS saleor_skus_by_channel
   `);
   await database.raw(`
-    UPDATE directus_fields
-    SET hidden = true, readonly = true
-    WHERE collection = 'app_settings' AND field = 'saleor_skus_by_channel'
-  `);
-
-  await database.raw(`
-    UPDATE directus_fields
-    SET interface = 'input', width = 'full', hidden = false, required = false
+    DELETE FROM directus_fields
     WHERE collection = 'app_settings'
-      AND field IN ('oidc_jwks_url', 'oidc_userinfo_url', 'oidc_issuer', 'ai_api_url')
-  `);
-
-  await database.raw(`
-    UPDATE directus_fields
-    SET interface = 'input', width = 'half', hidden = false, required = false
-    WHERE collection = 'app_settings'
-      AND field IN ('ai_api_key', 'ai_model')
-  `);
-
-  await database.raw(`
-    UPDATE directus_fields
-    SET hidden = true,
-        required = false
-    WHERE collection = 'app_settings' AND field = 'oidc_token_url'
-  `);
-
-  await database.raw(`
-    INSERT INTO directus_fields (collection, field, interface, hidden, readonly, sort, width, translations, note)
-    SELECT
-      'app_settings',
-      'saleor_sync_enabled',
-      'boolean',
-      false,
-      false,
-      14,
-      'half',
-      '[{"language":"zh-CN","translation":"自动同步 Saleor 商品","singular":"自动同步 Saleor 商品","plural":"自动同步 Saleor 商品"}]'::json,
-      '开启后从 lynkvape.com 拉取商品 slug，写入「产品」并更新 AI Comment Skus（启动时、每天 00:05、保存本页时执行）'
-    WHERE NOT EXISTS (
-      SELECT 1 FROM directus_fields
-      WHERE collection = 'app_settings' AND field = 'saleor_sync_enabled'
-    )
-  `);
-
-  await database.raw(`
-    UPDATE directus_fields
-    SET interface = 'boolean',
-        hidden = false,
-        readonly = false,
-        sort = 14,
-        width = 'half',
-        translations = '[{"language":"zh-CN","translation":"自动同步 Saleor 商品","singular":"自动同步 Saleor 商品","plural":"自动同步 Saleor 商品"}]'::json,
-        note = '开启后从 lynkvape.com 拉取商品 slug，追加到「产品」与 AI Comment Skus（启动时、每天 00:05、保存本页时执行）'
-    WHERE collection = 'app_settings' AND field = 'saleor_sync_enabled'
+      AND field IN (
+        'ai_comment_enabled', 'ai_comment_daily_count', 'ai_comment_channel_slug',
+        'ai_comment_skus', 'comment_prompt', 'ai_summary_enabled', 'ai_summary_times',
+        'summary_prompt', 'saleor_sync_enabled', 'saleor_skus_by_channel'
+      )
   `);
 
   // v2：提交防护（验证码 + 每账号每分钟上限）
@@ -294,6 +135,22 @@ export async function bootstrapStudioFields(database, logger) {
       label: '每账号每分钟提交上限',
       note: '同一账号 1 分钟内最多提交的次数，防刷',
     },
+    {
+      field: 'ai_data_api_url',
+      interface: 'input',
+      width: 'full',
+      sort: 34,
+      label: 'AI 数据接口 URL（统一）',
+      note: '所有 AI 任务共用的唯一数据接口。插件侧提供；POST 请求，固定密码放在 X-Content-Data-Key，返回数组。',
+    },
+    {
+      field: 'ai_data_api_password',
+      interface: 'input',
+      width: 'half',
+      sort: 35,
+      label: 'AI 数据接口固定密码',
+      note: '统一数据接口的固定密码，请求时放在 X-Content-Data-Key header；不写入代码。',
+    },
   ]) {
     const patch = {
       hidden: false,
@@ -326,6 +183,14 @@ export async function bootstrapStudioFields(database, logger) {
       });
     }
   }
+
+  // Turnstile 部署级配置统一走 .env；后台两个输入框隐藏，避免公用系统被误改。
+  // 保留旧字段值作为 env 未配置时的兜底。
+  await database.raw(`
+    UPDATE directus_fields SET hidden = true
+    WHERE collection = 'app_settings'
+      AND field IN ('captcha_site_key', 'captcha_secret_key')
+  `);
 
   // v2：内容列表系统托管列只读（id / 创建时间 / 更新时间 Directus 默认只读）
   await database.raw(`
@@ -400,12 +265,12 @@ export async function bootstrapStudioFields(database, logger) {
     .update({ required: false, hidden: true });
 
   // 内容列表 v2 列的后台元数据
-  // 命名区分：产品 SKU / 条目 Slug / 站点域名 / 销售渠道
+  // 命名：页面 Slug / UUID / 站点域名 / 渠道 Slug
   for (const def of [
-    { field: 'product_sku', sort: 10, label: '产品 SKU', readonly: false, hidden: false },
-    { field: 'slug', sort: 11, label: '条目 Slug', readonly: false, hidden: false },
-    { field: 'domain', sort: 12, label: '站点域名', readonly: false, hidden: false },
-    { field: 'channel_slug', sort: 13, label: '销售渠道', readonly: false, hidden: false },
+    { field: 'product_sku', sort: 10, label: '页面 Slug', readonly: false, hidden: false },
+    { field: 'slug', sort: 11, label: 'UUID', readonly: true, hidden: false },
+    { field: 'domain', sort: 12, label: '域名', readonly: false, hidden: false },
+    { field: 'channel_slug', sort: 13, label: '渠道 Slug', readonly: false, hidden: false },
     { field: 'content_slug', sort: 34, label: '内容类型标识', readonly: true, hidden: true },
   ]) {
     const updated = await database('directus_fields')
@@ -542,8 +407,8 @@ export async function bootstrapStudioFields(database, logger) {
     ['ai_api_url', 'AI 接口地址', 'OpenAI 兼容的完整接口地址，例如 https://api.deepseek.com/chat/completions'],
     ['ai_api_key', 'AI 接口密钥', '接口密钥；保存后会加密存储'],
     ['ai_model', 'AI 模型', '模型名，例如 deepseek-chat'],
-    ['captcha_site_key', '验证码 Site Key', 'Cloudflare Turnstile 的 Site Key；留空则前端不显示验证码'],
-    ['captcha_secret_key', '验证码 Secret Key', 'Cloudflare Turnstile 的 Secret Key；留空则不校验验证码'],
+    ['captcha_site_key', '验证码 Site Key', '由环境变量 CONTENT_TURNSTILE_SITE_KEY 配置；后台不再显示'],
+    ['captcha_secret_key', '验证码 Secret Key', '由环境变量 CONTENT_TURNSTILE_SECRET 配置；后台不再显示'],
     ['sub_limit_per_minute', '每账号每分钟提交上限', '同一账号 1 分钟内最多提交次数，防刷；默认 3'],
   ]) {
     const patch = { note };
@@ -563,5 +428,5 @@ export async function bootstrapStudioFields(database, logger) {
     [moduleBarJson],
   );
 
-  logger?.info?.('Studio 字段 saleor_sync_enabled 与模块栏已就绪');
+  logger?.info?.('Studio 字段与模块栏已就绪');
 }

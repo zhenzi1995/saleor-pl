@@ -73,6 +73,40 @@ cat > "${STAGE}/README-1PANEL.txt" <<'EOF'
      例如 https://24kvape.com）和 CONTENT_PREVIEW_SECRET（随机串）；不填时按钮会提示未配置
   8. 验证码如无法在后台保存，也可在后端 .env 填 CONTENT_TURNSTILE_SITE_KEY /
      CONTENT_TURNSTILE_SECRET；后台 app_settings 已填时优先后台，为空才用环境变量
+  9. 新版前台会在 Logto 登录成功后调用 /public-api/content-user-sync，把用户写入后台
+     「用户管理」；这个接口需要本包提供，否则登录账号要等首次打开「我的评论」才出现
+ 10. 前台 Logto 没指定 API resource 时发的是 opaque access token，扩展会走 OIDC UserInfo
+     校验；确保后台 OIDC 配置为真实的 Logto 地址（issuer / jwks / userinfo，见 .env 示例）。
+     不要把 your-tenant.logto.app 占位符留在 .env 或后台，否则内容接口会 401。
+     未填 UserInfo 或填成占位符时，会按真实 issuer + /me 推断
+ 11. 公开内容接口返回已收敛：自定义界面（评论/摘要/商户档案）不返回 type/fields 和内部状态字段；
+     通用渲染器才返回最小 type 和字段 label/type；content-stats 不再带 type/fields；
+     评论/摘要/商户档案的 data/item 只含各自界面使用的字段，隐藏字段在列表/详情都不输出；
+     管理员预览（带预览 token）保留完整字段以支持预览页
+ 12. 社区内容能力（首次启动一次性迁移；标记存 content_engine_migrations）：
+     - 自动补齐 product_qa / product_evaluation / usage_tutorial 的字段、绑定和默认内容位；
+       usage_tutorial 为全站通用；无内容时移除评测/教程上遗留的 summaries/media 绑定；
+       问答、评测、教程字段的 AI 标记关闭；不改动已有内容，问答已有内容保留。
+     - 新增管理员删除接口：/public-api/content/admin/types|fields|media|sites；
+       有内容禁止删除，不提供强制删除；类型删除先清 content_fields.type_id，保留共享字段定义。
+     - media_files 增加 file_id；媒体删除会删除 Directus 文件与存储对象；被内容引用时拒绝删除。
+     - 图片上传 5MB、视频上传 50MB；反向代理/Cloudflare 需允许相应请求体大小。
+     - 四种删除入口在本包的 Directus 扩展后台；新版前台包用于展示新类型和用户表单。
+     - 审核改为按来源：真实用户提交一律待审核，AI 任务直接发布；类型上的“需要审核”开关和 AI 任务的“生成后自动发布”开关已移除。
+     - 存量 AI 生成草稿在升级时一次性转为已发布；用户提交不会直接公开。
+     - 内容条目 slug 改为系统自动生成的 UUID，页面定位改用 product_sku（页面 Slug）；公开接口的 slug 仍表示页面 Slug，并新增 entry_uuid。
+     - 商品评论保留单评限制；产品评测后端接受用户提交并待审核（前台展示仍由前端开关控制）；评论类型移除手填 created_at 字段，统一用系统时间。
+     - 内容类型编辑不再显示“显示方式 / 作用域”字段（数据库和前台仍使用原值；新建类型默认 product / rich_text）；单评限制开关保留。
+     - 站点管理入口已下线；底层 sites/site_channels 数据暂时保留，供现有域名解析和内容位兼容；AI 任务已不再使用 site_key/domain 归属。
+     - AI 任务改为全局唯一数据接口：系统配置 → OIDC / AI 填 AI 数据接口 URL（统一）和固定密码；AI 任务不再填站点/数据 URL/密码/抽样数/每日上限，按接口返回数组逐条生成，数组多长生成多少条，每条 domain/channel/product 原样使用；每天运行时间按北京时间设置（schedule_time）。
+     - 内容列表移除站点筛选与站点域名显示，只保留渠道筛选。
+     - 系统配置移除“自动同步 Saleor 商品”开关；产品同步不再在启动、每天 00:05、保存系统配置时自动执行。手动同步接口和产品页按钮已移除。旧 products 表保留兼容。
+     - 清理无调用旧代码：旧 AI 评论/摘要、采样 helper、旧评论双写 helper；删除 10 个已停用的 app_settings 旧设置列及字段界面元数据（必须同时 DROP 列，否则 Directus 会把旧列重新识别为英文新字段）。
+     - 如果部署后几分钟内仍能看到旧的 Saleor/AI 设置字段，是 Directus system cache 尚未过期；管理员 POST /utils/cache/clear?system 清缓存即可（或等缓存过期）。
+     - 侧栏界面清理：隐藏左侧模块栏大 logo 和侧栏收合按钮；UI 注入脚本改为 rAF 合并 MutationObserver、删除重复的图标扫描。
+     - 验证码配置统一使用 .env 的 CONTENT_TURNSTILE_SITE_KEY / CONTENT_TURNSTILE_SECRET（env 优先）；系统配置里的验证码 Site Key / Secret Key 两个输入框已隐藏，旧后台值仅作 env 未配置时兜底。
+     - Saleor 插件 SEO 评分从已删除的 /public-api/comments/stats 迁移到 /public-api/content-stats。
+     - AI 接口配置是新增的 app_settings 字段：更新后如果「系统配置 → OIDC / AI」看不到或仍显示未配置，请再重启一次 Directus（扩展 hook 在 schema 快照之后运行）。
 
 容器：
   comment-system-directus  主服务

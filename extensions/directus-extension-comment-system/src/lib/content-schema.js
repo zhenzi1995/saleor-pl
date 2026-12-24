@@ -112,6 +112,90 @@ export function listVisibleData(fields, data) {
   return out;
 }
 
+const GENERIC_PUBLIC_RENDERERS = new Set([
+  'rich_text',
+  'faq_list',
+  'spec_table',
+  'doc_list',
+  'tutorial_list',
+  'regulation_list',
+]);
+
+/**
+ * 公开列表的字段 schema：
+ * - 通用内容段落需要 label/type 来渲染，保留 key/label/type；
+ * - 评论、摘要、商户档案是自定义界面，不返回字段定义；
+ * - 只返回列表可见字段，隐藏字段连“有这个名字”都不暴露。
+ */
+export function publicRenderFields(type, fields) {
+  const renderer = cleanString(type?.renderer, 64);
+  if (type?.key === 'product_summary') return null;
+  // 这些类型由前台自定义组件渲染，type/fields 元数据不被界面使用。
+  if (['product_qa', 'product_evaluation', 'usage_tutorial'].includes(String(type?.key || ''))) {
+    return null;
+  }
+  if (renderer && !GENERIC_PUBLIC_RENDERERS.has(renderer)) return null;
+  return (fields || [])
+    .filter((field) => field.enabled !== false && !field.is_system && !field.list_hidden)
+    .map((field) => ({
+      key: field.key,
+      label: field.label,
+      type: field.field_type,
+    }));
+}
+
+/** 公开列表的数据只保留当前渲染器实际展示的字段。 */
+export function publicContentData(type, data) {
+  const source = asObject(data);
+  const key = String(type?.key || '');
+  const renderer = String(type?.renderer || '');
+  if (key === 'product_review' || renderer === 'review_list') {
+    const out = {};
+    for (const field of ['rating', 'content', 'media']) {
+      if (Object.prototype.hasOwnProperty.call(source, field)) out[field] = source[field];
+    }
+    return out;
+  }
+  if (key === 'product_summary') {
+    return Object.prototype.hasOwnProperty.call(source, 'summaries')
+      ? { summaries: source.summaries }
+      : {};
+  }
+  if (key === 'merchant_profile' || renderer === 'merchant_profile') {
+    const { account, ...rest } = source;
+    return rest;
+  }
+  if (key === 'product_qa') {
+    const out = {};
+    for (const field of ['question', 'answer']) {
+      if (Object.prototype.hasOwnProperty.call(source, field)) out[field] = source[field];
+    }
+    return out;
+  }
+  if (key === 'product_evaluation') {
+    const out = {};
+    for (const field of [
+      'evaluation_title',
+      'evaluation_rating',
+      'evaluation_content',
+      'evaluation_pros',
+      'evaluation_cons',
+      'evaluation_media',
+    ]) {
+      if (Object.prototype.hasOwnProperty.call(source, field)) out[field] = source[field];
+    }
+    return out;
+  }
+  if (key === 'usage_tutorial') {
+    const out = {};
+    for (const field of ['tutorial_title', 'tutorial_content', 'tutorial_media']) {
+      if (Object.prototype.hasOwnProperty.call(source, field)) out[field] = source[field];
+    }
+    return out;
+  }
+  return source;
+}
+
 /** v2：domain 统一为小写完整 host（去掉协议与路径） */
 export function normalizeDomain(value) {
   return cleanString(value, 255)
@@ -134,36 +218,6 @@ export function submitFields(fields) {
   return fields.filter((field) => field.enabled !== false && !field.is_system);
 }
 
-/** 类型 settings：已购买才能提交（兼容旧 verifiedPurchaseOnly） */
-export function typeRequiresVerifiedPurchase(settings) {
-  const cfg = asObject(settings);
-  return cfg.verifiedPurchaseRequired === true || cfg.verifiedPurchaseOnly === true;
-}
-
-/** 评论读路径：entries（JSON）或 comments（旧表） */
-function reviewReadsFromEntries(type, env = process.env) {
-  if (String(env.CONTENT_REVIEW_READ_FROM_ENTRIES || '').trim() === '1') return true;
-  if (String(env.CONTENT_REVIEW_READ_FROM_ENTRIES || '').trim() === '0') return false;
-  const source = asObject(type?.settings).source;
-  return source === 'entries' || source == null || source === '';
-}
-
-/** 非评论类型，或评论已切到 entries */
-export function usesEntriesStore(type, env = process.env) {
-  return !isReviewType(type) || reviewReadsFromEntries(type, env);
-}
-
-/** 评论是否仍双写旧 comments_{slug} 表（默认关；主数据在内容列表） */
-export function reviewWritesComments(type, env = process.env) {
-  if (String(env.CONTENT_REVIEW_DUAL_WRITE || '').trim() === '0') return false;
-  if (String(env.CONTENT_REVIEW_DUAL_WRITE || '').trim() === '1') return true;
-  const settings = asObject(type?.settings);
-  if (settings.writeComments === true) return true;
-  if (settings.writeComments === false) return false;
-  // 仅当显式读旧表时才双写；entries 主路径默认不写旧表
-  return settings.source === 'comments';
-}
-
 /** 对外类型 Key 别名（YAML pinglun → 现网 product_review） */
 const TYPE_KEY_ALIASES = Object.freeze({
   pinglun: 'product_review',
@@ -177,20 +231,12 @@ export function normalizeTypeKey(value) {
   return TYPE_KEY_ALIASES[key] || key;
 }
 
-export function isReviewType(typeOrKey) {
-  if (typeof typeOrKey === 'string') {
-    const key = normalizeTypeKey(typeOrKey);
-    return key === 'product_review';
-  }
-  const key = typeOrKey?.key;
-  return key === 'product_review' || asObject(typeOrKey?.settings).source === 'comments';
-}
-
-export function entryStatusFromSettings(settings, type = null) {
-  if (type && typeof type.moderation === 'boolean') {
-    return type.moderation ? 'pending' : 'published';
-  }
-  return asObject(settings).moderation === true ? 'pending' : 'published';
+/**
+ * 单评限制：同一登录账号对同一商品只允许提交一条。
+ * 由内容类型 settings.onePerUserProduct 控制；前台隐藏表单，后台 content-sub 强制校验。
+ */
+export function isOnePerUserProductEnabled(settings) {
+  return asObject(settings).onePerUserProduct === true;
 }
 
 export function stripHtml(value) {
@@ -223,7 +269,14 @@ function isMediaRef(value) {
   if (typeof value !== 'string') return false;
   const text = value.trim();
   if (!text) return false;
-  return /^https?:\/\//i.test(text) || text.startsWith('/assets/') || text.startsWith('assets/');
+  // 前端上传后返回同域代理地址 /api/pl-file/assets/{id}；Directus 本地 /assets/{id} 也接受。
+  return (
+    /^https?:\/\//i.test(text) ||
+    text.startsWith('/assets/') ||
+    text.startsWith('assets/') ||
+    text.startsWith('/api/pl-file/assets/') ||
+    text.startsWith('/api/pl-file/')
+  );
 }
 
 function choiceValues(options) {
@@ -473,9 +526,10 @@ export function mapSlotRow(row) {
     type: row.type_key || row.key,
     key: row.type_key || row.key,
     label: row.label || row.name,
+    labelI18n: asObject(row.label_i18n),
     renderer: row.renderer,
     position: Number(row.position) || 0,
     displayMode: row.display_mode,
-    settings: asObject(row.type_settings || row.settings),
+    onePerUserProduct: isOnePerUserProductEnabled(row.type_settings),
   };
 }

@@ -151,6 +151,7 @@ CREATE TABLE IF NOT EXISTS content_slots (
   target_id VARCHAR(255),
   type_id UUID NOT NULL REFERENCES content_types(id) ON DELETE CASCADE,
   label VARCHAR(255),
+  label_i18n JSONB NOT NULL DEFAULT '{}'::jsonb,
   position INTEGER NOT NULL DEFAULT 0,
   display_mode VARCHAR(16) NOT NULL DEFAULT 'tab',
   enabled BOOLEAN NOT NULL DEFAULT TRUE

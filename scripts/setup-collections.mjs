@@ -84,7 +84,7 @@ const GROUP_SORT = {
   content_text_assets: 2,
   content_models: 1,
   content_ai_jobs: 2,
-  sites: 1,
+  sites: 2,
   channels: 2,
   app_settings: 1,
   content_ai_logs: 2,
@@ -106,8 +106,9 @@ const HIDDEN_COLLECTIONS = new Set([
   'content_ai_jobs',
   'content_ai_logs',
   'products',
-  // 不绑站/渠：侧栏也不再露出
+  // 站点管理入口保持下线（sites 数据保留兼容）
   'sites',
+  // 不绑站/渠：侧栏也不再露出
   'channels',
 ]);
 
@@ -133,7 +134,7 @@ const COLLECTIONS = [
     icon: 'people',
     note: '评论用户 / AI 用户（邮箱在此查看）',
     display_template: '{{email}}',
-    translation: '用户邮箱',
+    translation: '用户管理',
     sort: 3,
   },
   {
@@ -166,14 +167,14 @@ const COLLECTIONS = [
     icon: 'settings',
     note: 'OIDC + AI 配置（Singleton）',
     singleton: true,
-    display_template: 'OIDC',
-    translation: 'OIDC',
+    display_template: 'OIDC / AI',
+    translation: 'OIDC / AI',
     sort: 2,
   },
   {
     collection: 'content_models',
     icon: 'auto_awesome',
-    note: 'AI 任务配置；生成草稿后去「内容列表」发布；成败看「系统配置 → AI运行记录」',
+    note: 'AI 任务配置；按统一数据接口返回数组逐条生成，结果直接发布；运行记录看「系统配置 → AI运行记录」',
     display_template: 'AI生成',
     translation: 'AI生成',
     sort: 1,
@@ -202,7 +203,7 @@ const COLLECTIONS = [
     icon: 'public',
     note: '站点：24kvape / 各品牌站',
     display_template: '{{name}} ({{key}})',
-    translation: '站点列表',
+    translation: '站点管理',
     sort: 1,
   },
   {
@@ -210,7 +211,7 @@ const COLLECTIONS = [
     icon: 'link',
     note: '站点 ↔ Saleor 渠道',
     display_template: '{{site_key}} → {{channel_slug}}',
-    translation: '站点渠道',
+    translation: '站点渠道（遗留）',
     sort: 9,
   },
   {
@@ -232,7 +233,7 @@ const COLLECTIONS = [
   {
     collection: 'content_entries',
     icon: 'article',
-    note: '审核在这里：筛状态「待审核/草稿」→ 打开改成「已发布」或「已拒绝」。类型勾了「需要审核」时，用户/API 提交进待审核；AI 生成进草稿。',
+    note: '审核在这里：用户提交进待审核；AI 生成直接发布。筛状态「待审核」→ 改成「已发布」或「已拒绝」。',
     display_template: '{{id}}',
     translation: '内容列表',
     sort: 1,
@@ -378,22 +379,6 @@ const COLLECTION_FIELD_META = {
       sort: 8,
       translations: zhTranslation('AI Model'),
     },
-    // 旧评论自动生成/摘要：新「工作流 → AI生成」已替代，不从界面露出
-    ai_comment_enabled: { interface: 'boolean', hidden: true, width: 'half' },
-    ai_comment_daily_count: { interface: 'input', hidden: true, width: 'half' },
-    ai_comment_skus: { interface: 'input-code', hidden: true, width: 'full', options: { language: 'json' } },
-    ai_comment_channel_slug: { interface: 'input-multiline', hidden: true, width: 'full' },
-    comment_prompt: { interface: 'input-multiline', hidden: true, width: 'full' },
-    ai_summary_enabled: { interface: 'boolean', hidden: true, width: 'half' },
-    ai_summary_times: { interface: 'input-code', hidden: true, width: 'full', options: { language: 'json' } },
-    summary_prompt: { interface: 'input-multiline', hidden: true, width: 'full' },
-    saleor_sync_enabled: {
-      interface: 'boolean',
-      width: 'half',
-      sort: 14,
-      translations: zhTranslation('自动同步 Saleor 商品'),
-      note: '开启后从 lynkvape.com 拉取商品 slug，追加到「产品」与 AI Comment Skus（启动时、每天 00:05、保存本页时执行）',
-    },
   },
   sites: {
     key: { interface: 'input', required: true, width: 'half', translations: zhTranslation('站点 Key') },
@@ -432,9 +417,10 @@ const COLLECTION_FIELD_META = {
     },
     moderation: {
       interface: 'boolean',
+      hidden: true,
       width: 'half',
       translations: zhTranslation('需要审核'),
-      note: '默认否。开启后：用户/API 提交进「内容列表」状态=待审核；在内容列表筛「待审核」→ 改成已发布或已拒绝。AI 任务仍写草稿，也在内容列表处理。',
+      note: '旧字段，仅兼容保留；审核按提交来源决定：用户提交进待审核，AI 生成直接发布。',
     },
     enabled: { interface: 'boolean', width: 'half', translations: zhTranslation('启用') },
     site_key: { interface: 'input', hidden: true, width: 'half', translations: zhTranslation('站点 Key') },
@@ -590,7 +576,7 @@ const COLLECTION_FIELD_META = {
       },
       translations: zhTranslation('状态'),
     },
-    product_sku: { interface: 'input', width: 'half', translations: zhTranslation('产品标识') },
+    product_sku: { interface: 'input', width: 'half', translations: zhTranslation('页面 Slug') },
     locale: { interface: 'input', width: 'half', translations: zhTranslation('语言') },
     data: {
       interface: 'input-code',
@@ -689,15 +675,22 @@ const COLLECTION_FIELD_META = {
     target_id: { interface: 'input', width: 'half', translations: zhTranslation('目标 ID'), note: '空 = 全站/所有产品' },
     type_id: { interface: 'input', required: true, width: 'half', translations: zhTranslation('内容类型 ID') },
     label: { interface: 'input', width: 'half', translations: zhTranslation('前台标题') },
+    label_i18n: {
+      interface: 'input-code',
+      options: { language: 'json' },
+      width: 'full',
+      translations: zhTranslation('多语言标题 JSON'),
+      note: '例如 {"sl":"Vprašanja in odgovori","hu":"Kérdések és válaszok"}；为空时回退到前台标题',
+    },
     position: { interface: 'input', width: 'half', translations: zhTranslation('排序') },
     display_mode: {
       interface: 'select-dropdown',
       width: 'half',
       options: { choices: [
-        { text: 'Tab', value: 'tab' },
-        { text: 'Section', value: 'section' },
-        { text: 'Accordion', value: 'accordion' },
-        { text: 'Sidebar', value: 'sidebar' },
+        { text: '标签页', value: 'tab' },
+        { text: '独立区块', value: 'section' },
+        { text: '折叠区块', value: 'accordion' },
+        { text: '侧边栏', value: 'sidebar' },
       ] },
       translations: zhTranslation('展示方式'),
     },
@@ -1061,23 +1054,23 @@ async function deleteCollectionPresets(token, collection) {
 }
 
 async function ensureContentEntriesColumns(token) {
-  await deleteCollectionPresets(token, 'content_entries');
-  console.log('✓ 内容列表：原生表格布局（自带删除/修改/分页）');
+  // 自定义 filter-table 布局由扩展启动时的 bootstrapContentLayouts 设置；
+  // setup 不能再删除 presets，否则会退化成原生表格。
+  console.log('✓ 内容列表：保留 filter-table 自定义布局');
 }
 
 async function ensureContentFieldColumns(token) {
-  await deleteCollectionPresets(token, 'content_fields');
-  console.log('✓ 内容字段：原生表格布局（自带删除/修改/分页）');
+  console.log('✓ 内容字段：保留 content-fields 自定义布局');
 }
 
 async function ensureContentRunsColumns(token) {
-  await deleteCollectionPresets(token, 'content_ai_runs');
-  console.log('✓ AI运行记录：原生表格布局（自带筛选/分页）');
+  // AI 运行记录使用 ai-logs 自定义布局（由启动 bootstrap 设置），不能在 setup 里删预设。
+  console.log('✓ AI运行记录：保留 ai-logs 自定义布局');
 }
 
 async function ensureMediaFilesLayoutPreset(token) {
-  await deleteCollectionPresets(token, 'media_files');
-  await ensureLayoutPreset(token, 'media_files', 'tabular');
+  // 媒体库保留自定义 media-library 布局；不能在 setup 里删预设或改回 tabular。
+  console.log('✓ 媒体库：保留 media-library 自定义布局');
 }
 
 async function ensureContentModelsLayoutPreset(token) {

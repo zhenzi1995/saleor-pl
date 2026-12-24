@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import {
   asJsonArray,
   asObject,
@@ -6,6 +7,8 @@ import {
   mapFieldRow,
   mapSlotRow,
   mapTypeRow,
+  isOnePerUserProductEnabled,
+  normalizeDomain,
   normalizeTypeKey,
   readableData,
 } from './content-schema.js';
@@ -13,6 +16,19 @@ import {
 /** 站点 */
 export async function getSite(database, siteKey) {
   return database('sites').where({ key: siteKey }).first();
+}
+
+/** 请求域名 → sites.domain 对应的站点；多站点前台不依赖构建时 site key。 */
+export async function resolveSiteByHost(database, host) {
+  const hostname = normalizeDomain(host)
+    .replace(/:\d+$/, '')
+    .replace(/^www\./, '');
+  if (!hostname) return null;
+  return database('sites')
+    .whereRaw("LOWER(REPLACE(COALESCE(domain, ''), 'www.', '')) = ?", [hostname])
+    .andWhere({ enabled: true })
+    .orderBy('date_created', 'asc')
+    .first();
 }
 
 /**
@@ -292,6 +308,7 @@ export async function createContentEntry(
     parentUuid = null,
   },
 ) {
+  const entrySlug = cleanString(slug, 255) || randomUUID();
   const authorKind = author?.kind || (author?.id ? 'user' : 'admin');
   const authorId = authorKind === 'user' ? author?.id || null : null;
   const authorAdminId = authorKind === 'admin' ? author?.adminId || null : null;
@@ -316,7 +333,7 @@ export async function createContentEntry(
       data: JSON.stringify(data ?? {}),
       schema_version: schemaVersion,
       domain: domain || null,
-      slug: slug || null,
+      slug: entrySlug,
       // v2 类型标记：所有行都带上类型 key（旧行 NULL，由迁移/回填补）
       content_slug: contentSlug || type?.key || null,
       // 用户账号唯一来源是 data.account（请用 account 字段），不再写顶层 user_id/user_account

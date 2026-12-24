@@ -3,7 +3,7 @@
 		<div class="cm-header">
 			<div>
 				<h1 class="cm-title">AI 生成</h1>
-				<p class="cm-sub">为内容类型配置 AI 任务，按抽样数据生成内容；结果写入「内容列表」（可设为草稿或自动发布）。</p>
+				<p class="cm-sub">为内容类型配置 AI 任务；定时请求统一数据接口，返回数组有几条就生成几条，结果直接发布。</p>
 			</div>
 		</div>
 
@@ -22,7 +22,7 @@
 			<div class="cm-section-head">
 				<div>
 					<h2 class="cm-section-title">AI 任务</h2>
-					<p class="cm-section-sub">每个任务绑定一个内容类型和数据接口；可手动运行，也可每天自动运行。</p>
+					<p class="cm-section-sub">每个任务绑定一个内容类型；可手动运行，也可每天定时运行。数据接口由系统统一配置。</p>
 				</div>
 				<div class="cm-section-actions">
 					<v-button :disabled="!types.length" @click="openAiJobDialog()">
@@ -34,10 +34,17 @@
 				</div>
 			</div>
 
+			<p class="cm-section-sub">
+				统一数据接口：
+				<code v-if="aiDataApiUrl">{{ aiDataApiUrl }}</code>
+				<span v-else>未配置，请到 <a href="/admin/content/app_settings">系统配置 → OIDC / AI</a> 填写 URL 和固定密码</span>
+				· 每天运行时间按北京时间
+			</p>
+
 			<div v-if="!aiJobs.length" class="cm-empty-card">
 				<div class="cm-empty-icon"><v-icon name="auto_awesome" /></div>
 				<div class="cm-empty-title">还没有 AI 任务</div>
-				<div class="cm-empty-sub">创建任务后，点击「立即运行」即可按内容类型批量生成内容。</div>
+				<div class="cm-empty-sub">创建任务后，点击「立即运行」或等到设定时间，按接口返回数组逐条生成。</div>
 				<v-button :disabled="!types.length" @click="openAiJobDialog()">
 					<v-icon name="add" small left />创建 AI 任务
 				</v-button>
@@ -50,8 +57,7 @@
 							<h3 class="cm-job-title">{{ row.name }}</h3>
 							<div class="cm-job-tags">
 								<span class="cm-chip type">{{ typeName(row.typeId) }}</span>
-								<span class="cm-chip" :class="row.enabled ? 'on' : 'off'">{{ row.enabled ? '自动运行' : '仅手动' }}</span>
-								<span class="cm-chip" :class="row.autoPublish ? 'pub' : 'draft'">{{ row.autoPublish ? '生成后自动发布' : '生成草稿' }}</span>
+								<span class="cm-chip" :class="row.enabled ? 'on' : 'off'">{{ row.enabled ? (row.scheduleTime ? `每天 ${row.scheduleTime}` : '自动运行（旧任务随机）') : '仅手动' }}</span>
 							</div>
 						</div>
 						<div class="cm-job-actions">
@@ -78,12 +84,8 @@
 
 					<div class="cm-job-meta">
 						<div class="cm-job-meta-item">
-							<span>数据接口</span>
-							<code :title="row.dataApiUrl || ''">{{ shortUrl(row.dataApiUrl) }}</code>
-						</div>
-						<div class="cm-job-meta-item">
-							<span>每次抽样</span>
-							<strong>{{ row.sampleCount || (row.productSource && row.productSource.count) || 5 }}</strong>
+							<span>每天运行时间（北京时间）</span>
+							<strong>{{ row.enabled ? (row.scheduleTime || '未设置（旧任务随机）') : '仅手动' }}</strong>
 						</div>
 					</div>
 
@@ -163,21 +165,6 @@
 							/>
 						</div>
 						<div class="cm-form-field cm-form-field-full">
-							<div class="cm-label">数据接口 URL</div>
-							<v-input
-								v-model="aiJobForm.dataApiUrl"
-								placeholder="https://你的站/api/public/random-products"
-							/>
-						</div>
-						<div class="cm-form-field">
-							<div class="cm-label">每次抽样 N</div>
-							<v-input v-model="aiJobForm.count" type="number" />
-						</div>
-						<div class="cm-form-field">
-							<div class="cm-label">每日上限</div>
-							<v-input v-model="aiJobForm.dailyLimit" type="number" />
-						</div>
-						<div class="cm-form-field cm-form-field-full">
 							<div class="cm-label">字段配置（ai_enabled）</div>
 							<div v-if="!aiJobFieldRows.length" class="cm-muted">
 								该类型没有标记「允许 AI 生成」的字段
@@ -232,7 +219,7 @@
 										<code v-pre>{{channel}}</code>
 										<code v-pre>{{domain}}</code>
 										<code v-pre>{{sku}}</code>
-										；接口多出来的字段也能用
+										<code v-pre>{{category}}</code>
 									</div>
 								</template>
 							</div>
@@ -249,19 +236,22 @@
 						<div class="cm-form-field cm-form-field-full">
 							<v-checkbox
 								v-model="aiJobForm.enabled"
-								label="启用自动运行（每天随机一个时间点跑一次；不勾选=只手动运行）"
+								label="启用每天定时运行（不勾选=只手动运行）"
 							/>
 						</div>
-						<div class="cm-form-field cm-form-field-full">
-							<v-checkbox
-								v-model="aiJobForm.autoPublish"
-								label="生成后自动发布（不勾选=生成草稿，需手动发布）"
+						<div class="cm-form-field">
+							<div class="cm-label">每天运行时间（北京时间）</div>
+							<v-input
+								v-model="aiJobForm.scheduleTime"
+								type="time"
+								placeholder="HH:MM"
 							/>
+							<div class="cm-muted">仅在启用每天定时运行时生效；按北京时间每天运行一次。</div>
 						</div>
 					</div>
 				</div>
 				<footer class="cm-drawer-foot">
-					<span class="cm-drawer-note">字段配置会随任务保存；任务名称、内容类型可随时调整。</span>
+					<span class="cm-drawer-note">接口返回数组有几条就生成几条，字段和渠道/域名直接按每条数据使用；结果直接发布。</span>
 					<div class="cm-drawer-foot-actions">
 						<button type="button" class="cm-drawer-btn" :disabled="saving" @click="closeAiJobDrawer">取消</button>
 						<button type="button" class="cm-drawer-btn cm-drawer-btn-primary" :disabled="saving" @click="saveAiJob">
@@ -287,7 +277,6 @@ function emptyType() {
 		scope: 'product',
 		renderer: 'rich_text',
 		enabled: true,
-		moderation: false,
 		domainsText: '[]',
 		settingsText: '{}',
 	};
@@ -340,8 +329,7 @@ export default {
 	},
 	data() {
 		return {
-			sites: [],
-			siteKey: '24kvape',
+			aiDataApiUrl: '',
 			types: [],
 			allFields: [],
 			fieldsByType: {},
@@ -357,16 +345,11 @@ export default {
 				id: null,
 				name: '',
 				typeId: '',
-				dataApiUrl: '',
-				dataApiPassword: '',
-				dataApiPasswordSet: false,
 				fieldConfig: {},
 				fieldConfigText: '{}',
 				showRawJson: false,
-				count: 5,
-				dailyLimit: 50,
 				enabled: false,
-				autoPublish: false,
+				scheduleTime: '',
 			},
 		};
 	},
@@ -411,8 +394,8 @@ export default {
 			}
 		};
 		window.addEventListener('keydown', this.onKeydown);
-		await this.loadSites();
 		await this.loadAll();
+		await this.loadAiDataConfig();
 	},
 	beforeUnmount() {
 		if (this.onKeydown) window.removeEventListener('keydown', this.onKeydown);
@@ -420,15 +403,6 @@ export default {
 	methods: {
 		typeName(typeId) {
 			return this.types.find((type) => type.id === typeId)?.name || typeId;
-		},
-		shortUrl(url) {
-			if (!url) return '未配置';
-			try {
-				const parsed = new URL(url);
-				return parsed.host + (parsed.pathname === '/' ? '' : parsed.pathname);
-			} catch {
-				return String(url).slice(0, 40);
-			}
 		},
 		aiRunStatusLabel(status) {
 			const map = {
@@ -466,44 +440,32 @@ export default {
 			const { data } = await this.api.get(`/items/${collection}?${params.toString()}`);
 			return data.data ?? [];
 		},
-		async loadSites() {
+		async loadAiDataConfig() {
 			try {
-				this.sites = await this.getItems('sites', {
-					fields: 'key,name,enabled',
-					sort: 'key',
+				const result = await this.getItems('app_settings', {
+					limit: 1,
+					fields: 'ai_data_api_url',
 				});
-				if (this.sites.length && !this.sites.some((site) => site.key === this.siteKey)) {
-					this.siteKey = this.sites[0].key;
-				}
-			} catch (error) {
-				this.error = this.apiError(error);
+				// app_settings 是 singleton：Directus 可能返回对象，也可能返回单元素数组。
+				const settings = Array.isArray(result) ? result[0] : result;
+				this.aiDataApiUrl = settings?.ai_data_api_url || '';
+			} catch {
+				this.aiDataApiUrl = '';
 			}
 		},
 		async reloadAll() {
-			await this.loadSites();
 			await this.loadAll();
+			await this.loadAiDataConfig();
 		},
 		async loadAll() {
-			if (!this.siteKey) return;
 			this.loading = true;
 			this.error = null;
 			try {
-				// Phase 6：类型全局共享（site_key 为空）；兼容迁移期站点残留
-				const sharedTypes = await this.getItems('content_types', {
-					filter: { site_key: { _null: true } },
+				// 内容类型已经全局共享；AI 任务直接列出全部启用类型。
+				this.types = await this.getItems('content_types', {
 					sort: 'key',
+					filter: { enabled: { _eq: true } },
 				});
-				const siteTypes = await this.getItems('content_types', {
-					filter: { site_key: { _eq: this.siteKey } },
-					sort: 'key',
-				});
-				const typeByKey = new Map();
-				for (const row of [...siteTypes, ...sharedTypes]) {
-					typeByKey.set(row.key, row);
-				}
-				this.types = [...typeByKey.values()].sort((a, b) =>
-					String(a.key).localeCompare(String(b.key)),
-				);
 				const typeIds = this.types.map((type) => type.id);
 				// 类型圈选的字段来自绑定表 content_type_fields（content_fields.type_id 已停用）
 				const bindings = typeIds.length
@@ -596,13 +558,8 @@ export default {
 					id: row.id,
 					name: row.name,
 					typeId: row.typeId,
-					dataApiUrl: row.dataApiUrl || '',
-					dataApiPassword: '',
-					dataApiPasswordSet: Boolean(row.dataApiPasswordSet),
-					count: row.sampleCount || (row.productSource && row.productSource.count) || 5,
-					dailyLimit: row.dailyLimit || 50,
 					enabled: Boolean(row.enabled),
-					autoPublish: Boolean(row.autoPublish),
+					scheduleTime: row.scheduleTime || '',
 					showRawJson: false,
 					fieldConfig,
 					fieldConfigText: JSON.stringify(fieldConfig, null, 2),
@@ -614,13 +571,8 @@ export default {
 					id: null,
 					name: '',
 					typeId,
-					dataApiUrl: '',
-					dataApiPassword: '',
-					dataApiPasswordSet: false,
-					count: 5,
-					dailyLimit: 50,
 					enabled: false,
-					autoPublish: false,
+					scheduleTime: '',
 					showRawJson: false,
 					fieldConfig,
 					fieldConfigText: JSON.stringify(fieldConfig, null, 2),
@@ -642,23 +594,17 @@ export default {
 				} else {
 					this.syncFieldConfigText();
 				}
-				if (!String(this.aiJobForm.dataApiUrl || '').trim()) {
-					throw new Error('请填写数据接口 URL');
+				if (this.aiJobForm.enabled && !String(this.aiJobForm.scheduleTime || '').trim()) {
+					throw new Error('请设置每天运行时间（北京时间）');
 				}
 				const fieldConfig = this.aiJobForm.fieldConfig || {};
 				const payload = {
 					name: this.aiJobForm.name,
 					typeId: this.aiJobForm.typeId,
 					enabled: this.aiJobForm.enabled,
+					scheduleTime: this.aiJobForm.scheduleTime || null,
 					fieldConfig,
-					dataApiUrl: this.aiJobForm.dataApiUrl,
-					sampleCount: Number(this.aiJobForm.count) || 5,
-					dailyLimit: Number(this.aiJobForm.dailyLimit) || 50,
-					autoPublish: Boolean(this.aiJobForm.autoPublish),
 				};
-				if (this.aiJobForm.dataApiPassword) {
-					payload.dataApiPassword = this.aiJobForm.dataApiPassword;
-				}
 				if (this.aiJobForm.id) {
 					await this.api.patch(`/public-api/content/admin/ai-jobs/${this.aiJobForm.id}`, payload);
 				} else {
@@ -674,14 +620,18 @@ export default {
 		},
 		// 后台异步运行：POST 立即返回 202，再轮询列表里的「上次结果」直到出结果
 		async runAiJobNow(row) {
-			if (!confirm(`立即运行「${row.name}」？${row.autoPublish ? '结果会按任务设置自动发布。' : '结果只会写入草稿，请到「内容列表」发布。'}`)) return;
-			if (this.aiRunningId) return;
+			if (!confirm(`立即运行「${row.name}」？接口返回数组有几条就生成几条，结果直接发布。`)) return;
+			if (this.aiRunningId) {
+				alert('另一个 AI 任务正在运行或轮询尚未结束，请等待完成；如果长时间没有结果，请刷新页面后重试。');
+				return;
+			}
 			this.aiRunningId = row.id;
 			this.error = null;
 			const beforeRunId = row.lastRun ? row.lastRun.id : null;
+			const beforeError = row.lastError || '';
 			try {
 				await this.api.post(`/public-api/content/admin/ai-jobs/${row.id}/run`, { force: true });
-				const finished = await this.pollAiRun(row.id, beforeRunId);
+				const finished = await this.pollAiRun(row.id, beforeRunId, beforeError);
 				const job = this.aiJobs.find((item) => item.id === row.id);
 				if (finished && job && job.lastRun) {
 					const run = job.lastRun;
@@ -696,19 +646,26 @@ export default {
 				}
 			} catch (error) {
 				this.error = this.apiError(error);
+				alert('运行失败：' + this.error);
 			} finally {
 				this.aiRunningId = null;
 				await this.loadAiJobs();
 			}
 		},
 		/** 轮询该任务最新一次运行，最多 15 分钟 */
-		async pollAiRun(jobId, beforeRunId) {
+		async pollAiRun(jobId, beforeRunId, beforeError = '') {
 			const deadline = Date.now() + 15 * 60 * 1000;
 			while (Date.now() < deadline) {
 				const job = this.aiJobs.find((item) => item.id === jobId);
-				const run = job && job.lastRun;
+				// 任务可能在轮询期间被删除；立即退出，不能让全局 aiRunningId 卡 15 分钟。
+				if (!job) return true;
+				const run = job.lastRun;
 				if (run && run.status !== 'running' && run.id !== beforeRunId) return true;
 				if (!run && job && job.lastError) return true;
+				// 后台在创建 run 之后异常退出：run 可能仍为 running，但 job.last_error 已更新。
+				if (run && run.status === 'running' && job.lastError && job.lastError !== beforeError) {
+					return true;
+				}
 				await new Promise((resolve) => setTimeout(resolve, 3000));
 				await this.loadAiJobs();
 			}
@@ -990,6 +947,8 @@ export default {
 .cm-job-title { margin: 0 0 6px; font-size: 15px; font-weight: 650; }
 .cm-job-tags { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .cm-chip { padding: 2px 8px; border-radius: 999px; font-size: 11px; border: 1px solid var(--theme--border-color); color: var(--theme--foreground-subdued); background: var(--theme--background-subdued); }
+.cm-chip.site { background: rgba(59,130,246,.16); color: #60a5fa; }
+.cm-chip.site.off { background: rgba(239,68,68,.15); color: #f87171; }
 .cm-chip.type { color: var(--theme--foreground); }
 .cm-chip.on { color: #22c55e; border-color: rgba(34, 197, 94, .3); background: rgba(34, 197, 94, .1); }
 .cm-chip.off { color: #9ca3af; border-color: rgba(156, 163, 175, .3); background: rgba(156, 163, 175, .1); }
