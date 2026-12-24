@@ -4,6 +4,7 @@ import { bootstrapContentLayouts, bootstrapStudioFields } from '../lib/studio-bo
 import { bootstrapContentEngine, bindAccountFieldToType } from '../lib/content-bootstrap.js';
 import { bootstrapContentNav } from '../lib/nav-bootstrap.js';
 import { defaultSiteKey } from '../lib/content-schema.js';
+import { LOGTO_PUBLIC_PATHS } from '../lib/logto-bypass.js';
 import { migrateAiJobPasswords, runDueAiJobs } from '../lib/content-ai-jobs.js';
 import { loadAccountProfiles } from '../lib/content-account.js';
 import { buildPublicUser } from '../lib/user-public.js';
@@ -99,15 +100,8 @@ export default (
 
     const path = String(meta?.req?.path || meta?.req?.url || '').split('?')[0];
     const method = String(meta?.req?.method || '').toUpperCase();
-    // Logto Bearer 会触发 Directus 自身 JWT 校验，这些公开路径需要跳过
-    const LOGTO_BYPASS = [
-      { method: 'POST', path: '/public-api/content-sub' },
-      { method: 'POST', path: '/public-api/content-upload' },
-      { method: 'POST', path: '/public-api/content-my-list' },
-      { method: 'POST', path: '/public-api/content-user-sync' },
-    ];
-    const needsBypass = LOGTO_BYPASS.some(
-      (rule) => method === rule.method && path === rule.path,
+    const needsBypass = LOGTO_PUBLIC_PATHS.some(
+      (rule) => method === rule.method && path === `/public-api${rule.path}`,
     );
 
     if (!needsBypass) return;

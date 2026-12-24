@@ -32,11 +32,10 @@ import { extractBearerToken, resolveContentUserFromToken } from '../lib/oidc.js'
 import { checkPersistentRateLimit } from '../lib/rate-limit.js';
 import { getCaptchaClientIp, verifyTurnstile } from '../lib/captcha.js';
 import { getAppSettings } from '../lib/settings.js';
-import { httpError, sendError } from '../lib/http-response.js';
+import { httpError, route } from '../lib/http-response.js';
 import { verifyPreviewToken } from '../lib/content-preview.js';
 import { readSingleMedia } from '../lib/image-upload.js';
-import { getUploadStorage, mediaUrlForFile } from '../lib/media.js';
-import { Readable } from 'node:stream';
+import { uploadMediaFile } from '../lib/media.js';
 
 /**
  * 内容平台 v2：
@@ -83,6 +82,23 @@ function publicMeta(type, fields) {
 
 function requestLogtoToken(req) {
   return cleanString(req.headers?.['x-logto-access-token'], 2048) || extractBearerToken(req);
+}
+
+/** 公开接口统一登录校验：token 缺失 401 + Logto 解析失败包 401（四处于此收敛）。 */
+async function requireLogtoUser(database, env, req) {
+  const token = requestLogtoToken(req);
+  if (!token) throw httpError(401, '请先登录');
+  try {
+    return await resolveContentUserFromToken(database, env, token);
+  } catch (error) {
+    throw httpError(401, error.message || '登录状态无效');
+  }
+}
+
+/** 429 响应统一形状（Retry-After 头 + error/retryAfter）。 */
+function sendRateLimited(res, rate, message) {
+  res.set('Retry-After', String(rate.retryAfter));
+  return res.status(429).json({ error: message, retryAfter: rate.retryAfter });
 }
 
 /** 多站点：浏览器 Host（BFF 透传）或服务端预取传入的 storefront-host。 */
@@ -336,513 +352,411 @@ async function listQuery(
 
 export function registerContentV2Routes(router, { database, env, logger, services, getSchema }) {
   // 前台据此决定是否渲染验证码组件
-  router.get('/captcha-config', async (req, res) => {
-    try {
-      const settings = await getAppSettings(database);
-      const siteKey = cleanString(env.CONTENT_TURNSTILE_SITE_KEY || settings.captcha_site_key || '', 255);
-      const limit = Math.max(
-        Number(settings.sub_limit_per_minute || env.CONTENT_SUB_PER_MINUTE || 3) || 3,
-        1,
-      );
-      return res.json({ enabled: Boolean(siteKey), siteKey: siteKey || null, subLimitPerMinute: limit });
-    } catch (error) {
-      return sendError(res, error, logger);
-    }
-  });
+  router.get('/captcha-config', route(async (req, res) => {
+    const settings = await getAppSettings(database);
+    const siteKey = cleanString(env.CONTENT_TURNSTILE_SITE_KEY || settings.captcha_site_key || '', 255);
+    const limit = Math.max(
+      Number(settings.sub_limit_per_minute || env.CONTENT_SUB_PER_MINUTE || 3) || 3,
+      1,
+    );
+    return res.json({ enabled: Boolean(siteKey), siteKey: siteKey || null, subLimitPerMinute: limit });
+  }, logger));
 
-  router.post('/content-list', async (req, res) => {
-    try {
-      const body = asObject(req.body);
-      if (!cleanString(body['content-slug'], 64)) throw httpError(400, 'content-slug 必填');
-      const type = await loadType(database, body['content-slug']);
-      const fields = await loadFields(database, type);
-      const { page, pageSize } = normalizePagination(body);
+  router.post('/content-list', route(async (req, res) => {
+    const body = asObject(req.body);
+    if (!cleanString(body['content-slug'], 64)) throw httpError(400, 'content-slug 必填');
+    const type = await loadType(database, body['content-slug']);
+    const fields = await loadFields(database, type);
+    const { page, pageSize } = normalizePagination(body);
 
-      const site = await resolveRequestSite(database, req, body);
-      const filters = {};
-      const domainFilter = site?.domain ? normalizeDomain(site.domain) : normalizeDomain(body.domain);
-      if (domainFilter) filters.domain = domainFilter;
-      if (body.channel) filters.channel_slug = cleanString(body.channel, 128);
-      const pageSlug = cleanString(body.slug, 255);
-      if (pageSlug) filters.product_sku = pageSlug;
-      if (body.status) filters.status = cleanString(body.status, 16);
-      const publishAfter = cleanString(body['publish-after'] ?? body.publish_after ?? '', 32) || null;
-      const publishBefore = cleanString(body['publish-before'] ?? body.publish_before ?? '', 32) || null;
+    const site = await resolveRequestSite(database, req, body);
+    const filters = {};
+    const domainFilter = site?.domain ? normalizeDomain(site.domain) : normalizeDomain(body.domain);
+    if (domainFilter) filters.domain = domainFilter;
+    if (body.channel) filters.channel_slug = cleanString(body.channel, 128);
+    const pageSlug = cleanString(body.slug, 255);
+    if (pageSlug) filters.product_sku = pageSlug;
+    if (body.status) filters.status = cleanString(body.status, 16);
+    const publishAfter = cleanString(body['publish-after'] ?? body.publish_after ?? '', 32) || null;
+    const publishBefore = cleanString(body['publish-before'] ?? body.publish_before ?? '', 32) || null;
 
-      const { rows, total } = await listQuery(database, type, {
-        where: filters,
-        page,
-        pageSize,
-        publishAfter,
-        publishBefore,
-      });
-      const accountInfo = await loadRowAccountInfo(database, rows, fields);
-      return res.json({
-        ...publicMeta(type, fields),
-        items: rows.map((row, index) => mapListRow(row, fields, accountInfo.byIndex[index], type)),
-        total,
-        page,
-        pageSize,
-        totalPages: Math.ceil(total / pageSize) || 0,
-      });
-    } catch (error) {
-      return sendError(res, error, logger);
-    }
-  });
+    const { rows, total } = await listQuery(database, type, {
+      where: filters,
+      page,
+      pageSize,
+      publishAfter,
+      publishBefore,
+    });
+    const accountInfo = await loadRowAccountInfo(database, rows, fields);
+    return res.json({
+      ...publicMeta(type, fields),
+      items: rows.map((row, index) => mapListRow(row, fields, accountInfo.byIndex[index], type)),
+      total,
+      page,
+      pageSize,
+      totalPages: Math.ceil(total / pageSize) || 0,
+    });
+  }, logger));
 
   // 公开评分统计：按 slug 批量聚合，或只回站点/渠道整体 stats。
-  router.post('/content-stats', async (req, res) => {
-    try {
-      const body = asObject(req.body);
-      if (!cleanString(body['content-slug'], 64)) throw httpError(400, 'content-slug 必填');
-      const type = await loadType(database, body['content-slug']);
-      const fields = await loadFields(database, type);
-      const site = await resolveRequestSite(database, req, body);
-      const domain = site?.domain ? normalizeDomain(site.domain) : body.domain ? normalizeDomain(body.domain) : null;
-      const channel = cleanString(body.channel, 128) || null;
-      const slugs = normalizeSlugBatch(body);
-      const query = statsFilterQuery(database, type, { domain, channel, slugs });
-      const select = statsSelect(database);
-      const aggregateRow = await query.clone().select(select).first();
-      const groupedRows = slugs.length
-        ? await query
-            .clone()
-            .select('product_sku', ...select)
-            .groupBy('product_sku')
-        : [];
-      const scale = ratingScaleOf(fields);
-      const statsBySlug = new Map(
-        groupedRows.map((row) => [cleanString(row.product_sku, 255), normalizeRatingStats(row, scale)]),
-      );
-      const emptyStats = normalizeRatingStats(null, scale);
-      const items = slugs.map((slug) => ({
-        slug,
-        stats: statsBySlug.get(slug) || emptyStats,
-      }));
-      const stats = normalizeRatingStats(aggregateRow, scale);
-      return res.json({
-        stats,
-        total: stats.count,
-        items,
-      });
-    } catch (error) {
-      return sendError(res, error, logger);
-    }
-  });
+  router.post('/content-stats', route(async (req, res) => {
+    const body = asObject(req.body);
+    if (!cleanString(body['content-slug'], 64)) throw httpError(400, 'content-slug 必填');
+    const type = await loadType(database, body['content-slug']);
+    const fields = await loadFields(database, type);
+    const site = await resolveRequestSite(database, req, body);
+    const domain = site?.domain ? normalizeDomain(site.domain) : body.domain ? normalizeDomain(body.domain) : null;
+    const channel = cleanString(body.channel, 128) || null;
+    const slugs = normalizeSlugBatch(body);
+    const query = statsFilterQuery(database, type, { domain, channel, slugs });
+    const select = statsSelect(database);
+    const aggregateRow = await query.clone().select(select).first();
+    const groupedRows = slugs.length
+      ? await query
+          .clone()
+          .select('product_sku', ...select)
+          .groupBy('product_sku')
+      : [];
+    const scale = ratingScaleOf(fields);
+    const statsBySlug = new Map(
+      groupedRows.map((row) => [cleanString(row.product_sku, 255), normalizeRatingStats(row, scale)]),
+    );
+    const emptyStats = normalizeRatingStats(null, scale);
+    const items = slugs.map((slug) => ({
+      slug,
+      stats: statsBySlug.get(slug) || emptyStats,
+    }));
+    const stats = normalizeRatingStats(aggregateRow, scale);
+    return res.json({
+      stats,
+      total: stats.count,
+      items,
+    });
+  }, logger));
 
-  router.post('/content-uuid-list', async (req, res) => {
-    try {
-      const body = asObject(req.body);
-      const parentUuid = cleanString(body['content-uuid'], 64);
-      if (!parentUuid) throw httpError(400, 'content-uuid（父级）必填');
-      if (!cleanString(body['content-slug'], 64)) throw httpError(400, 'content-slug 必填');
-      const type = await loadType(database, body['content-slug']);
-      const fields = await loadFields(database, type);
-      const { page, pageSize } = normalizePagination(body);
+  router.post('/content-uuid-list', route(async (req, res) => {
+    const body = asObject(req.body);
+    const parentUuid = cleanString(body['content-uuid'], 64);
+    if (!parentUuid) throw httpError(400, 'content-uuid（父级）必填');
+    if (!cleanString(body['content-slug'], 64)) throw httpError(400, 'content-slug 必填');
+    const type = await loadType(database, body['content-slug']);
+    const fields = await loadFields(database, type);
+    const { page, pageSize } = normalizePagination(body);
 
-      const { rows, total } = await listQuery(database, type, {
-        where: { parent_uuid: parentUuid },
-        page,
-        pageSize,
-      });
-      const accountInfo = await loadRowAccountInfo(database, rows, fields);
-      return res.json({
-        ...publicMeta(type, fields),
-        items: rows.map((row, index) => mapListRow(row, fields, accountInfo.byIndex[index], type)),
-        total,
-        page,
-        pageSize,
-        totalPages: Math.ceil(total / pageSize) || 0,
-      });
-    } catch (error) {
-      return sendError(res, error, logger);
-    }
-  });
+    const { rows, total } = await listQuery(database, type, {
+      where: { parent_uuid: parentUuid },
+      page,
+      pageSize,
+    });
+    const accountInfo = await loadRowAccountInfo(database, rows, fields);
+    return res.json({
+      ...publicMeta(type, fields),
+      items: rows.map((row, index) => mapListRow(row, fields, accountInfo.byIndex[index], type)),
+      total,
+      page,
+      pageSize,
+      totalPages: Math.ceil(total / pageSize) || 0,
+    });
+  }, logger));
 
   // 前台登录后立即调用：只做 Logto token 校验 + 用户 upsert，不读取任何评论内容。
   // 让后台「用户管理」不再依赖用户先打开「我的评论」或提交内容才出现登录账号。
-  router.post('/content-user-sync', async (req, res) => {
-    try {
-      const token = requestLogtoToken(req);
-      if (!token) throw httpError(401, '请先登录');
-      let user;
-      try {
-        user = await resolveContentUserFromToken(database, env, token);
-      } catch (error) {
-        throw httpError(401, error.message || '登录状态无效');
-      }
-      return res.json({ ok: true });
-    } catch (error) {
-      return sendError(res, error, logger);
-    }
-  });
+  router.post('/content-user-sync', route(async (req, res) => {
+    await requireLogtoUser(database, env, req);
+    return res.json({ ok: true });
+  }, logger));
 
   // 我的内容列表：Logto token 决定账号，可看自己未公开/待审条目（channel 可选）。
-  router.post('/content-my-list', async (req, res) => {
-    try {
-      const body = asObject(req.body);
-      if (!cleanString(body['content-slug'], 64)) throw httpError(400, 'content-slug 必填');
-      const token = requestLogtoToken(req);
-      if (!token) throw httpError(401, '请先登录');
-      let user;
-      try {
-        user = await resolveContentUserFromToken(database, env, token);
-      } catch (error) {
-        throw httpError(401, error.message || '登录状态无效');
-      }
-      const type = await loadType(database, body['content-slug']);
-      const fields = await loadFields(database, type);
-      const accountField = pickAccountField(fields);
-      if (!accountField) throw httpError(400, '该内容类型未配置 account 字段，无法查询我的内容');
-      const { page, pageSize } = normalizePagination(body);
-      const site = await resolveRequestSite(database, req, body);
-      const domain = site?.domain ? normalizeDomain(site.domain) : body.domain ? normalizeDomain(body.domain) : null;
-      const channel = cleanString(body.channel, 128) || null;
-      const slug = cleanString(body.slug, 255) || null;
-      let base = database('content_entries')
-        .where({ type_id: type.id })
-        .whereRaw('data->>? = ?', [accountField.key, user.user_account]);
-      if (domain) base = base.where('domain', domain);
-      if (channel) base = base.where('channel_slug', channel);
-      if (slug) base = base.where('product_sku', slug);
-      const countRow = await base.clone().count({ count: '*' }).first();
-      const total = Number(countRow?.count ?? 0);
-      const rows = await base
-        .clone()
-        .orderByRaw('date_created DESC')
-        .limit(pageSize)
-        .offset((page - 1) * pageSize);
-      const accountInfo = await loadRowAccountInfo(database, rows, fields);
-      return res.json({
-        ...publicMeta(type, fields),
-        items: rows.map((row, index) => mapListRow(row, fields, accountInfo.byIndex[index], type)),
-        total,
-        page,
-        pageSize,
-        totalPages: Math.ceil(total / pageSize) || 0,
-      });
-    } catch (error) {
-      return sendError(res, error, logger);
+  router.post('/content-my-list', route(async (req, res) => {
+    const body = asObject(req.body);
+    if (!cleanString(body['content-slug'], 64)) throw httpError(400, 'content-slug 必填');
+    const user = await requireLogtoUser(database, env, req);
+    const type = await loadType(database, body['content-slug']);
+    const fields = await loadFields(database, type);
+    const accountField = pickAccountField(fields);
+    if (!accountField) throw httpError(400, '该内容类型未配置 account 字段，无法查询我的内容');
+    const { page, pageSize } = normalizePagination(body);
+    const site = await resolveRequestSite(database, req, body);
+    const domain = site?.domain ? normalizeDomain(site.domain) : body.domain ? normalizeDomain(body.domain) : null;
+    const channel = cleanString(body.channel, 128) || null;
+    const slug = cleanString(body.slug, 255) || null;
+    let base = database('content_entries')
+      .where({ type_id: type.id })
+      .whereRaw('data->>? = ?', [accountField.key, user.user_account]);
+    if (domain) base = base.where('domain', domain);
+    if (channel) base = base.where('channel_slug', channel);
+    if (slug) base = base.where('product_sku', slug);
+    const countRow = await base.clone().count({ count: '*' }).first();
+    const total = Number(countRow?.count ?? 0);
+    const rows = await base
+      .clone()
+      .orderByRaw('date_created DESC')
+      .limit(pageSize)
+      .offset((page - 1) * pageSize);
+    const accountInfo = await loadRowAccountInfo(database, rows, fields);
+    return res.json({
+      ...publicMeta(type, fields),
+      items: rows.map((row, index) => mapListRow(row, fields, accountInfo.byIndex[index], type)),
+      total,
+      page,
+      pageSize,
+      totalPages: Math.ceil(total / pageSize) || 0,
+    });
+  }, logger));
+
+  router.post('/content-user-list', route(async (req, res) => {
+    const body = asObject(req.body);
+    const userAccount = cleanString(body['user-account'], 255);
+    if (!userAccount) throw httpError(400, 'user-account 必填');
+    if (!cleanString(body['content-slug'], 64)) throw httpError(400, 'content-slug 必填');
+    const type = await loadType(database, body['content-slug']);
+    const fields = await loadFields(database, type);
+    const accountField = pickAccountField(fields);
+    if (!accountField) {
+      throw httpError(400, '该内容类型未配置 account 字段，无法按用户账号查询');
     }
-  });
+    const { page, pageSize } = normalizePagination(body);
 
-  router.post('/content-user-list', async (req, res) => {
-    try {
-      const body = asObject(req.body);
-      const userAccount = cleanString(body['user-account'], 255);
-      if (!userAccount) throw httpError(400, 'user-account 必填');
-      if (!cleanString(body['content-slug'], 64)) throw httpError(400, 'content-slug 必填');
-      const type = await loadType(database, body['content-slug']);
-      const fields = await loadFields(database, type);
-      const accountField = pickAccountField(fields);
-      if (!accountField) {
-        throw httpError(400, '该内容类型未配置 account 字段，无法按用户账号查询');
-      }
-      const { page, pageSize } = normalizePagination(body);
+    const { rows, total } = await listQuery(database, type, {
+      where: {},
+      accountFilter: { key: accountField.key, value: userAccount },
+      page,
+      pageSize,
+    });
+    const accountInfo = await loadRowAccountInfo(database, rows, fields);
+    return res.json({
+      ...publicMeta(type, fields),
+      items: rows.map((row, index) => mapListRow(row, fields, accountInfo.byIndex[index], type)),
+      total,
+      page,
+      pageSize,
+      totalPages: Math.ceil(total / pageSize) || 0,
+    });
+  }, logger));
 
-      const { rows, total } = await listQuery(database, type, {
-        where: {},
-        accountFilter: { key: accountField.key, value: userAccount },
-        page,
-        pageSize,
-      });
-      const accountInfo = await loadRowAccountInfo(database, rows, fields);
-      return res.json({
-        ...publicMeta(type, fields),
-        items: rows.map((row, index) => mapListRow(row, fields, accountInfo.byIndex[index], type)),
-        total,
-        page,
-        pageSize,
-        totalPages: Math.ceil(total / pageSize) || 0,
-      });
-    } catch (error) {
-      return sendError(res, error, logger);
-    }
-  });
+  router.post('/content-detail', route(async (req, res) => {
+    const body = asObject(req.body);
+    const uuid = cleanString(body['content-uuid'], 64);
+    if (!uuid) throw httpError(400, 'content-uuid 必填');
 
-  router.post('/content-detail', async (req, res) => {
-    try {
-      const body = asObject(req.body);
-      const uuid = cleanString(body['content-uuid'], 64);
-      if (!uuid) throw httpError(400, 'content-uuid 必填');
-
-      const row = await visibleStatus(database('content_entries').where({ id: uuid })).first();
-      if (!row) throw httpError(404, '内容不存在');
-      const type = await database('content_types').where({ id: row.type_id }).first();
-      if (!type) throw httpError(404, '内容类型不存在');
-      const fields = await loadFields(database, { id: row.type_id });
-      const accountInfo = await loadRowAccountInfo(database, [row], fields);
-      return res.json({
-        ...publicDetailMeta(type, fields),
-        ...mapDetailRow(row, fields, accountInfo.byIndex[0], type),
-      });
-    } catch (error) {
-      return sendError(res, error, logger);
-    }
-  });
+    const row = await visibleStatus(database('content_entries').where({ id: uuid })).first();
+    if (!row) throw httpError(404, '内容不存在');
+    const type = await database('content_types').where({ id: row.type_id }).first();
+    if (!type) throw httpError(404, '内容类型不存在');
+    const fields = await loadFields(database, { id: row.type_id });
+    const accountInfo = await loadRowAccountInfo(database, [row], fields);
+    return res.json({
+      ...publicDetailMeta(type, fields),
+      ...mapDetailRow(row, fields, accountInfo.byIndex[0], type),
+    });
+  }, logger));
 
   // 预览：只能凭管理员签发的 token 读单条草稿/定时内容。
-  router.post('/content-preview', async (req, res) => {
-    try {
-      const body = asObject(req.body);
-      const data = verifyPreviewToken(env, body.token);
-      if (!data) throw httpError(401, '预览链接无效或已过期');
-      const row = await database('content_entries').where({ id: data.e }).first();
-      if (!row) throw httpError(404, '内容不存在');
-      if (data.t && row.type_id !== data.t) throw httpError(403, '预览 token 与内容不匹配');
-      const type = await database('content_types').where({ id: row.type_id }).first();
-      if (!type) throw httpError(404, '内容类型不存在');
-      const fields = await loadFields(database, { id: row.type_id });
-      const accountInfo = await loadRowAccountInfo(database, [row], fields);
-      const item = mapPreviewRow(row, fields, accountInfo.byIndex[0]);
-      return res.json({
-        type: publicType(type),
-        fields: readableFields(fields),
-        items: [item],
-        total: 1,
-        page: 1,
-        pageSize: 1,
-        totalPages: 1,
-      });
-    } catch (error) {
-      return sendError(res, error, logger);
-    }
-  });
+  router.post('/content-preview', route(async (req, res) => {
+    const body = asObject(req.body);
+    const data = verifyPreviewToken(env, body.token);
+    if (!data) throw httpError(401, '预览链接无效或已过期');
+    const row = await database('content_entries').where({ id: data.e }).first();
+    if (!row) throw httpError(404, '内容不存在');
+    if (data.t && row.type_id !== data.t) throw httpError(403, '预览 token 与内容不匹配');
+    const type = await database('content_types').where({ id: row.type_id }).first();
+    if (!type) throw httpError(404, '内容类型不存在');
+    const fields = await loadFields(database, { id: row.type_id });
+    const accountInfo = await loadRowAccountInfo(database, [row], fields);
+    const item = mapPreviewRow(row, fields, accountInfo.byIndex[0]);
+    return res.json({
+      type: publicType(type),
+      fields: readableFields(fields),
+      items: [item],
+      total: 1,
+      page: 1,
+      pageSize: 1,
+      totalPages: 1,
+    });
+  }, logger));
 
   // 内容位（产品/分类/全局）；复用站点 key 的 content_slots。
-  router.post('/content-slots', async (req, res) => {
-    try {
-      const body = asObject(req.body);
-      const site = await resolveRequestSite(database, req, body);
-      const siteKey =
-        site?.key || cleanString(body.site, 64) || defaultSiteKey(env);
-      if (!siteKey) throw httpError(400, 'site 必填');
-      const scope = ['product', 'category', 'global'].includes(body.scope)
-        ? body.scope
-        : 'product';
-      const productSku = cleanString(body.productSku, 255) || null;
-      const targetId = cleanString(body.target, 255) || null;
-      const slots = await listContentSlots(database, {
-        siteKey,
-        scope,
-        productSku,
-        targetId,
-      });
-      return res.json(slots);
-    } catch (error) {
-      return sendError(res, error, logger);
-    }
-  });
+  router.post('/content-slots', route(async (req, res) => {
+    const body = asObject(req.body);
+    const site = await resolveRequestSite(database, req, body);
+    const siteKey =
+      site?.key || cleanString(body.site, 64) || defaultSiteKey(env);
+    if (!siteKey) throw httpError(400, 'site 必填');
+    const scope = ['product', 'category', 'global'].includes(body.scope)
+      ? body.scope
+      : 'product';
+    const productSku = cleanString(body.productSku, 255) || null;
+    const targetId = cleanString(body.target, 255) || null;
+    const slots = await listContentSlots(database, {
+      siteKey,
+      scope,
+      productSku,
+      targetId,
+    });
+    return res.json(slots);
+  }, logger));
 
   // 公开点赞（保持旧语义：按 content UUID 增减 data.likes）。
-  router.post('/content-like', async (req, res) => {
-    try {
-      const body = asObject(req.body);
-      const id = cleanString(body['content-uuid'] || body.id, 64);
-      if (!id) throw httpError(400, 'content-uuid 必填');
-      const type = await loadType(database, body['content-slug']);
-      const action = body.action === 'unlike' ? 'unlike' : 'like';
-      const delta = action === 'unlike' ? -1 : 1;
-      const result = await database.raw(
-        `UPDATE content_entries
-         SET data = jsonb_set(
-           data,
-           '{likes}',
-           to_jsonb(GREATEST(0, COALESCE((CASE WHEN data->>'likes' ~ '^[0-9]+$' THEN data->>'likes' END)::int, 0) + ?))
-         ),
-         date_updated = NOW()
-         WHERE id = ? AND type_id = ?
-           AND ${VISIBLE_STATUS_SQL}
-         RETURNING id, (data->>'likes')::int AS likes`,
-        [delta, id, type.id],
-      );
-      if (!result.rows?.length) throw httpError(404, '内容不存在');
-      return res.json({ id: result.rows[0].id, likes: Number(result.rows[0].likes) || 0 });
-    } catch (error) {
-      return sendError(res, error, logger);
-    }
-  });
+  router.post('/content-like', route(async (req, res) => {
+    const body = asObject(req.body);
+    const id = cleanString(body['content-uuid'] || body.id, 64);
+    if (!id) throw httpError(400, 'content-uuid 必填');
+    const type = await loadType(database, body['content-slug']);
+    const action = body.action === 'unlike' ? 'unlike' : 'like';
+    const delta = action === 'unlike' ? -1 : 1;
+    const result = await database.raw(
+      `UPDATE content_entries
+       SET data = jsonb_set(
+         data,
+         '{likes}',
+         to_jsonb(GREATEST(0, COALESCE((CASE WHEN data->>'likes' ~ '^[0-9]+$' THEN data->>'likes' END)::int, 0) + ?))
+       ),
+       date_updated = NOW()
+       WHERE id = ? AND type_id = ?
+         AND ${VISIBLE_STATUS_SQL}
+       RETURNING id, (data->>'likes')::int AS likes`,
+      [delta, id, type.id],
+    );
+    if (!result.rows?.length) throw httpError(404, '内容不存在');
+    return res.json({ id: result.rows[0].id, likes: Number(result.rows[0].likes) || 0 });
+  }, logger));
 
   // 评论晒图上传：x-logto-access-token / Authorization Bearer；文件由扩展服务端权限写入。
-  router.post('/content-upload', async (req, res) => {
-    try {
-      const token = requestLogtoToken(req);
-      if (!token) throw httpError(401, '请先登录');
-      let user;
-      try {
-        user = await resolveContentUserFromToken(database, env, token);
-      } catch (error) {
-        throw httpError(401, error.message || '登录状态无效');
-      }
+  router.post('/content-upload', route(async (req, res) => {
+    const user = await requireLogtoUser(database, env, req);
 
-      const rate = await checkPersistentRateLimit(database, `v2:upload:${user.id}`, {
-        limit: 20,
-        windowMs: 60 * 1000,
-      });
-      if (!rate.allowed) {
-        res.set('Retry-After', String(rate.retryAfter));
-        return res.status(429).json({ error: '上传太频繁，请稍后再试', retryAfter: rate.retryAfter });
-      }
+    const rate = await checkPersistentRateLimit(database, `v2:upload:${user.id}`, {
+      limit: 20,
+      windowMs: 60 * 1000,
+    });
+    if (!rate.allowed) return sendRateLimited(res, rate, '上传太频繁，请稍后再试');
 
-      const contentType = String(req.headers['content-type'] || '');
-      if (!contentType.toLowerCase().startsWith('multipart/form-data')) {
-        throw httpError(400, '需要 multipart/form-data');
-      }
-      const file = await readSingleMedia(req);
-      const filesService = new services.FilesService({
-        schema: await getSchema(),
-        accountability: null,
-      });
-      const storage = getUploadStorage(env);
-      const id = await filesService.uploadOne(Readable.from(file.buffer), {
-        filename_download: file.filename,
-        type: file.mimeType,
-        storage,
-      });
-      const fileRow = await database('directus_files').where({ id }).first();
-      return res.json({
-        id,
-        url: mediaUrlForFile(env, fileRow),
-      });
-    } catch (error) {
-      return sendError(res, error, logger);
+    const contentType = String(req.headers['content-type'] || '');
+    if (!contentType.toLowerCase().startsWith('multipart/form-data')) {
+      throw httpError(400, '需要 multipart/form-data');
     }
-  });
+    const file = await readSingleMedia(req);
+    const { id, url } = await uploadMediaFile({ database, env, services, getSchema, file });
+    return res.json({ id, url });
+  }, logger));
 
-  router.post('/content-sub', async (req, res) => {
-    try {
-      const body = asObject(req.body);
+  router.post('/content-sub', route(async (req, res) => {
+    const body = asObject(req.body);
 
-      // 验证码（配置了 secret 才校验；先于登录，挡住无差别脚本）
-      const settings = await getAppSettings(database);
-      const captchaSecret = cleanString(
-        env.CONTENT_TURNSTILE_SECRET || settings.captcha_secret_key || '',
-        255,
+    // 验证码（配置了 secret 才校验；先于登录，挡住无差别脚本）
+    const settings = await getAppSettings(database);
+    const captchaSecret = cleanString(
+      env.CONTENT_TURNSTILE_SECRET || settings.captcha_secret_key || '',
+      255,
+    );
+    if (captchaSecret) {
+      const captchaToken = cleanString(
+        body['captcha-token'] || body.captchaToken || req.headers['x-captcha-token'] || '',
+        2048,
       );
-      if (captchaSecret) {
-        const captchaToken = cleanString(
-          body['captcha-token'] || body.captchaToken || req.headers['x-captcha-token'] || '',
-          2048,
-        );
-        const captcha = await verifyTurnstile(captchaSecret, captchaToken, getCaptchaClientIp(req));
-        if (!captcha.ok) throw httpError(400, captcha.error);
-      }
-
-      // 一律要求登录：身份从 token 来，body 里的 user-account 忽略
-      const token =
-        String(req.headers['x-logto-access-token'] || '').trim() ||
-        extractBearerToken(req);
-      if (!token) throw httpError(401, '请先登录');
-
-      let user;
-      try {
-        user = await resolveContentUserFromToken(database, env, token);
-      } catch (error) {
-        throw httpError(401, error.message || '登录状态无效');
-      }
-
-      const site = await resolveRequestSite(database, req, body);
-      const domain = site?.domain ? normalizeDomain(site.domain) : normalizeDomain(body.domain);
-      if (!domain) throw httpError(400, 'domain 必填');
-      const channel = cleanString(body.channel, 128);
-      if (!channel) throw httpError(400, 'channel 必填');
-      const slug = cleanString(body.slug, 255);
-      if (!slug) throw httpError(400, 'slug 必填');
-      const type = await loadType(database, body['content-slug']);
-      const fields = await loadFields(database, type);
-      const accountField = pickAccountField(fields);
-      const data = body.data && typeof body.data === 'object' ? body.data : null;
-      if (!data) throw httpError(400, 'data 必填且为 JSON 对象');
-      const submittedData = { ...data };
-      // 账号由登录态写入，忽略客户端伪造的 account
-      if (accountField) delete submittedData[accountField.key];
-
-      const parentUuid = cleanString(body['content-uuid'], 64) || null;
-      if (parentUuid) {
-        const parent = await database('content_entries').where({ id: parentUuid }).first();
-        if (!parent) throw httpError(404, '父级内容不存在');
-      }
-
-      // 单评限制，由内容类型 settings.onePerUserProduct 控制。
-      // 在服务端强制校验，直接调用 API 也不能重复提交。
-      if (isOnePerUserProductEnabled(type.settings)) {
-        if (!accountField) {
-          throw httpError(400, '该内容类型未配置用户账号字段，无法执行单评限制');
-        }
-        let duplicateQuery = database('content_entries')
-          .where({ type_id: type.id, product_sku: slug })
-          .whereRaw('data->>? = ?', [accountField.key, user.user_account]);
-        if (site?.key) {
-          duplicateQuery = duplicateQuery.andWhere({ site_key: site.key });
-        } else if (domain) {
-          duplicateQuery = duplicateQuery.andWhere({ domain });
-        }
-        const existingEntry = await duplicateQuery.first('id');
-        if (existingEntry) {
-          throw httpError(409, '该产品你已经提交过，不能重复提交');
-        }
-      }
-
-      // 每账号每分钟上限（可配置，默认 3 次/分钟）
-      const subPerMinute = Math.max(
-        Number(settings.sub_limit_per_minute || env.CONTENT_SUB_PER_MINUTE || 3) || 3,
-        1,
-      );
-      // 按账号全局计数（不区分域名/类型），PG 共享状态，跨进程/重启有效。
-      const rate = await checkPersistentRateLimit(
-        database,
-        `v2:sub:${user.id}`,
-        { limit: subPerMinute, windowMs: 60 * 1000 },
-      );
-      if (!rate.allowed) {
-        res.set('Retry-After', String(rate.retryAfter));
-        return res.status(429).json({ error: '提交太频繁，请稍后再试', retryAfter: rate.retryAfter });
-      }
-
-      const validationFields = accountField
-        ? fields.filter((field) => field.key !== accountField.key)
-        : fields;
-      const checked = validateContentData(validationFields, submittedData);
-      if (!checked.ok) {
-        throw httpError(400, checked.errors.join('；') || '提交内容不合法');
-      }
-      if (accountField) {
-        checked.data[accountField.key] = user.user_account;
-      }
-
-      // 真实用户提交一律待审核；AI 任务在 content-ai-jobs 内直接发布。
-      const status = 'pending';
-      const [created] = await database('content_entries')
-        .insert({
-          type_id: type.id,
-          site_key: site?.key || null,
-          channel_slug: channel,
-          product_sku: slug, // 旧列兼容：老读路径按 product 过滤时也能命中
-          locale: null,
-          author_kind: 'user',
-          author_id: null,
-          author_admin_id: null,
-          author_name: maskEmailForPublic(user.email) || maskAccountForPublic(user.user_account),
-          author_avatar: user.avatar || null,
-          status,
-          published_at: null,
-          publish_at: null,
-          domain,
-          slug: randomUUID(),
-          parent_uuid: parentUuid,
-          content_slug: type.key,
-          data: JSON.stringify(checked.data),
-          schema_version: 2,
-        })
-        .returning('*');
-
-      const accountInfo = await loadRowAccountInfo(database, [created], fields);
-      return res.status(201).json({
-        ...mapListRow(created, fields, accountInfo.byIndex[0], type),
-        updated_at: created.date_updated,
-      });
-    } catch (error) {
-      return sendError(res, error, logger);
+      const captcha = await verifyTurnstile(captchaSecret, captchaToken, getCaptchaClientIp(req));
+      if (!captcha.ok) throw httpError(400, captcha.error);
     }
-  });
+
+    // 一律要求登录：身份从 token 来，body 里的 user-account 忽略
+    const user = await requireLogtoUser(database, env, req);
+
+    const site = await resolveRequestSite(database, req, body);
+    const domain = site?.domain ? normalizeDomain(site.domain) : normalizeDomain(body.domain);
+    if (!domain) throw httpError(400, 'domain 必填');
+    const channel = cleanString(body.channel, 128);
+    if (!channel) throw httpError(400, 'channel 必填');
+    const slug = cleanString(body.slug, 255);
+    if (!slug) throw httpError(400, 'slug 必填');
+    const type = await loadType(database, body['content-slug']);
+    const fields = await loadFields(database, type);
+    const accountField = pickAccountField(fields);
+    const data = body.data && typeof body.data === 'object' ? body.data : null;
+    if (!data) throw httpError(400, 'data 必填且为 JSON 对象');
+    const submittedData = { ...data };
+    // 账号由登录态写入，忽略客户端伪造的 account
+    if (accountField) delete submittedData[accountField.key];
+
+    const parentUuid = cleanString(body['content-uuid'], 64) || null;
+    if (parentUuid) {
+      const parent = await database('content_entries').where({ id: parentUuid }).first();
+      if (!parent) throw httpError(404, '父级内容不存在');
+    }
+
+    // 单评限制，由内容类型 settings.onePerUserProduct 控制。
+    // 在服务端强制校验，直接调用 API 也不能重复提交。
+    if (isOnePerUserProductEnabled(type.settings)) {
+      if (!accountField) {
+        throw httpError(400, '该内容类型未配置用户账号字段，无法执行单评限制');
+      }
+      let duplicateQuery = database('content_entries')
+        .where({ type_id: type.id, product_sku: slug })
+        .whereRaw('data->>? = ?', [accountField.key, user.user_account]);
+      if (site?.key) {
+        duplicateQuery = duplicateQuery.andWhere({ site_key: site.key });
+      } else if (domain) {
+        duplicateQuery = duplicateQuery.andWhere({ domain });
+      }
+      const existingEntry = await duplicateQuery.first('id');
+      if (existingEntry) {
+        throw httpError(409, '该产品你已经提交过，不能重复提交');
+      }
+    }
+
+    // 每账号每分钟上限（可配置，默认 3 次/分钟）
+    const subPerMinute = Math.max(
+      Number(settings.sub_limit_per_minute || env.CONTENT_SUB_PER_MINUTE || 3) || 3,
+      1,
+    );
+    // 按账号全局计数（不区分域名/类型），PG 共享状态，跨进程/重启有效。
+    const rate = await checkPersistentRateLimit(
+      database,
+      `v2:sub:${user.id}`,
+      { limit: subPerMinute, windowMs: 60 * 1000 },
+    );
+    if (!rate.allowed) return sendRateLimited(res, rate, '提交太频繁，请稍后再试');
+
+    const validationFields = accountField
+      ? fields.filter((field) => field.key !== accountField.key)
+      : fields;
+    const checked = validateContentData(validationFields, submittedData);
+    if (!checked.ok) {
+      throw httpError(400, checked.errors.join('；') || '提交内容不合法');
+    }
+    if (accountField) {
+      checked.data[accountField.key] = user.user_account;
+    }
+
+    // 真实用户提交一律待审核；AI 任务在 content-ai-jobs 内直接发布。
+    const status = 'pending';
+    const [created] = await database('content_entries')
+      .insert({
+        type_id: type.id,
+        site_key: site?.key || null,
+        channel_slug: channel,
+        product_sku: slug, // 旧列兼容：老读路径按 product 过滤时也能命中
+        locale: null,
+        author_kind: 'user',
+        author_id: null,
+        author_admin_id: null,
+        author_name: maskEmailForPublic(user.email) || maskAccountForPublic(user.user_account),
+        author_avatar: user.avatar || null,
+        status,
+        published_at: null,
+        publish_at: null,
+        domain,
+        slug: randomUUID(),
+        parent_uuid: parentUuid,
+        content_slug: type.key,
+        data: JSON.stringify(checked.data),
+        schema_version: 2,
+      })
+      .returning('*');
+
+    const accountInfo = await loadRowAccountInfo(database, [created], fields);
+    return res.status(201).json({
+      ...mapListRow(created, fields, accountInfo.byIndex[0], type),
+      updated_at: created.date_updated,
+    });
+  }, logger));
 }

@@ -1,3 +1,4 @@
+import { Readable } from 'node:stream';
 import { parseMediaLinks } from './json.js';
 import { cleanString, splitCsv } from './content-schema.js';
 
@@ -59,6 +60,21 @@ export function mediaUrlForFile(env, file) {
     }
   }
   return getAssetUrl(env, file.id);
+}
+
+/** 上传管线：readSingleMedia 解析出的单文件写入 Directus Files，返回 id / directus_files 行 / 公开 URL。 */
+export async function uploadMediaFile({ database, env, services, getSchema, file }) {
+  const filesService = new services.FilesService({
+    schema: await getSchema(),
+    accountability: null,
+  });
+  const id = await filesService.uploadOne(Readable.from(file.buffer), {
+    filename_download: file.filename,
+    type: file.mimeType,
+    storage: getUploadStorage(env),
+  });
+  const fileRow = await database('directus_files').where({ id }).first();
+  return { id, fileRow, url: mediaUrlForFile(env, fileRow) };
 }
 
 /** 从 /assets/{id} 或 https://host/assets/{id} 里取 file id */
